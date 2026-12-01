@@ -8,12 +8,14 @@
   <h4>Shared Flutter/Dart UI package for the family's cross-platform apps.</h4>
 </div>
 
-[![Docs · deploy](https://github.com/Kataglyphis/ANThology/actions/workflows/docs.yml/badge.svg)](https://github.com/Kataglyphis/ANThology/actions/workflows/docs.yml)
-[![CodeQL](https://github.com/Kataglyphis/ANThology/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/Kataglyphis/ANThology/actions/workflows/github-code-scanning/codeql)
-[![TopLang](https://img.shields.io/github/languages/top/Kataglyphis/ANThology)]()
-[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/paypalme/JonasHeinle)
-[![Twitter](https://img.shields.io/twitter/follow/Cataglyphis_?style=social)](https://twitter.com/Cataglyphis_)
-[![YouTube](https://img.shields.io/youtube/channel/subscribers/UC3LZiH4sZzzaVBCUV8knYeg?style=social)](https://www.youtube.com/channel/UC3LZiH4sZzzaVBCUV8knYeg)
+<!-- readme-badges:start -->
+<table align="center">
+<tr><td align="right"><b>Build</b></td><td><a href="https://github.com/Kataglyphis/ANThology/actions/workflows/docs.yml"><img alt="Docs" src="https://img.shields.io/github/actions/workflow/status/Kataglyphis/ANThology/docs.yml?branch=develop&amp;label=Docs&amp;style=flat-square"></a></td></tr>
+<tr><td align="right"><b>Quality</b></td><td><a href="https://github.com/Kataglyphis/ANThology/actions/workflows/submodule-pins.yml"><img alt="Submodule pins" src="https://img.shields.io/github/actions/workflow/status/Kataglyphis/ANThology/submodule-pins.yml?branch=develop&amp;label=Submodule%20pins&amp;style=flat-square"></a> <a href="https://github.com/Kataglyphis/ANThology/actions/workflows/code-quality-report.yml"><img alt="Code quality" src="https://img.shields.io/github/actions/workflow/status/Kataglyphis/ANThology/code-quality-report.yml?branch=develop&amp;label=Code%20quality&amp;style=flat-square"></a></td></tr>
+<tr><td align="right"><b>Security</b></td><td><a href="https://github.com/Kataglyphis/ANThology/actions/workflows/github-code-scanning/codeql"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/Kataglyphis/ANThology/github-code-scanning/codeql?label=CodeQL&amp;style=flat-square"></a> <a href="https://github.com/Kataglyphis/ANThology/actions/workflows/renovate-entrypoint.yml"><img alt="Renovate" src="https://img.shields.io/github/actions/workflow/status/Kataglyphis/ANThology/renovate-entrypoint.yml?branch=develop&amp;label=Renovate&amp;style=flat-square"></a></td></tr>
+<tr><td align="right"><b>Community</b></td><td><a href="https://github.com/Kataglyphis/ANThology"><img alt="Top language" src="https://img.shields.io/github/languages/top/Kataglyphis/ANThology?style=flat-square"></a> <a href="https://www.youtube.com/channel/UC3LZiH4sZzzaVBCUV8knYeg"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-Kataglyphis-FF0000?logo=youtube&amp;logoColor=white&amp;style=flat-square"></a> <a href="https://twitter.com/Cataglyphis_"><img alt="X" src="https://img.shields.io/badge/X-@Cataglyphis__-000000?logo=x&amp;logoColor=white&amp;style=flat-square"></a> <a href="https://www.paypal.com/donate/?hosted_button_id=BX9AVVES2P9LN"><img alt="Donate" src="https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&amp;logoColor=white&amp;style=flat-square"></a></td></tr>
+</table>
+<!-- readme-badges:end -->
 
 [**Docs site**](https://omnifronteer.jonasheinle.de/)
 
