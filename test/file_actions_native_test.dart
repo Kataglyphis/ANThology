@@ -4,6 +4,7 @@ library;
 import 'dart:io';
 
 import 'package:anthology/Media/Files/file_actions_native.dart';
+import 'package:file_selector/file_selector.dart' show XFile, XTypeGroup;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -51,6 +52,41 @@ void main() {
       expect(saved!.$1, [1, 2, 3]);
       expect(saved!.$2, 'Example File.pdf');
       expect(saved!.$3, 'application/pdf');
+    },
+  );
+
+  test(
+    'native pick filters the dialog and returns the chosen name and bytes',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'anthology-pick-test',
+      );
+      addTearDown(() => directory.delete(recursive: true));
+      final file = File('${directory.path}/two_cats.jpg')
+        ..writeAsBytesSync([7, 8, 9]);
+      final groups = <List<XTypeGroup>>[];
+      XFile? chosen = XFile(file.path);
+      final actions = NativeFileActions(
+        chooseFile: (types) async {
+          groups.add(types);
+          return chosen;
+        },
+      );
+      final picked = await actions.pickFile(
+        label: 'Images',
+        extensions: const ['jpg', 'png'],
+        mimeTypes: const ['image/jpeg', 'image/png'],
+      );
+      expect(picked!.name, 'two_cats.jpg');
+      expect(picked.bytes, [7, 8, 9]);
+      final group = groups.single.single;
+      expect(group.label, 'Images');
+      expect(group.extensions, ['jpg', 'png']);
+      expect(group.mimeTypes, ['image/jpeg', 'image/png']);
+
+      chosen = null;
+      expect(await actions.pickFile(), isNull);
+      expect(groups.last.single.allowsAny, isTrue);
     },
   );
 }

@@ -17,7 +17,7 @@ class DownloadButton extends StatelessWidget {
       icon: const Icon(Icons.file_download, size: 44),
       onPressed: () => performFileAction(
         context,
-        () => (fileActions ?? defaultFileActions).save(assetFullPath),
+        () => (fileActions ?? FileActionsScope.of(context)).save(assetFullPath),
       ),
       style: ElevatedButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),

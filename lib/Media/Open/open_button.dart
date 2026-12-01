@@ -29,7 +29,9 @@ class OpenButton extends StatelessWidget {
           ? null
           : () => performFileAction(
               context,
-              () => (fileActions ?? defaultFileActions).open(assetFullPath),
+              () => (fileActions ?? FileActionsScope.of(context)).open(
+                assetFullPath,
+              ),
             ),
       style: ElevatedButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),

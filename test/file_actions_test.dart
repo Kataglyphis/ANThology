@@ -22,6 +22,13 @@ class _Actions implements FileActions {
     if (fail) throw StateError('The save dialog failed');
     saved.add(asset);
   }
+
+  @override
+  Future<PickedFile?> pickFile({
+    String label = '',
+    List<String> extensions = const <String>[],
+    List<String> mimeTypes = const <String>[],
+  }) async => null;
 }
 
 Future<void> _mount(WidgetTester tester, FileActions actions) =>
@@ -73,4 +80,41 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
     },
   );
+
+  testWidgets('a scope hands its actions to buttons without their own', (
+    tester,
+  ) async {
+    final actions = _Actions();
+    late BuildContext outside;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: anthologyLocalizationsDelegates,
+        builder: anthologyMaterialBuilder,
+        supportedLocales: AnthologyLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) {
+            outside = context;
+            return FileActionsScope(
+              actions: actions,
+              child: const Scaffold(
+                body: Column(
+                  children: [
+                    OpenButton(assetFullPath: 'packages/anthology/a.pdf'),
+                    DownloadButton(assetFullPath: 'assets/b.zip'),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+    expect(FileActionsScope.of(outside), same(defaultFileActions));
+    await tester.tap(find.byType(ElevatedButton));
+    await tester.tap(find.byIcon(Icons.file_download));
+    await tester.pump();
+    expect(actions.opened, ['packages/anthology/a.pdf']);
+    expect(actions.saved, ['assets/b.zip']);
+    expect(await actions.pickFile(extensions: const ['png']), isNull);
+  });
 }

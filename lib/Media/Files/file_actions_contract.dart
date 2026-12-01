@@ -1,6 +1,18 @@
-/// Actions on an asset key, including `packages/<package>/...` keys.
+import 'dart:typed_data';
+
+/// A file the user chose: its base name and its bytes.
+typedef PickedFile = ({String name, Uint8List bytes});
+
+/// Actions on an asset key, including `packages/<package>/...` keys, and the platform's file-open dialog.
 abstract interface class FileActions {
   Future<void> open(String asset);
 
   Future<void> save(String asset);
+
+  /// One file from the platform's open dialog, filtered by [extensions] (no dots; all Windows reads) and [mimeTypes]; `null` if cancelled.
+  Future<PickedFile?> pickFile({
+    String label = '',
+    List<String> extensions = const <String>[],
+    List<String> mimeTypes = const <String>[],
+  });
 }

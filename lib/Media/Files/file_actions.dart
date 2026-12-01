@@ -10,6 +10,26 @@ export 'package:anthology/Media/Files/file_actions_contract.dart';
 
 final FileActions defaultFileActions = platform.createFileActions();
 
+/// Gives the widgets below one [FileActions], such as an integration test's fake around the whole app.
+class FileActionsScope extends InheritedWidget {
+  const FileActionsScope({
+    super.key,
+    required this.actions,
+    required super.child,
+  });
+
+  final FileActions actions;
+
+  /// The nearest scope's actions, else [defaultFileActions]; read in callbacks, so it adds no dependency.
+  static FileActions of(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<FileActionsScope>()?.actions ??
+      defaultFileActions;
+
+  @override
+  bool updateShouldNotify(FileActionsScope oldWidget) =>
+      actions != oldWidget.actions;
+}
+
 /// Reports action failures in the page instead of letting a button callback throw.
 Future<void> performFileAction(
   BuildContext context,

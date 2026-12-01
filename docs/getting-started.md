@@ -47,6 +47,12 @@ Stateful widgets which cache asset content refresh it when their input path or l
 native apps extract bundle bytes and use the system application or save dialog. A failed action
 shows a localized message. Tests can inject `FileActions` without opening another application.
 
+`FileActions.pickFile` opens one file the user chooses: `file_selector`'s dialog natively (GTK on
+Linux, `IFileOpenDialog` on Windows), an `<input type="file">` in the browser. It returns the name
+and bytes, or `null` when the dialog is cancelled; Windows filters by extensions only.
+`FileActionsScope` puts one `FileActions` under a whole app, so an integration test can answer the
+dialog with `FakeFileActions` from `anthology_test_support`.
+
 The dev-only package under `packages/anthology_test_support` registers layout checks and taps the
 real bottom navigation, brightness and language buttons. Consumers provide their app factory,
 route list and navigation target; see its

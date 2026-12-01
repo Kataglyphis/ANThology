@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- 2026-12-01: `FileActions.pickFile` opens one file the user chooses and returns its name and bytes:
+  `file_selector` ^1.1.0's dialog natively, the browser's file input on the web (moved here from
+  OmniAccelerANT). `FileActionsScope` gives a widget tree one `FileActions`; the buttons fall back to it.
+  `anthology_test_support` adds `FakeFileActions`.
 - 2026-11-25: one host path for the split Material packages. `material_compatibility.dart` exports
   `anthologyLocalizationsDelegates` (ANThology's catalogue and material_ui's), `anthologyMaterialBuilder`, the
   `MaterialApp.builder` that wraps the app in material_ui's `MaterialUiCompatibilityBridge` so packages still

@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:file_saver/file_saver.dart';
+import 'package:file_selector/file_selector.dart'
+    show XFile, XTypeGroup, openFile;
 import 'package:flutter/services.dart';
 import 'package:mime/mime.dart';
 import 'package:open_filex/open_filex.dart';
@@ -18,15 +20,18 @@ class NativeFileActions implements FileActions {
     Future<Directory> Function()? temporaryDirectory,
     Future<void> Function(File)? openFile,
     Future<void> Function(Uint8List, String, String)? saveFile,
+    Future<XFile?> Function(List<XTypeGroup>)? chooseFile,
   }) : _bundle = bundle ?? rootBundle,
        _temporaryDirectory = temporaryDirectory ?? getTemporaryDirectory,
        _openFile = openFile ?? _openWithSystem,
-       _saveFile = saveFile ?? _saveWithSystem;
+       _saveFile = saveFile ?? _saveWithSystem,
+       _chooseFile = chooseFile ?? _chooseWithSystem;
 
   final AssetBundle _bundle;
   final Future<Directory> Function() _temporaryDirectory;
   final Future<void> Function(File) _openFile;
   final Future<void> Function(Uint8List, String, String) _saveFile;
+  final Future<XFile?> Function(List<XTypeGroup>) _chooseFile;
 
   Future<Uint8List> _bytes(String asset) async {
     final data = await _bundle.load(asset);
@@ -85,4 +90,24 @@ class NativeFileActions implements FileActions {
       customMimeType: mime,
     );
   }
+
+  @override
+  Future<PickedFile?> pickFile({
+    String label = '',
+    List<String> extensions = const <String>[],
+    List<String> mimeTypes = const <String>[],
+  }) async {
+    final file = await _chooseFile(<XTypeGroup>[
+      XTypeGroup(
+        label: label.isEmpty ? null : label,
+        extensions: extensions.isEmpty ? null : extensions,
+        mimeTypes: mimeTypes.isEmpty ? null : mimeTypes,
+      ),
+    ]);
+    if (file == null) return null;
+    return (name: file.name, bytes: await file.readAsBytes());
+  }
+
+  static Future<XFile?> _chooseWithSystem(List<XTypeGroup> groups) =>
+      openFile(acceptedTypeGroups: groups);
 }

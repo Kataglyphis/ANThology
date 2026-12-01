@@ -26,3 +26,6 @@ Layout checks cover the supplied routes at phone, tablet and desktop sizes, incl
 text. Navigation checks tap the bottom bar and appearance controls and verify that the router
 and selected route survive language, theme and breakpoint changes. Run these contracts on the
 VM: they load the consumer's real bundled assets and ANThology's fonts.
+
+`FakeFileActions` answers `FileActions.pickFile` with a given file and records every call; wrap an
+app in `FileActionsScope(actions: fake, child: ...)` where a native dialog cannot be driven.
