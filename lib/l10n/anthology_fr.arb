@@ -50,5 +50,20 @@
   "chatStop": "Arrêter",
   "chatFigures": "{tokens} jetons · {ttft} ms jusqu'au premier · {rate} jetons/s",
   "chatStopped": "Interrompu",
-  "chatTruncated": "Coupé à la limite de jetons"
+  "chatTruncated": "Coupé à la limite de jetons",
+  "agentToolRead": "Lecture",
+  "agentToolActs": "Action",
+  "agentArguments": "Arguments",
+  "agentResult": "Résultat",
+  "agentApprove": "Autoriser",
+  "agentDeny": "Refuser",
+  "agentAwaitingApproval": "En attente d'autorisation",
+  "agentRunning": "En cours",
+  "agentDenied": "Refusé",
+  "agentToolFailed": "{name} a échoué : {error}",
+  "agentStep": "Étape {number}",
+  "agentBudgetLeft": "Reste {steps} étapes, {tokens} jetons, {seconds} s",
+  "agentFinished": "Terminé",
+  "agentFinishedBudget": "Arrêté à la limite d'étapes, de jetons ou de temps",
+  "agentFailed": "L'agent a échoué ({kind}) : {message}"
 }

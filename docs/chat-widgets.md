@@ -19,3 +19,26 @@ is done. `copyWith` appends a piece or finishes it. The strings come from the `c
 
 `test/chat_widgets_test.dart` covers the Markdown rendering, the streaming state, the figures in
 two locales, sending by button and by Enter, the busy state and following the end.
+
+## Agent runs
+
+`agent_run_view.dart` shows one run of an agent loop. `AgentRunView(session)` listens to an
+`AgentSession`: its `events` stream, and `approve`, `deny` and `stop` back to the loop. The app maps
+its bridge onto that interface; ANThology does not depend on the bridge.
+
+`AgentEvent` is a sealed class over the family's event shape: `AgentPiece`, `AgentToolCall`,
+`AgentApprovalNeeded`, `AgentToolResult`, `AgentStep`, `AgentDone` and `AgentFailed`.
+`AgentEvent.fromJson` reads its JSON form. `AgentTranscript` folds the events into steps and calls.
+
+| Widget | What it does |
+| --- | --- |
+| `AgentStepList(transcript)` | The steps, each with its budget left. A Stop button shows while the run lasts; the finish reason or the error shows after |
+| `AgentToolCallCard(call)` | The tool name, a Read or Acts badge and the indented arguments. Approve and Deny show while the loop waits; then the result or the error |
+| `AgentToolResultView`, `AgentToolErrorLine` | What a tool returned, and why it failed |
+| `AgentFinishLine`, `AgentFailureLine` | Why the run ended |
+
+Read tools run freely; an act call waits for Approve. A call still waiting when the run ends counts
+as denied. `step.index` counts from zero; the heading shows it from one.
+
+`test/agent_widgets_test.dart` covers the JSON shape, approve, deny, stop, a failed tool, a failed
+run and the German strings. `anthology_test_support`'s `FakeAgentSession` drives it.

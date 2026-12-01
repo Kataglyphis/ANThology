@@ -176,4 +176,58 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
 
   @override
   String get chatTruncated => 'Coupé à la limite de jetons';
+
+  @override
+  String get agentToolRead => 'Lecture';
+
+  @override
+  String get agentToolActs => 'Action';
+
+  @override
+  String get agentArguments => 'Arguments';
+
+  @override
+  String get agentResult => 'Résultat';
+
+  @override
+  String get agentApprove => 'Autoriser';
+
+  @override
+  String get agentDeny => 'Refuser';
+
+  @override
+  String get agentAwaitingApproval => 'En attente d\'autorisation';
+
+  @override
+  String get agentRunning => 'En cours';
+
+  @override
+  String get agentDenied => 'Refusé';
+
+  @override
+  String agentToolFailed(String name, String error) {
+    return '$name a échoué : $error';
+  }
+
+  @override
+  String agentStep(int number) {
+    return 'Étape $number';
+  }
+
+  @override
+  String agentBudgetLeft(int steps, int tokens, String seconds) {
+    return 'Reste $steps étapes, $tokens jetons, $seconds s';
+  }
+
+  @override
+  String get agentFinished => 'Terminé';
+
+  @override
+  String get agentFinishedBudget =>
+      'Arrêté à la limite d\'étapes, de jetons ou de temps';
+
+  @override
+  String agentFailed(String kind, String message) {
+    return 'L\'agent a échoué ($kind) : $message';
+  }
 }

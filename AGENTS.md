@@ -32,7 +32,7 @@ asset corpus (fonts, images, legal texts) they both load.
 | `lib/Testing/` | `loadAnthologyFonts()` for widget tests that measure real text; no `flutter_test` dependency |
 | `packages/anthology_test_support/` | Dev-only layout and navigation contracts both apps run, and `FakeFileActions`; owns the `flutter_test` dependency |
 | `lib/Url/` | Browser helper and external link config |
-| `lib/Widgets/` | Small shared widgets (skill table) |
+| `lib/Widgets/` | Skill table, chat, agent runs |
 | `lib/l10n/` | The en/de/fr `.arb` catalogues and the committed generated Dart |
 | `assets/` | The shared corpus both apps reference as `packages/anthology/assets/...` |
 | `scripts/lib/find-hub.sh` | The hub lookup ladder the three wrappers below share |

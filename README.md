@@ -36,7 +36,7 @@ default branch; reports and previews need an existing hub checkout. CI checks th
 - **Media and files:** browser downloads, native open/save dialogs and image handling.
 - **Application state:** theme, locale and layout changes preserve routes and page state.
 - **Rendering:** Markdown and responsive tables.
-- **Chat:** a message list with Markdown answers, an input and the speed figures, for language models.
+- **Chat:** Markdown answers, an input, the speed figures, and agent tool calls to approve or deny.
 - **UI elements:** widget decoration, social media icons.
 - **Email** handling.
 - **Localization:** English, German and French catalogues (`lib/l10n`; `flutter gen-l10n`).

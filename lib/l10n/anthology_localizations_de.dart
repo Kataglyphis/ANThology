@@ -177,4 +177,58 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
 
   @override
   String get chatTruncated => 'Am Token-Limit abgeschnitten';
+
+  @override
+  String get agentToolRead => 'Liest';
+
+  @override
+  String get agentToolActs => 'Handelt';
+
+  @override
+  String get agentArguments => 'Argumente';
+
+  @override
+  String get agentResult => 'Ergebnis';
+
+  @override
+  String get agentApprove => 'Erlauben';
+
+  @override
+  String get agentDeny => 'Ablehnen';
+
+  @override
+  String get agentAwaitingApproval => 'Wartet auf Freigabe';
+
+  @override
+  String get agentRunning => 'Läuft';
+
+  @override
+  String get agentDenied => 'Abgelehnt';
+
+  @override
+  String agentToolFailed(String name, String error) {
+    return '$name fehlgeschlagen: $error';
+  }
+
+  @override
+  String agentStep(int number) {
+    return 'Schritt $number';
+  }
+
+  @override
+  String agentBudgetLeft(int steps, int tokens, String seconds) {
+    return 'Noch $steps Schritte, $tokens Tokens, $seconds s';
+  }
+
+  @override
+  String get agentFinished => 'Fertig';
+
+  @override
+  String get agentFinishedBudget =>
+      'Am Schritt-, Token- oder Zeitbudget angehalten';
+
+  @override
+  String agentFailed(String kind, String message) {
+    return 'Der Agent ist fehlgeschlagen ($kind): $message';
+  }
 }

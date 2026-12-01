@@ -50,5 +50,20 @@
   "chatStop": "Stopp",
   "chatFigures": "{tokens} Tokens · {ttft} ms bis zum ersten · {rate} Tokens/s",
   "chatStopped": "Abgebrochen",
-  "chatTruncated": "Am Token-Limit abgeschnitten"
+  "chatTruncated": "Am Token-Limit abgeschnitten",
+  "agentToolRead": "Liest",
+  "agentToolActs": "Handelt",
+  "agentArguments": "Argumente",
+  "agentResult": "Ergebnis",
+  "agentApprove": "Erlauben",
+  "agentDeny": "Ablehnen",
+  "agentAwaitingApproval": "Wartet auf Freigabe",
+  "agentRunning": "Läuft",
+  "agentDenied": "Abgelehnt",
+  "agentToolFailed": "{name} fehlgeschlagen: {error}",
+  "agentStep": "Schritt {number}",
+  "agentBudgetLeft": "Noch {steps} Schritte, {tokens} Tokens, {seconds} s",
+  "agentFinished": "Fertig",
+  "agentFinishedBudget": "Am Schritt-, Token- oder Zeitbudget angehalten",
+  "agentFailed": "Der Agent ist fehlgeschlagen ({kind}): {message}"
 }

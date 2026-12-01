@@ -34,6 +34,9 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # The fakes the consumers' tests use; its path dependency back on this package resolves to the root.
+  anthology_test_support:
+    path: packages/anthology_test_support
   flutter_lints: ^6.0.0
 
 flutter:

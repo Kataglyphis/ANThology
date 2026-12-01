@@ -409,6 +409,96 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'Cut off at the token limit'**
   String get chatTruncated;
+
+  /// Badge of a tool call that only reads; it runs without asking.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get agentToolRead;
+
+  /// Badge of a tool call that changes something; it asks for approval first.
+  ///
+  /// In en, this message translates to:
+  /// **'Acts'**
+  String get agentToolActs;
+
+  /// Label above the arguments of a tool call.
+  ///
+  /// In en, this message translates to:
+  /// **'Arguments'**
+  String get agentArguments;
+
+  /// Label above what a tool returned.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get agentResult;
+
+  /// Button that lets the agent run the tool call.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get agentApprove;
+
+  /// Button that refuses the tool call.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny'**
+  String get agentDeny;
+
+  /// State of a tool call the agent may run only after the user approves it.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval'**
+  String get agentAwaitingApproval;
+
+  /// State of a tool call that runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get agentRunning;
+
+  /// State of a tool call the user refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Denied'**
+  String get agentDenied;
+
+  /// Error line of a tool call that failed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} failed: {error}'**
+  String agentToolFailed(String name, String error);
+
+  /// Heading of one step of the agent run.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}'**
+  String agentStep(int number);
+
+  /// What the agent run may still spend after a step.
+  ///
+  /// In en, this message translates to:
+  /// **'{steps} steps, {tokens} tokens, {seconds} s left'**
+  String agentBudgetLeft(int steps, int tokens, String seconds);
+
+  /// The agent run ended on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get agentFinished;
+
+  /// The agent run ended because its budget ran out.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped at the step, token or time budget'**
+  String get agentFinishedBudget;
+
+  /// The agent run broke off with an error.
+  ///
+  /// In en, this message translates to:
+  /// **'The agent failed ({kind}): {message}'**
+  String agentFailed(String kind, String message);
 }
 
 class _AnthologyLocalizationsDelegate

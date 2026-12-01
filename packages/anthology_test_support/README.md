@@ -29,3 +29,7 @@ VM: they load the consumer's real bundled assets and ANThology's fonts.
 
 `FakeFileActions` answers `FileActions.pickFile` with a given file and records every call; wrap an
 app in `FileActionsScope(actions: fake, child: ...)` where a native dialog cannot be driven.
+
+`fake_agent_session.dart` holds `FakeAgentSession`, an `AgentSession` with no model. A test emits
+the events and reads back `approved`, `denied` and `stops`. `afterApprove` and `afterDeny` emit
+the loop's answer. `sampleAgentTurn()` is a step with a read call answered and an act call waiting.

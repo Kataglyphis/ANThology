@@ -219,5 +219,97 @@
   "chatTruncated": "Cut off at the token limit",
   "@chatTruncated": {
     "description": "Marks an answer that ended because it reached its token budget."
+  },
+  "agentToolRead": "Read",
+  "@agentToolRead": {
+    "description": "Badge of a tool call that only reads; it runs without asking."
+  },
+  "agentToolActs": "Acts",
+  "@agentToolActs": {
+    "description": "Badge of a tool call that changes something; it asks for approval first."
+  },
+  "agentArguments": "Arguments",
+  "@agentArguments": {
+    "description": "Label above the arguments of a tool call."
+  },
+  "agentResult": "Result",
+  "@agentResult": {
+    "description": "Label above what a tool returned."
+  },
+  "agentApprove": "Approve",
+  "@agentApprove": {
+    "description": "Button that lets the agent run the tool call."
+  },
+  "agentDeny": "Deny",
+  "@agentDeny": {
+    "description": "Button that refuses the tool call."
+  },
+  "agentAwaitingApproval": "Waiting for approval",
+  "@agentAwaitingApproval": {
+    "description": "State of a tool call the agent may run only after the user approves it."
+  },
+  "agentRunning": "Running",
+  "@agentRunning": {
+    "description": "State of a tool call that runs."
+  },
+  "agentDenied": "Denied",
+  "@agentDenied": {
+    "description": "State of a tool call the user refused."
+  },
+  "agentToolFailed": "{name} failed: {error}",
+  "@agentToolFailed": {
+    "description": "Error line of a tool call that failed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "agentStep": "Step {number}",
+  "@agentStep": {
+    "description": "Heading of one step of the agent run.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "agentBudgetLeft": "{steps} steps, {tokens} tokens, {seconds} s left",
+  "@agentBudgetLeft": {
+    "description": "What the agent run may still spend after a step.",
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "tokens": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "agentFinished": "Finished",
+  "@agentFinished": {
+    "description": "The agent run ended on its own."
+  },
+  "agentFinishedBudget": "Stopped at the step, token or time budget",
+  "@agentFinishedBudget": {
+    "description": "The agent run ended because its budget ran out."
+  },
+  "agentFailed": "The agent failed ({kind}): {message}",
+  "@agentFailed": {
+    "description": "The agent run broke off with an error.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
   }
 }

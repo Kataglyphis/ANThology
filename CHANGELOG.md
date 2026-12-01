@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- 2026-12-01: agent run widgets (TP-W6.5): `AgentRunView` over an `AgentSession`, the tool call card
+  with its Read or Acts badge and Approve / Deny, the step list with Stop, tool results and errors, the
+  finish reason. `AgentEvent` is a sealed Dart class over the family's agent event shape. Strings in
+  English, German and French. `anthology_test_support` adds `FakeAgentSession` and `sampleAgentTurn`.
+  See `docs/chat-widgets.md`.
 - 2026-12-01: `FileActions.pickFile` opens one file the user chooses and returns its name and bytes:
   `file_selector` ^1.1.0's dialog natively, the browser's file input on the web (moved here from
   OmniAccelerANT). `FileActionsScope` gives a widget tree one `FileActions`; the buttons fall back to it.
