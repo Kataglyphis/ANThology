@@ -57,9 +57,9 @@ gate CI runs and dependency upgrades: [docs/getting-started.md](https://github.c
 | Topic | Read |
 | --- | --- |
 | The API | [omnifronteer.jonasheinle.de](https://omnifronteer.jonasheinle.de/) |
-| Getting started: prerequisites, the Dart gate, tips, dependency upgrades | [docs/getting-started.md](https://github.com/Kataglyphis/ANThology/blob/develop/docs/getting-started.md) |
+| Prerequisites, the Dart gate, tips, upgrades | [getting-started.md](https://github.com/Kataglyphis/ANThology/blob/develop/docs/getting-started.md) |
 | Chat widgets for language models | [docs/chat-widgets.md](https://github.com/Kataglyphis/ANThology/blob/develop/docs/chat-widgets.md) |
-| CI quality reports and submodule pin checks | [Shared quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
+| Quality reports, submodule pin checks | [quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
 | Rules for agents and contributors, including shared Bash/PowerShell reuse | [AGENTS.md](https://github.com/Kataglyphis/ANThology/blob/develop/AGENTS.md) |
 | Changes | [CHANGELOG.md](https://github.com/Kataglyphis/ANThology/blob/develop/CHANGELOG.md) |
 
