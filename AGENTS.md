@@ -161,8 +161,7 @@ GITHUB_COM_TOKEN="$(gh auth token)" bash scripts/linux/renovate-local.sh
 
 ## 6. Docs owned by this repo
 
-**Write docs like a developer: short and precise.** Say what a thing does,
-how to run it and what breaks; no filler, no marketing, no repetition.
+Docs here follow the hub's [writing rules](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/writing-docs.md).
 
 | Doc | Holds |
 | --- | --- |
