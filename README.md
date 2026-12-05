@@ -19,26 +19,19 @@
 
 [**Docs site**](https://omnifronteer.jonasheinle.de/)
 
-The family's shared Flutter/Dart UI package: page shells, routing, layout, decoration and media
-widgets, the localization catalogues and the assets the apps load.
+The family's shared Flutter/Dart UI package. It holds page shells, routing, layout, decoration and
+media widgets, the localization catalogues and the assets the apps load.
 [jotrockenmitlocken](https://github.com/Kataglyphis/jotrockenmitlocken/) (the website
 [jonasheinle.de](https://jonasheinle.de)) and [OmniAccelerANT](https://github.com/Kataglyphis/OmniAccelerANT/)
 build on it. Targets: Linux, Windows, web, Android, iOS.
 
-Dependency updates: run `bash scripts/linux/renovate-local.sh` to report, `--apply --dry-run` to plan,
-and `--apply` to update. A real apply initializes a missing pinned hub and follows its remote
-default branch; reports and previews need an existing hub checkout. CI checks the wrapper and config; see
-[the shared Renovate guide](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/dependency-updates.md).
-
 ## Highlights
 
-- **Layout:** cross-platform page layout.
+- **Layout and state:** cross-platform page layout; theme, locale and layout changes preserve routes and page state.
 - **Media and files:** browser downloads, native open/save dialogs and image handling.
-- **Application state:** theme, locale and layout changes preserve routes and page state.
 - **Rendering:** Markdown and responsive tables.
 - **Chat:** Markdown answers, an input, the speed figures, and agent tool calls to approve or deny.
-- **UI elements:** widget decoration, social media icons.
-- **Email** handling.
+- **UI elements:** widget decoration, social media icons, email handling.
 - **Localization:** English, German and French catalogues (`lib/l10n`; `flutter gen-l10n`).
 
 ## Quick start

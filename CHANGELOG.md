@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- 2026-12-05: the README keeps to the family's README rule: its Renovate paragraph leaves for
+  `docs/getting-started.md`, which already held it, and eight highlights merge to six.
 - 2026-12-05: the docs site publishes `docs/chat-widgets.md` as a guide beside Getting started; it was
   written but on no page. `AGENTS.md` takes the family template's section 3 heading and names every
   workflow; `docs.yml` turns on the hub's `agents-drift` gate, which caught the missing guide.
