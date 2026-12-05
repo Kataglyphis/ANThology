@@ -18,6 +18,8 @@ jobs:
     with:
       submodules: 'true'
       ratchets: true
+      # AGENTS.md keeps the family template's six sections; every docs/ page is on the site.
+      agents-drift: true
       code-dupes-report: true
 
   checks:

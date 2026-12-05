@@ -60,7 +60,7 @@ topic → owning document, so these links stay valid when upstream reorganises.
 | --- | --- |
 | The Dart gate: which files it formats, analyzes and tests | [`docs/code-quality-tooling.md#dart-file-enumeration`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md#dart-file-enumeration) |
 | The shared shell libraries the hub scripts are built on | [`docs/shared-script-libraries.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/shared-script-libraries.md) |
-| Renovate as a local CLI: managers, tokens, why the App is not installed | [`docs/dependency-updates.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/dependency-updates.md) |
+| Renovate: the App's PRs and the local CLI, managers, tokens | [`docs/dependency-updates.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/dependency-updates.md) |
 | How the docs site is built, link-checked and published (`build-docs.yml`, which `docs.yml`'s `docs` job calls) | [`docs/docs-sites.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-sites.md) |
 | What the CI image ships (uid, Flutter on PATH) and promises | [`docs/consumer-image-contract.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/consumer-image-contract.md) |
 | Code comments: one line, only the why; API docs short; gated | [the hub rule, Comments](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/AGENTS.md#comments-one-line-only-the-why) |
@@ -76,12 +76,12 @@ a wrapper that finds and runs it (section 1), so fix behaviour upstream, never i
 | [`linux/scripts/renovate-local.sh`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/linux/scripts/renovate-local.sh) | The Renovate driver. `scripts/linux/renovate-local.sh` resolves a hub or initializes its pinned gitlink for a real apply; CI checks the entrypoint with an offline fixture instead of applying live upgrades |
 | [`linux/scripts/lib/dartdoc-build.sh`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/linux/scripts/lib/dartdoc-build.sh) | The docs build. `scripts/build-docs.sh` sources it with the theme and the guide list, which `build-docs.yml`'s `builder: dartdoc` cannot take |
 
-## 3. Critical invariant: the hub is pinned from `develop`
+## 3. Critical invariant: submodule pins
 
-`third_party/ANTfrastructure` is a recorded gitlink taken from hub `develop`.
-`docs.yml` calls the reusable workflows and actions at `@develop`, so a hub change a
-lane depends on must be pushed first, then the gitlink advanced and checked by
-`submodule-pins.yml`. The hub's `main` is a release branch that lags `develop`.
+`third_party/ANTfrastructure` is a recorded gitlink taken from hub `develop`;
+`git submodule update --init` restores it.
+`docs.yml` calls the reusable workflows and actions at `@develop`. Push a hub change a lane
+depends on first, then advance the gitlink. `submodule-pins.yml` checks it. The hub's `main` is a release branch that lags `develop`.
 
 ## 4. Pitfalls specific to this project
 
@@ -98,21 +98,13 @@ lane depends on must be pushed first, then the gitlink advanced and checked by
   `third_party/ANThology/packages/anthology_test_support`; keep `flutter_test` out of this
   package's production dependencies. Each consumer supplies its app factory and route list.
 - **The hub submodule is the local tooling source.** `.antfrastructure-shared.manifest`
-  declares only the copied shell bootstrap needed before that submodule exists. `docs.yml` calls the
-  reusable lint workflow and builds docs from the pinned submodule. The Renovate
+  declares only the copied shell bootstrap needed before that submodule exists. The Renovate
   wrapper remains the dependency updater; Dependabot is off. User-facing side:
   [docs/getting-started.md § Dependency upgrades](docs/getting-started.md#dependency-upgrades).
 - **The wrappers FIND the hub; none assumes one.**
-  [`scripts/lib/find-hub.sh`](scripts/lib/find-hub.sh) owns the one ladder, in order:
-  1. `--hub`
-  2. `$ANTFRASTRUCTURE_DIR`
-  3. `./third_party/ANTfrastructure` (the pinned submodule)
-  4. `./antfrastructure-tools` (an optional separate checkout)
-  5. `../ANTfrastructure` and `../../ANTfrastructure` (a sibling clone on a dev box)
-
-  A rung counts only if the file the caller named is really inside it; an explicitly wrong
-  `--hub` is an error, not something to probe past; a miss prints every path it tried. Never
-  retype the ladder into a new script: source that file.
+  [`scripts/lib/find-hub.sh`](scripts/lib/find-hub.sh) owns the one search order: `--hub`,
+  `$ANTFRASTRUCTURE_DIR`, the submodule, `./antfrastructure-tools`, then a sibling clone. A wrong
+  `--hub` is an error. A miss prints every path it tried. Never retype the order: source that file.
   Renovate initializes the pinned hub only for a real `--apply` when none of those candidates
   provides its driver. Report and dry-run leave it absent; explicit `--hub` errors remain fatal.
 - **The Dart gate formats TRACKED files, never `dart format .`**
@@ -120,7 +112,7 @@ lane depends on must be pushed first, then the gitlink advanced and checked by
   so a new `.dart` file escapes the format check (not `dart analyze` or `flutter test`) until it
   is `git add`ed. `scripts/run-dart-checks.sh` takes only `--test-platform <vm|chrome>`:
   `--strict false` would turn the blocking gate into a warning.
-- **The suite runs twice, on the VM and in Chrome** (2026-10-21): the web halves of `lib/Boot/`
+- **The suite runs twice, on the VM and in Chrome**: the web halves of `lib/Boot/`
   and `lib/Sqlite/` load only in a browser. A test that reads the checkout or loads an asset
   through `rootBundle` (a browser test serves none) is `@TestOn('vm')`; a browser-only one is
   `@TestOn('browser')`.
@@ -152,7 +144,7 @@ bash scripts/run-dart-checks.sh
 bash scripts/run-dart-checks.sh --test-platform chrome
 bash <hub>/linux/scripts/05-frameworks/flutter/flutter_checks.sh --strict true
 # The lint gates CI runs (shellcheck, actionlint, gitleaks, ... + the ratchets)
-bash <hub>/linux/scripts/run-lint-gates.sh "$(pwd)" --ratchets
+bash <hub>/linux/scripts/run-lint-gates.sh "$(pwd)" --ratchets --agents-drift
 # doc/api as the docs job builds it, then its .htaccess, 404 page and link gate
 bash scripts/build-docs.sh
 bash <hub>/linux/scripts/docs-site.sh stage doc/api
@@ -162,9 +154,14 @@ flutter gen-l10n
 GITHUB_COM_TOKEN="$(gh auth token)" bash scripts/linux/renovate-local.sh
 ```
 
+| Workflow | What it runs |
+| --- | --- |
+| `docs.yml` | Lint gates, Dart checks (VM and Chrome), the docs site |
+| `submodule-pins.yml`, `code-quality-report.yml`, `renovate-entrypoint.yml` | Pin suite, quality report, Renovate check |
+
 ## 6. Docs owned by this repo
 
-**Write docs like a developer: short and precise** (owner, 2026-10-19). Say what a thing does,
+**Write docs like a developer: short and precise.** Say what a thing does,
 how to run it and what breaks; no filler, no marketing, no repetition.
 
 | Doc | Holds |

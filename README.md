@@ -61,6 +61,7 @@ gate CI runs and dependency upgrades: [docs/getting-started.md](https://github.c
 | Chat widgets for language models | [docs/chat-widgets.md](https://github.com/Kataglyphis/ANThology/blob/develop/docs/chat-widgets.md) |
 | Quality reports, submodule pin checks | [quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
 | Rules for agents and contributors, including shared Bash/PowerShell reuse | [AGENTS.md](https://github.com/Kataglyphis/ANThology/blob/develop/AGENTS.md) |
+| Known work | [BACKLOG.md](https://github.com/Kataglyphis/ANThology/blob/develop/BACKLOG.md) |
 | Changes | [CHANGELOG.md](https://github.com/Kataglyphis/ANThology/blob/develop/CHANGELOG.md) |
 
 ## Contributing and contact
