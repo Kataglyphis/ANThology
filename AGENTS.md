@@ -104,7 +104,7 @@ depends on first, then advance the gitlink. `submodule-pins.yml` checks it. The 
 - **The wrappers FIND the hub; none assumes one.**
   [`scripts/lib/find-hub.sh`](scripts/lib/find-hub.sh) owns the one search order: `--hub`,
   `$ANTFRASTRUCTURE_DIR`, the submodule, `./antfrastructure-tools`, then a sibling clone. A wrong
-  `--hub` is an error. A miss prints every path it tried. Never retype the order: source that file.
+  `--hub` is an error. A miss prints each path tried. Never retype the order: source that file.
   Renovate initializes the pinned hub only for a real `--apply` when none of those candidates
   provides its driver. Report and dry-run leave it absent; explicit `--hub` errors remain fatal.
 - **The Dart gate formats TRACKED files, never `dart format .`**
