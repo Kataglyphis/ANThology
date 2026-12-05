@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- 2026-12-05: the README keeps to the family's README rule: its Renovate paragraph leaves for
+  `docs/getting-started.md`, which already held it, and eight highlights merge to six.
+- 2026-12-05: the docs site publishes `docs/chat-widgets.md` as a guide beside Getting started; it was
+  written but on no page. `AGENTS.md` takes the family template's section 3 heading and names every
+  workflow; `docs.yml` turns on the hub's `agents-drift` gate, which caught the missing guide.
+  `BACKLOG.md` and `quality-report.toml` complete the family layout.
 - 2026-12-01: agent run widgets (TP-W6.5): `AgentRunView` over an `AgentSession`, the tool call card
   with its Read or Acts badge and Approve / Deny, the step list with Stop, tool results and errors, the
   finish reason. `AgentEvent` is a sealed Dart class over the family's agent event shape. Strings in

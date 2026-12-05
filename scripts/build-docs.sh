@@ -32,6 +32,7 @@ DARTDOC_BUILD_CLEAN_CMD=(flutter pub get)
 # shellcheck disable=SC2034 # read by dartdoc_build_stage_guides and dartdoc_build_render_guides
 DARTDOC_BUILD_GUIDES=(
   "${KATAGLYPHIS_REPO_ROOT}/docs/getting-started.md|getting-started|Getting started"
+  "${KATAGLYPHIS_REPO_ROOT}/docs/chat-widgets.md|chat-widgets|Chat widgets"
 )
 
 # shellcheck source=/dev/null
