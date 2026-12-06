@@ -133,6 +133,8 @@ depends on first, then advance the gitlink. `submodule-pins.yml` checks it. The 
 
 ## 5. Build, run, test
 
+Prefer local runs: [how](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/consumer-image-contract.md#run-it-locally-first).
+
 `<hub>` is `./third_party/ANTfrastructure` in CI and after
 `git submodule update --init -- third_party/ANTfrastructure` locally. The wrappers
 find it; the direct calls below name it explicitly.
