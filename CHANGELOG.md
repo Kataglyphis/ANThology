@@ -6,7 +6,8 @@
   checks every route in the light and the dark theme against the tap-target, label and contrast guidelines.
   The brightness, language, social media, GitHub and download buttons name themselves to a screen reader;
   the wide language button and the file tile's download button keep a 48 px target; footer links take
-  medium weight. `DownloadButton` takes `iconSize` and `outline`; `downloadFile` in en, de and fr.
+  medium weight; dark code blocks sit on a11y-dark's own #2b2b2b, not #555.
+  `DownloadButton` takes `iconSize` and `outline`; `downloadFile` in en, de and fr.
 - 2026-12-05: the README keeps to the family's README rule: its Renovate paragraph leaves for
   `docs/getting-started.md`, which already held it, and eight highlights merge to six.
 - 2026-12-05: the docs site publishes `docs/chat-widgets.md` as a guide beside Getting started; it was
