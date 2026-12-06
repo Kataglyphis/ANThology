@@ -311,5 +311,9 @@
         "type": "String"
       }
     }
+  },
+  "downloadFile": "Download",
+  "@downloadFile": {
+    "description": "Tooltip and screen-reader label of a file's download button"
   }
 }

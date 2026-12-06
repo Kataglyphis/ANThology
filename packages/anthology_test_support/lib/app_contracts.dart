@@ -40,13 +40,84 @@ Future<void> _unmount(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 1));
 }
 
-/// Registers the same route, width and text-scale contract for each consumer.
+/// Small steps, not one long pump: an animated image times its next frame from the last frame it was shown in.
+Future<void> _pumpFor(WidgetTester tester, Duration duration) async {
+  for (var left = duration; left > Duration.zero; left -= _step) {
+    await tester.pump(_step);
+  }
+}
+
+const Duration _step = Duration(milliseconds: 100);
+
+/// The guidelines both themes must meet on every route.
+final List<AccessibilityGuideline> appGuidelines = <AccessibilityGuideline>[
+  androidTapTargetGuideline,
+  iOSTapTargetGuideline,
+  labeledTapTargetGuideline,
+  textContrastGuideline,
+];
+
+Future<void> _useTheme(WidgetTester tester, Brightness brightness) async {
+  final current = Theme.of(tester.element(find.byType(Scaffold).first));
+  if (current.brightness == brightness) return;
+  // The shell's own button, as a visitor would switch.
+  await tester.tap(
+    find
+        .byIcon(
+          brightness == Brightness.light
+              ? Icons.light_mode_outlined
+              : Icons.dark_mode_outlined,
+        )
+        .hitTestable()
+        .first,
+  );
+  await _waitForAssets(tester);
+}
+
+/// Registers the same route, width and text-scale contract for each consumer; with [guidelines], every route also
+/// meets [appGuidelines] in the light and the dark theme.
 void registerAppLayoutTests({
   required Widget Function() app,
   required List<String> routes,
   List<(Size, double)> cases = appLayoutCases,
+  bool guidelines = false,
 }) {
   setUpAll(loadAnthologyFonts);
+  if (guidelines) {
+    for (final brightness in Brightness.values) {
+      testWidgets(
+        'every main page meets the guidelines in the ${brightness.name} theme',
+        (tester) async {
+          tester.view.physicalSize = const Size(1280, 900);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+          final semantics = tester.ensureSemantics();
+          await _mount(tester, app);
+          await _useTheme(tester, brightness);
+          for (final route in routes) {
+            _router(tester).go(route);
+            await _waitForAssets(tester);
+            // Entrance animations scale their buttons; the guidelines judge the page at rest.
+            await _pumpFor(tester, const Duration(seconds: 3));
+            for (final guideline in appGuidelines) {
+              await expectLater(
+                tester,
+                meetsGuideline(guideline),
+                reason: route,
+              );
+            }
+          }
+          await tester.pumpWidget(const SizedBox());
+          // The cache's keep-alive listener would keep an animated image scheduling frames after unmount.
+          imageCache
+            ..clear()
+            ..clearLiveImages();
+          await _pumpFor(tester, const Duration(seconds: 6));
+          semantics.dispose();
+        },
+      );
+    }
+  }
   for (final (size, textScale) in cases) {
     testWidgets(
       'every main page lays out at ${size.width.toInt()}x${size.height.toInt()}, text x$textScale',

@@ -499,6 +499,12 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'The agent failed ({kind}): {message}'**
   String agentFailed(String kind, String message);
+
+  /// Tooltip and screen-reader label of a file's download button
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get downloadFile;
 }
 
 class _AnthologyLocalizationsDelegate

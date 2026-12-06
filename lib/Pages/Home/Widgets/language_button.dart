@@ -21,7 +21,7 @@ class LanguageButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final menu = PopupMenuButton<int>(
-      tooltip: '',
+      tooltip: title,
       onSelected: handleLanguageSelect,
       itemBuilder: (context) => [
         for (int i = 0; i < supportedLocales.length; i++)
@@ -45,14 +45,24 @@ class LanguageButton extends StatelessWidget {
       icon: compact ? const Icon(Icons.translate) : null,
       child: compact
           ? null
-          : Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(supportedLocales[currentLanguageIndex].toUpperCase()),
-                const Icon(Icons.arrow_drop_down),
-              ],
+          // As tall as any button: a 48 px tap target, not the text's height.
+          : ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: kMinInteractiveDimension,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(supportedLocales[currentLanguageIndex].toUpperCase()),
+                  const Icon(Icons.arrow_drop_down),
+                ],
+              ),
             ),
     );
-    return Tooltip(preferBelow: showTooltipBelow, message: title, child: menu);
+    // The menu's own tooltip, so a screen reader names it; the theme keeps where it shows.
+    return TooltipTheme(
+      data: TooltipTheme.of(context).copyWith(preferBelow: showTooltipBelow),
+      child: menu,
+    );
   }
 }

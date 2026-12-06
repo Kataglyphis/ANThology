@@ -18,6 +18,8 @@ class SocialMediaWidgets extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(2.5),
           child: IconButton(
+            // The platform's name is what a screen reader says for its icon.
+            tooltip: key,
             icon: FaIcon(socialMediaIcons[key]),
             onPressed: () {
               BrowserHelper.launchInBrowser(socialMediaLinkConfig);

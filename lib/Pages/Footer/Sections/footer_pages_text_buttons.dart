@@ -24,7 +24,10 @@ class FooterPagesTextButtonsState extends State<FooterPagesTextButtons> {
         .map(
           (footerPageConfig) => (TextButton(
             style: TextButton.styleFrom(
-              textStyle: Theme.of(context).textTheme.bodyMedium,
+              // Medium weight, as Material's buttons have: thin strokes read as faint (TP-W9.5).
+              textStyle: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
             ),
             onPressed: () {
               context.go(footerPageConfig.getRoutingName());

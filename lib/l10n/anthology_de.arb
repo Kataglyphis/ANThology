@@ -65,5 +65,6 @@
   "agentBudgetLeft": "Noch {steps} Schritte, {tokens} Tokens, {seconds} s",
   "agentFinished": "Fertig",
   "agentFinishedBudget": "Am Schritt-, Token- oder Zeitbudget angehalten",
-  "agentFailed": "Der Agent ist fehlgeschlagen ({kind}): {message}"
+  "agentFailed": "Der Agent ist fehlgeschlagen ({kind}): {message}",
+  "downloadFile": "Herunterladen"
 }

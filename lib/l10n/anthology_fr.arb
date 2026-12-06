@@ -65,5 +65,6 @@
   "agentBudgetLeft": "Reste {steps} étapes, {tokens} jetons, {seconds} s",
   "agentFinished": "Terminé",
   "agentFinishedBudget": "Arrêté à la limite d'étapes, de jetons ou de temps",
-  "agentFailed": "L'agent a échoué ({kind}) : {message}"
+  "agentFailed": "L'agent a échoué ({kind}) : {message}",
+  "downloadFile": "Télécharger"
 }
