@@ -36,8 +36,12 @@ GoRouter _router(WidgetTester tester) =>
 
 Future<void> _unmount(WidgetTester tester) async {
   await tester.pumpWidget(const SizedBox());
-  // Markdown visibility detectors finish their pending interval after unmount.
-  await tester.pump(const Duration(seconds: 1));
+  // The cache's keep-alive listener would keep an animated image scheduling frames after unmount.
+  imageCache
+    ..clear()
+    ..clearLiveImages();
+  // Markdown visibility detectors and a GIF's frame timer (up to seconds) lapse meanwhile.
+  await _pumpFor(tester, const Duration(seconds: 6));
 }
 
 /// Small steps, not one long pump: an animated image times its next frame from the last frame it was shown in.
@@ -107,12 +111,7 @@ void registerAppLayoutTests({
               );
             }
           }
-          await tester.pumpWidget(const SizedBox());
-          // The cache's keep-alive listener would keep an animated image scheduling frames after unmount.
-          imageCache
-            ..clear()
-            ..clearLiveImages();
-          await _pumpFor(tester, const Duration(seconds: 6));
+          await _unmount(tester);
           semantics.dispose();
         },
       );
