@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- 2026-12-07: shared status widgets (OmniAccelerANT TP-W9.4). `StatusLine` and `StatusNotice` take a
+  `StatusTone` (neutral, success, warning, error) and its colours from the theme: error and neutral from the
+  scheme's roles, success and warning from green and amber tonal palettes at the theme's brightness, or from a
+  `StatusColors` theme extension. Every tone meets the contrast guideline in both themes; an error notice is a
+  live region.
 - 2026-12-06: accessibility guidelines (OmniAccelerANT TP-W9.5). `registerAppLayoutTests(guidelines: true)`
   checks every route in the light and the dark theme against the tap-target, label and contrast guidelines.
   The brightness, language, social media, GitHub and download buttons name themselves to a screen reader;
