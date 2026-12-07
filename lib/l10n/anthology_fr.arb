@@ -66,5 +66,7 @@
   "agentFinished": "Terminé",
   "agentFinishedBudget": "Arrêté à la limite d'étapes, de jetons ou de temps",
   "agentFailed": "L'agent a échoué ({kind}) : {message}",
-  "downloadFile": "Télécharger"
+  "downloadFile": "Télécharger",
+  "chatThinking": "{chars} caractères de réflexion",
+  "chatThinkingShow": "La réflexion du modèle"
 }

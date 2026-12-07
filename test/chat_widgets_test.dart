@@ -110,6 +110,53 @@ void main() {
     expect(find.textContaining('Am Token-Limit abgeschnitten'), findsOneWidget);
   });
 
+  testWidgets('the thinking is counted, and its text opens on request', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        const ChatMessageList(
+          messages: [
+            ChatEntry(
+              role: ChatRole.assistant,
+              text: 'Paris.',
+              thinking: 'The capital of France is Paris.',
+              figures: ChatFigures(
+                completionTokens: 9,
+                timeToFirstTokenMs: 1,
+                decodeTokensPerSecond: 1,
+                finish: ChatFinish.stop,
+                thinkingChars: 31,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    expect(find.textContaining('31 characters of thinking'), findsOneWidget);
+    expect(find.text('The capital of France is Paris.'), findsNothing);
+    await tester.tap(find.text("The model's thinking"));
+    await tester.pumpAndSettle();
+    expect(find.text('The capital of France is Paris.'), findsOneWidget);
+  });
+
+  testWidgets(
+    'an answer without thinking shows neither the count nor the view',
+    (tester) async {
+      await tester.pumpWidget(
+        _app(
+          const ChatMessageList(
+            messages: [
+              ChatEntry(role: ChatRole.assistant, text: 'a', figures: _figures),
+            ],
+          ),
+        ),
+      );
+      expect(find.textContaining('of thinking'), findsNothing);
+      expect(find.byKey(const Key('chat-thinking')), findsNothing);
+    },
+  );
+
   testWidgets('send passes the trimmed text once and clears the field', (
     tester,
   ) async {

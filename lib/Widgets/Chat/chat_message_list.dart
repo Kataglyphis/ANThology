@@ -91,6 +91,8 @@ class ChatBubble extends StatelessWidget {
                       child: LinearProgressIndicator(),
                     ),
                   ),
+                if (entry.thinking.isNotEmpty)
+                  ChatThinking(text: entry.thinking),
                 if (entry.figures != null)
                   ChatFiguresLine(figures: entry.figures!),
               ],
@@ -117,6 +119,7 @@ class ChatFiguresLine extends StatelessWidget {
         figures.timeToFirstTokenMs.toStringAsFixed(0),
         figures.decodeTokensPerSecond.toStringAsFixed(1),
       ),
+      if (figures.thinkingChars > 0) l10n.chatThinking(figures.thinkingChars),
       if (figures.finish == ChatFinish.cancelled) l10n.chatStopped,
       if (figures.finish == ChatFinish.length) l10n.chatTruncated,
     ];
@@ -125,6 +128,37 @@ class ChatFiguresLine extends StatelessWidget {
       child: Text(
         parts.join(' · '),
         style: Theme.of(context).textTheme.labelSmall,
+      ),
+    );
+  }
+}
+
+/// The model's thinking, collapsed until the reader asks for it.
+class ChatThinking extends StatelessWidget {
+  const ChatThinking({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AnthologyLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        key: const Key('chat-thinking'),
+        tilePadding: EdgeInsets.zero,
+        childrenPadding: const EdgeInsets.only(bottom: 6),
+        dense: true,
+        title: Text(l10n.chatThinkingShow, style: theme.textTheme.labelMedium),
+        children: [
+          SelectableText(
+            text,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
       ),
     );
   }

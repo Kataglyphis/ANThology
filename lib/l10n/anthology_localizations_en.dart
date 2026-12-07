@@ -231,4 +231,12 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
 
   @override
   String get downloadFile => 'Download';
+
+  @override
+  String chatThinking(int chars) {
+    return '$chars characters of thinking';
+  }
+
+  @override
+  String get chatThinkingShow => 'The model\'s thinking';
 }

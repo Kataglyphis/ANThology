@@ -505,6 +505,18 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'Download'**
   String get downloadFile;
+
+  /// The figures line: how much the model thought before it answered; the answer leaves that out.
+  ///
+  /// In en, this message translates to:
+  /// **'{chars} characters of thinking'**
+  String chatThinking(int chars);
+
+  /// Title of the collapsed view that shows the model's thinking on request.
+  ///
+  /// In en, this message translates to:
+  /// **'The model\'s thinking'**
+  String get chatThinkingShow;
 }
 
 class _AnthologyLocalizationsDelegate

@@ -11,12 +11,16 @@ class ChatFigures {
     required this.timeToFirstTokenMs,
     required this.decodeTokensPerSecond,
     required this.finish,
+    this.thinkingChars = 0,
   });
 
   final int completionTokens;
   final double timeToFirstTokenMs;
   final double decodeTokensPerSecond;
   final ChatFinish finish;
+
+  /// Characters the model spent thinking before it answered; the answer leaves them out.
+  final int thinkingChars;
 }
 
 /// A message in the list; `streaming` while its text still grows.
@@ -26,6 +30,7 @@ class ChatEntry {
     required this.text,
     this.streaming = false,
     this.figures,
+    this.thinking = '',
   });
 
   final ChatRole role;
@@ -33,12 +38,20 @@ class ChatEntry {
   final bool streaming;
   final ChatFigures? figures;
 
-  /// The same message with more text, a finished state or its figures.
-  ChatEntry copyWith({String? text, bool? streaming, ChatFigures? figures}) =>
-      ChatEntry(
-        role: role,
-        text: text ?? this.text,
-        streaming: streaming ?? this.streaming,
-        figures: figures ?? this.figures,
-      );
+  /// The model's thinking, where its backend hands the text over; shown collapsed, on request.
+  final String thinking;
+
+  /// The same message with more text, a finished state, its figures or its thinking.
+  ChatEntry copyWith({
+    String? text,
+    bool? streaming,
+    ChatFigures? figures,
+    String? thinking,
+  }) => ChatEntry(
+    role: role,
+    text: text ?? this.text,
+    streaming: streaming ?? this.streaming,
+    figures: figures ?? this.figures,
+    thinking: thinking ?? this.thinking,
+  );
 }
