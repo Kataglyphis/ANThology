@@ -179,7 +179,17 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final config = anthologyMarkdownConfig(
       dark: isDark,
-      configs: [isDark ? PreConfig.darkConfig.copy() : PreConfig().copy()],
+      configs: [
+        isDark
+            // a11y-dark's own background: on markdown_widget's #555 its colours fall below 4.5:1.
+            ? PreConfig.darkConfig.copy(
+                decoration: const BoxDecoration(
+                  color: Color(0xff2b2b2b),
+                  borderRadius: BorderRadius.all(Radius.circular(8)),
+                ),
+              )
+            : PreConfig().copy(),
+      ],
     );
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,

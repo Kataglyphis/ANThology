@@ -56,6 +56,7 @@ class LandingPageEntryState extends State<LandingPageEntry> {
         children: [
           if (widget.githubRepo != null)
             IconButton(
+              tooltip: 'GitHub',
               icon: const FaIcon(FontAwesomeIcons.github),
               onPressed: () {
                 BrowserHelper.launchInBrowser(widget.githubRepo!);

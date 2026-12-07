@@ -17,7 +17,6 @@ class GenericNavBarPageConfig extends NavBarPageConfig {
   @override
   NavigationDestination getNavigationDestination(BuildContext context) {
     return NavigationDestination(
-      tooltip: '',
       icon: Icon(icon),
       label: labelBuilder(context),
       selectedIcon: Icon(selectedIcon),

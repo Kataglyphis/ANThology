@@ -15,10 +15,11 @@ class BrightnessButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isBright = Theme.of(context).brightness == Brightness.light;
-    return Tooltip(
-      preferBelow: showTooltipBelow,
-      message: message,
+    // The button's own tooltip, so a screen reader names it; the theme keeps where it shows.
+    return TooltipTheme(
+      data: TooltipTheme.of(context).copyWith(preferBelow: showTooltipBelow),
       child: IconButton(
+        tooltip: message,
         icon: isBright
             ? const Icon(Icons.dark_mode_outlined)
             : const Icon(Icons.light_mode_outlined),

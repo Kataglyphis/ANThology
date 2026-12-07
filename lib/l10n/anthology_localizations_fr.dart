@@ -230,4 +230,7 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
   String agentFailed(String kind, String message) {
     return 'L\'agent a échoué ($kind) : $message';
   }
+
+  @override
+  String get downloadFile => 'Télécharger';
 }
