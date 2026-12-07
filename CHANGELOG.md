@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- `ChatFigures.thinkingChars`: the figures line names how many characters the model spent thinking.
+- `ChatEntry.thinking` and `ChatThinking`: the model's thinking, collapsed under its answer until the reader opens it
+  (OmniAccelerANT, "A thinking model's reasoning can be read").
+
 - 2026-12-07: shared status widgets (OmniAccelerANT TP-W9.4). `StatusLine` and `StatusNotice` take a
   `StatusTone` (neutral, success, warning, error) and its colours from the theme: error and neutral from the
   scheme's roles, success and warning from green and amber tonal palettes at the theme's brightness, or from a

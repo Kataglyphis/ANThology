@@ -315,5 +315,18 @@
   "downloadFile": "Download",
   "@downloadFile": {
     "description": "Tooltip and screen-reader label of a file's download button"
+  },
+  "chatThinking": "{chars} characters of thinking",
+  "@chatThinking": {
+    "description": "The figures line: how much the model thought before it answered; the answer leaves that out.",
+    "placeholders": {
+      "chars": {
+        "type": "int"
+      }
+    }
+  },
+  "chatThinkingShow": "The model's thinking",
+  "@chatThinkingShow": {
+    "description": "Title of the collapsed view that shows the model's thinking on request."
   }
 }

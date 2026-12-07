@@ -234,4 +234,12 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
 
   @override
   String get downloadFile => 'Herunterladen';
+
+  @override
+  String chatThinking(int chars) {
+    return '$chars Zeichen Denken';
+  }
+
+  @override
+  String get chatThinkingShow => 'Was das Modell gedacht hat';
 }

@@ -66,5 +66,7 @@
   "agentFinished": "Fertig",
   "agentFinishedBudget": "Am Schritt-, Token- oder Zeitbudget angehalten",
   "agentFailed": "Der Agent ist fehlgeschlagen ({kind}): {message}",
-  "downloadFile": "Herunterladen"
+  "downloadFile": "Herunterladen",
+  "chatThinking": "{chars} Zeichen Denken",
+  "chatThinkingShow": "Was das Modell gedacht hat"
 }
