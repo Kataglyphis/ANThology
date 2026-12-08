@@ -88,6 +88,40 @@ Future<Set<String>> _assetsFromBundle(AssetBundle bundle) async {
   }
 }
 
+/// [markdown] in ANThology's look: no HTML comments, the dark or light config of the theme, and no page layout.
+class AnthologyMarkdownView extends StatelessWidget {
+  const AnthologyMarkdownView({super.key, required this.markdown});
+
+  final String markdown;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    // markdown_widget still imports flutter/material, so it needs the bridge outside an ANThology app too.
+    return anthologyMaterialBuilder(
+      context,
+      MarkdownWidget(
+        shrinkWrap: true,
+        data: withoutHtmlComments(markdown),
+        config: anthologyMarkdownConfig(
+          dark: isDark,
+          configs: [
+            isDark
+                // a11y-dark's own background: on markdown_widget's #555 its colours fall below 4.5:1.
+                ? PreConfig.darkConfig.copy(
+                    decoration: const BoxDecoration(
+                      color: Color(0xff2b2b2b),
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                    ),
+                  )
+                : PreConfig().copy(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class MarkdownFilePage extends StatefulWidget {
   const MarkdownFilePage({
     super.key,
@@ -176,21 +210,6 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final config = anthologyMarkdownConfig(
-      dark: isDark,
-      configs: [
-        isDark
-            // a11y-dark's own background: on markdown_widget's #555 its colours fall below 4.5:1.
-            ? PreConfig.darkConfig.copy(
-                decoration: const BoxDecoration(
-                  color: Color(0xff2b2b2b),
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                ),
-              )
-            : PreConfig().copy(),
-      ],
-    );
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -203,12 +222,7 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
               return SizedBox(
                 width: getMarkdownPageWidth(),
                 child: Center(
-                  child: MarkdownWidget(
-                    shrinkWrap: true,
-                    data: snapshot.data!,
-
-                    config: config,
-                  ),
+                  child: AnthologyMarkdownView(markdown: snapshot.data!),
                 ),
               );
             } else if (snapshot.hasError) {
