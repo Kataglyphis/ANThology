@@ -1,0 +1,3 @@
+# The Python tests import the flet-anthology package from its src/ layout.
+[environment]
+extra-paths = ["packages/flet-anthology/src"]

@@ -1,0 +1,22 @@
+[project]
+name = "flet-anthology"
+version = "0.1.0"
+description = "ANThology's widgets as Flet controls."
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "flet==1.1.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/Kataglyphis/ANThology"
+
+[tool.setuptools.package-data]
+"flutter.flet_anthology" = [
+    "pubspec.yaml",
+    "lib/**",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"

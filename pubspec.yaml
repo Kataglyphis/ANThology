@@ -37,6 +37,10 @@ dev_dependencies:
   # The fakes the consumers' tests use; its path dependency back on this package resolves to the root.
   anthology_test_support:
     path: packages/anthology_test_support
+  # The Flet extension's controls, tested here against the Flet Dart API they are written for.
+  flet_anthology:
+    path: packages/flet-anthology/src/flutter/flet_anthology
+  flet: ^1.1.4
   flutter_lints: ^6.0.0
 
 flutter:

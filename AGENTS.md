@@ -158,8 +158,8 @@ GITHUB_COM_TOKEN="$(gh auth token)" bash scripts/linux/renovate-local.sh
 
 | Workflow | What it runs |
 | --- | --- |
-| `docs.yml` | Lint gates, Dart checks (VM and Chrome), the docs site |
-| `submodule-pins.yml`, `code-quality-report.yml`, `renovate-entrypoint.yml` | Pin suite, quality report, Renovate check |
+| `docs.yml` | Lint gates, Dart checks (VM, Chrome), docs site |
+| `submodule-pins.yml`, `code-quality-report.yml`, `renovate-entrypoint.yml`, `python-static.yml` | Pins, quality report, Renovate check, Python static |
 
 ## 6. Docs owned by this repo
 

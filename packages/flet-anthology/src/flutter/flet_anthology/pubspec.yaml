@@ -1,0 +1,16 @@
+name: flet_anthology
+description: ANThology's widgets as Flet controls.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flet: ^1.1.4
+  # The repository root, five levels up from this package.
+  anthology:
+    path: ../../../../..
