@@ -126,10 +126,12 @@ KataglyphisAppShell<(AppSettings, UserSettings)> _shell(
   Locale? initialLocale,
   List<Locale> preferredLocales = const <Locale>[],
   AppShellThemeBuilder? themeBuilder,
+  AppShellOverlayBuilder? overlayBuilder,
 }) {
   return KataglyphisAppShell<(AppSettings, UserSettings)>(
     loadBootstrapData: load,
     themeBuilder: themeBuilder,
+    overlayBuilder: overlayBuilder,
     fallbackLocales: fallbackLocales,
     initialLocale: initialLocale,
     preferredLocales: preferredLocales,
@@ -243,6 +245,39 @@ void main() {
     );
     expect(calls.first.$2, ColorSeed.baseColor.color);
     expect(calls.first.$3, kAppShellFontFamily);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('an overlayBuilder wraps every page and gets the router', (
+    WidgetTester tester,
+  ) async {
+    GoRouter? seen;
+    await tester.pumpWidget(
+      _shell(
+        () async =>
+            (_appSettings(supportedLocales: <String>['en']), _userSettings()),
+        overlayBuilder: (BuildContext context, Widget child, GoRouter router) {
+          seen = router;
+          return Stack(
+            textDirection: TextDirection.ltr,
+            children: <Widget>[
+              child,
+              Text(
+                'overlay ${Localizations.localeOf(context)}',
+                textDirection: TextDirection.ltr,
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('overlay en'), findsOneWidget);
+    expect(find.text('locale=en'), findsOneWidget);
+    expect(
+      seen,
+      same(GoRouter.of(tester.element(find.byKey(const ValueKey('draft'))))),
+    );
     await tester.pumpWidget(const SizedBox());
   });
 
