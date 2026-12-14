@@ -4,6 +4,8 @@
 
 ### Added
 
+- `KataglyphisAppShell.overlayBuilder`: an app wraps every routed page with its own layer, such as a command
+  palette, below the theme and localizations and with the shell's `GoRouter`.
 - `KataglyphisAppShell.themeBuilder`: an app builds its own light and dark theme from the brightness, seed and
   font family; without it the seeded Material 3 themes stay (jotrockenmitlocken's sky-compass look).
 - `ChatFigures.thinkingChars`: the figures line names how many characters the model spent thinking.

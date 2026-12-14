@@ -31,6 +31,10 @@ typedef AppShellBindingBuilder<T> =
 typedef AppShellThemeBuilder =
     ThemeData Function(Brightness brightness, Color seed, String fontFamily);
 
+/// Wraps the routed app, below [MaterialApp]'s theme and localizations; [router] navigates from there.
+typedef AppShellOverlayBuilder =
+    Widget Function(BuildContext context, Widget child, GoRouter router);
+
 /// Builds the screen shown while [AppShellDataLoader] is still running.
 typedef AppShellLoadingBuilder = Widget Function(BuildContext context);
 
@@ -144,6 +148,7 @@ class KataglyphisAppShell<T> extends StatefulWidget {
     this.loadingBuilder,
     this.errorBuilder,
     this.themeBuilder,
+    this.overlayBuilder,
   });
 
   /// Runs once, from `initState`.
@@ -183,6 +188,9 @@ class KataglyphisAppShell<T> extends StatefulWidget {
 
   /// Overrides the seeded Material 3 themes; null keeps them.
   final AppShellThemeBuilder? themeBuilder;
+
+  /// Adds app-wide layers over every page, such as a command palette; null adds none.
+  final AppShellOverlayBuilder? overlayBuilder;
 
   @override
   State<KataglyphisAppShell<T>> createState() => _KataglyphisAppShellState<T>();
@@ -468,10 +476,16 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
             appAttributes.appSettings,
           );
           return MaterialApp.router(
-            builder: (context, child) => anthologyMaterialBuilder(
-              context,
-              AppAttributesScope(attributes: appAttributes, child: child!),
-            ),
+            builder: (context, child) {
+              final AppShellOverlayBuilder? overlay = widget.overlayBuilder;
+              final Widget routed = overlay == null
+                  ? child!
+                  : overlay(context, child!, routerConfig);
+              return anthologyMaterialBuilder(
+                context,
+                AppAttributesScope(attributes: appAttributes, child: routed),
+              );
+            },
             debugShowCheckedModeBanner: false,
             localizationsDelegates: localizationsDelegates,
             onGenerateTitle: (BuildContext context) =>
