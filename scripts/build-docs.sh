@@ -33,6 +33,7 @@ DARTDOC_BUILD_CLEAN_CMD=(flutter pub get)
 DARTDOC_BUILD_GUIDES=(
   "${KATAGLYPHIS_REPO_ROOT}/docs/getting-started.md|getting-started|Getting started"
   "${KATAGLYPHIS_REPO_ROOT}/docs/chat-widgets.md|chat-widgets|Chat widgets"
+  "${KATAGLYPHIS_REPO_ROOT}/docs/ci.md|ci|Continuous integration"
 )
 
 # shellcheck source=/dev/null
