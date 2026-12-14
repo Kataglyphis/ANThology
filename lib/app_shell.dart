@@ -27,6 +27,10 @@ typedef AppShellBindingBuilder<T> =
       KataglyphisAppShellRuntime runtime,
     );
 
+/// Builds one of the two app themes; an app that wants its own look passes this instead of the seeded default.
+typedef AppShellThemeBuilder =
+    ThemeData Function(Brightness brightness, Color seed, String fontFamily);
+
 /// Builds the screen shown while [AppShellDataLoader] is still running.
 typedef AppShellLoadingBuilder = Widget Function(BuildContext context);
 
@@ -139,6 +143,7 @@ class KataglyphisAppShell<T> extends StatefulWidget {
     this.preferredLocales = const <Locale>[],
     this.loadingBuilder,
     this.errorBuilder,
+    this.themeBuilder,
   });
 
   /// Runs once, from `initState`.
@@ -175,6 +180,9 @@ class KataglyphisAppShell<T> extends StatefulWidget {
 
   /// Overrides the default failure screen.
   final AppShellErrorBuilder? errorBuilder;
+
+  /// Overrides the seeded Material 3 themes; null keeps them.
+  final AppShellThemeBuilder? themeBuilder;
 
   @override
   State<KataglyphisAppShell<T>> createState() => _KataglyphisAppShellState<T>();
@@ -400,20 +408,23 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
     );
   }
 
+  ThemeData _theme(Brightness brightness) {
+    final AppShellThemeBuilder? builder = widget.themeBuilder;
+    if (builder != null) {
+      return builder(brightness, colorSelected.color, widget.fontFamily);
+    }
+    return ThemeData(
+      fontFamily: widget.fontFamily,
+      colorSchemeSeed: colorSelected.color,
+      useMaterial3: true,
+      brightness: brightness,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final ThemeData darkTheme = ThemeData(
-      fontFamily: widget.fontFamily,
-      colorSchemeSeed: colorSelected.color,
-      useMaterial3: true,
-      brightness: Brightness.dark,
-    );
-    final ThemeData lightTheme = ThemeData(
-      fontFamily: widget.fontFamily,
-      colorSchemeSeed: colorSelected.color,
-      useMaterial3: true,
-      brightness: Brightness.light,
-    );
+    final ThemeData darkTheme = _theme(Brightness.dark);
+    final ThemeData lightTheme = _theme(Brightness.light);
     return FutureBuilder<T>(
       future: _bootstrapData,
       builder: (BuildContext context, AsyncSnapshot<T> data) {

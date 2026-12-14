@@ -125,9 +125,11 @@ KataglyphisAppShell<(AppSettings, UserSettings)> _shell(
   List<Locale> fallbackLocales = const <Locale>[Locale('en')],
   Locale? initialLocale,
   List<Locale> preferredLocales = const <Locale>[],
+  AppShellThemeBuilder? themeBuilder,
 }) {
   return KataglyphisAppShell<(AppSettings, UserSettings)>(
     loadBootstrapData: load,
+    themeBuilder: themeBuilder,
     fallbackLocales: fallbackLocales,
     initialLocale: initialLocale,
     preferredLocales: preferredLocales,
@@ -213,6 +215,36 @@ void main() {
       expect(_FakeRoutesCreator.routersBuilt, before);
     },
   );
+
+  testWidgets('a themeBuilder replaces both seeded themes', (
+    WidgetTester tester,
+  ) async {
+    final List<(Brightness, Color, String)> calls = [];
+    await tester.pumpWidget(
+      _shell(
+        () async =>
+            (_appSettings(supportedLocales: <String>['en']), _userSettings()),
+        themeBuilder: (Brightness brightness, Color seed, String fontFamily) {
+          calls.add((brightness, seed, fontFamily));
+          return ThemeData(
+            brightness: brightness,
+            scaffoldBackgroundColor: const Color(0xFF123456),
+          );
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    final MaterialApp app = tester.widget(find.byType(MaterialApp));
+    expect(app.theme?.scaffoldBackgroundColor, const Color(0xFF123456));
+    expect(app.darkTheme?.scaffoldBackgroundColor, const Color(0xFF123456));
+    expect(
+      calls.map(((Brightness, Color, String) c) => c.$1).toSet(),
+      <Brightness>{Brightness.light, Brightness.dark},
+    );
+    expect(calls.first.$2, ColorSeed.baseColor.color);
+    expect(calls.first.$3, kAppShellFontFamily);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   testWidgets('shows the progress indicator until the loader completes', (
     WidgetTester tester,
