@@ -24,7 +24,7 @@ class OpenButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
+    return OutlinedButton(
       onPressed: isDisabled()
           ? null
           : () => performFileAction(
@@ -33,13 +33,7 @@ class OpenButton extends StatelessWidget {
                 assetFullPath,
               ),
             ),
-      style: ElevatedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-      ),
-      child: Text(
-        AnthologyLocalizations.of(context)!.openLabel,
-        style: Theme.of(context).textTheme.titleMedium,
-      ),
+      child: Text(AnthologyLocalizations.of(context)!.openLabel),
     );
   }
 }

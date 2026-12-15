@@ -3,8 +3,6 @@ import 'package:anthology/material_compatibility.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'package:markdown_widget/markdown_widget.dart';
-import 'package:anthology/Decoration/row_divider.dart';
-import 'package:anthology/constants.dart';
 
 // A fenced code block, kept whole, or an HTML comment, which markdown_widget would print as text.
 final RegExp _fenceOrComment = RegExp(
@@ -170,16 +168,13 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
     }
   }
 
-  double getMarkdownPageWidth() {
-    return responsiveWidth(MediaQuery.of(context).size.width, large: 0.7);
-  }
-
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final config = anthologyMarkdownConfig(
       dark: isDark,
       configs: [
+        ..._themed(Theme.of(context)),
         isDark
             // a11y-dark's own background: on markdown_widget's #555 its colours fall below 4.5:1.
             ? PreConfig.darkConfig.copy(
@@ -191,35 +186,48 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
             : PreConfig().copy(),
       ],
     );
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        rowDivider,
-        FutureBuilder<String>(
-          future: _markupFileContent,
-          builder: (context, snapshot) {
-            if (snapshot.hasData) {
-              return SizedBox(
-                width: getMarkdownPageWidth(),
-                child: Center(
-                  child: MarkdownWidget(
-                    shrinkWrap: true,
-                    data: snapshot.data!,
-
-                    config: config,
-                  ),
-                ),
-              );
-            } else if (snapshot.hasError) {
-              return Text('${snapshot.error}');
-            } else {
-              return const CircularProgressIndicator();
-            }
-          },
-        ),
-        const SizedBox(height: 10),
-      ],
+    return FutureBuilder<String>(
+      future: _markupFileContent,
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          return MarkdownWidget(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            data: snapshot.data!,
+            config: config,
+          );
+        } else if (snapshot.hasError) {
+          return Text('${snapshot.error}');
+        } else {
+          return const Center(child: CircularProgressIndicator());
+        }
+      },
     );
   }
+}
+
+/// Headings, text and links in the app's theme: markdown_widget's own link blue is unreadable on a dark page.
+List<WidgetConfig> _themed(ThemeData theme) {
+  final TextTheme text = theme.textTheme;
+  final ColorScheme scheme = theme.colorScheme;
+  return <WidgetConfig>[
+    PConfig(
+      textStyle: (text.bodyLarge ?? const TextStyle()).copyWith(height: 1.6),
+    ),
+    LinkConfig(
+      style: TextStyle(
+        color: scheme.primary,
+        decoration: TextDecoration.underline,
+        decorationColor: scheme.primary,
+      ),
+    ),
+    H1Config(style: text.displaySmall ?? const TextStyle()),
+    H2Config(style: text.headlineSmall ?? const TextStyle()),
+    H3Config(style: text.titleLarge ?? const TextStyle()),
+    HrConfig(height: 1, color: scheme.outlineVariant),
+    BlockquoteConfig(
+      sideColor: scheme.primary,
+      textColor: scheme.onSurfaceVariant,
+    ),
+  ];
 }

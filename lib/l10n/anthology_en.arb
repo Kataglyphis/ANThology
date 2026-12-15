@@ -110,7 +110,7 @@
   },
   "myPerfectDay": "My perfect Day",
   "@myPerfectDay": {
-    "description": "Title of the pie chart breaking a day down into activities."
+    "description": "Title of the bars breaking a day down into activities."
   },
   "sleep": "Sleep",
   "@sleep": {
@@ -328,5 +328,38 @@
   "chatThinkingShow": "The model's thinking",
   "@chatThinkingShow": {
     "description": "Title of the collapsed view that shows the model's thinking on request."
+  },
+  "pageNotFound": "This page does not exist",
+  "@pageNotFound": {
+    "description": "Title of the 404 page."
+  },
+  "pageNotFoundHint": "The link may be out of date, or the address has a typo.",
+  "@pageNotFoundHint": {
+    "description": "Introduction of the 404 page."
+  },
+  "toStartPage": "Go to the start page",
+  "@toStartPage": {
+    "description": "Button of the 404 page."
+  },
+  "columnTitle": "Title",
+  "@columnTitle": {
+    "description": "Column of the blog-post overview: the post."
+  },
+  "columnDate": "Date",
+  "@columnDate": {
+    "description": "Column of the blog-post overview: its last change."
+  },
+  "columnArticle": "Article",
+  "@columnArticle": {
+    "description": "Column of the blog-post overview: the link to the post."
+  },
+  "hoursShort": "{hours} h",
+  "@hoursShort": {
+    "description": "How long an activity of the perfect day takes.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
   }
 }

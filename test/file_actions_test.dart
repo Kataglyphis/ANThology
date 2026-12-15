@@ -60,7 +60,7 @@ void main() {
   ) async {
     final actions = _Actions();
     await _mount(tester, actions);
-    await tester.tap(find.byType(ElevatedButton));
+    await tester.tap(find.byType(OutlinedButton));
     await tester.tap(find.byIcon(Icons.file_download));
     await tester.pump();
     expect(actions.opened, ['packages/anthology/example.pdf']);
@@ -72,7 +72,7 @@ void main() {
     'native action failures show feedback without an uncaught callback error',
     (tester) async {
       await _mount(tester, _Actions()..fail = true);
-      await tester.tap(find.byType(ElevatedButton));
+      await tester.tap(find.byType(OutlinedButton));
       await tester.pump();
       expect(find.text('Could not open or save this file.'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -110,7 +110,7 @@ void main() {
       ),
     );
     expect(FileActionsScope.of(outside), same(defaultFileActions));
-    await tester.tap(find.byType(ElevatedButton));
+    await tester.tap(find.byType(OutlinedButton));
     await tester.tap(find.byIcon(Icons.file_download));
     await tester.pump();
     expect(actions.opened, ['packages/anthology/a.pdf']);

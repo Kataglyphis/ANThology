@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
-import 'package:anthology/Layout/ResponsiveDesign/single_page.dart';
+import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Media/Files/file.dart';
 import 'package:anthology/Media/Files/file_table.dart';
 import 'package:anthology/Media/Markdown/markdown_page.dart';
@@ -102,21 +102,24 @@ class MarkdownContentPage extends StatelessWidget {
         )
         .toList();
 
-    return SinglePage(
+    return ContentPage(
       footer: footer,
       appAttributes: appAttributes,
-      showMediumSizeLayout: appAttributes.showMediumSizeLayout,
-      showLargeSizeLayout: appAttributes.showLargeSizeLayout,
-      children: [
-        MarkdownFilePage(
-          currentLocale: Localizations.localeOf(context),
-          filePathDe: '',
-          filePathEn: resolvedConfig.filePath,
-          imageDirectory: resolvedConfig.imageDir,
-          useLightMode: appAttributes.useLightMode,
-        ),
-        FileTable(title: appendixTitle, docs: docs),
-      ],
+      maxWidth: 760,
+      builder: (BuildContext context, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          MarkdownFilePage(
+            currentLocale: Localizations.localeOf(context),
+            filePathDe: '',
+            filePathEn: resolvedConfig.filePath,
+            imageDirectory: resolvedConfig.imageDir,
+            useLightMode: appAttributes.useLightMode,
+          ),
+          const SizedBox(height: 32),
+          FileTable(title: appendixTitle, docs: docs),
+        ],
+      ),
     );
   }
 }

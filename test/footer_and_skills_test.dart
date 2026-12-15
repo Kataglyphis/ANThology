@@ -183,17 +183,21 @@ void main() {
     WidgetTester tester,
   ) async {
     await _pumpSkills(tester, 360);
-    expect(find.byType(Table), findsNothing);
     expect(find.text('Programmiersprachen'), findsOneWidget);
-    expect(find.text('• C++\n• Rust'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('C++')).dy,
+      greaterThan(tester.getBottomLeft(find.text('Programmiersprachen')).dy),
+    );
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('on a wide screen the skills stay a table', (
+  testWidgets('on a wide screen the skills stand beside their title', (
     WidgetTester tester,
   ) async {
     await _pumpSkills(tester, 1200);
-    expect(find.byType(Table), findsOneWidget);
-    expect(find.text('• C++\n• Rust'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('C++')).dx,
+      greaterThan(tester.getTopRight(find.text('Programmiersprachen')).dx),
+    );
   });
 }

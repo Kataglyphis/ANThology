@@ -42,8 +42,12 @@ AnthologyTable<_Row> _table(
 );
 
 /// Hosts [child] on a desktop-sized page under a router, so a link cell can navigate.
-Future<void> _pump(WidgetTester tester, Widget child) async {
-  tester.view.physicalSize = const Size(1600, 1200);
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  double width = 1600,
+}) async {
+  tester.view.physicalSize = Size(width, 1200);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final router = GoRouter(
@@ -63,16 +67,13 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
 DataTable _shownTable(WidgetTester tester) =>
     tester.widget<DataTable>(find.byType(DataTable));
 
-/// The data rows shown, without the blank ones that fill a page.
-List<DataRow> _rows(WidgetTester tester) => [
-  for (final row in _shownTable(tester).rows)
-    if ((row.cells.first.child as SizedBox).child != null) row,
-];
+List<DataRow> _rows(WidgetTester tester) => _shownTable(tester).rows;
+
+SizedBox _box(DataCell cell) => (cell.child as Padding).child! as SizedBox;
 
 /// What the first cell of each row shows, top to bottom.
 List<String> _firstColumn(WidgetTester tester) => [
-  for (final row in _rows(tester))
-    ((row.cells.first.child as SizedBox).child! as Text).data!,
+  for (final row in _rows(tester)) (_box(row.cells.first).child! as Text).data!,
 ];
 
 List<_Row> _books() => [
@@ -146,16 +147,47 @@ void main() {
         ),
       );
       final cells = _rows(tester).single.cells;
-      final widths = [for (final c in cells) (c.child as SizedBox).width!];
+      final widths = [for (final c in cells) _box(c).width!];
       expect(widths[1] / widths[0], closeTo(2, 1e-9));
       expect(widths[2] / widths[0], closeTo(3, 1e-9));
       // An empty link cell shows nothing to press; a filled one opens its route.
-      expect((cells[1].child as SizedBox).child, isA<Text>());
+      expect(_box(cells[1]).child, isA<Text>());
       await tester.tap(find.widgetWithText(TextButton, 'Open'));
       await tester.pumpAndSettle();
       expect(find.text('the review'), findsOneWidget);
     },
   );
+
+  testWidgets('on a phone each row is an entry, with every cell in view', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      width: 360,
+      _table(
+        [
+          _Row(['Dune', 'A desert planet', '978-3', '/review']),
+          for (var i = 0; i < 10; i++) _Row(['Book $i', '', '', '']),
+        ],
+        kinds: const [_text, _text, _text, _link],
+        spacing: const [0.2, 0.2, 0.2, 0.2],
+      ),
+    );
+    expect(find.byType(DataTable), findsNothing);
+    expect(find.text('A desert planet'), findsOneWidget);
+    expect(find.text('Column 2: 978-3'), findsOneWidget);
+    expect(find.text('Book 8'), findsOneWidget);
+    expect(find.text('Book 9'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byIcon(Icons.chevron_right));
+    await tester.pumpAndSettle();
+    expect(find.text('Book 9'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.chevron_left));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    expect(find.text('the review'), findsOneWidget);
+  });
 
   group('CsvDataList', () {
     testWidgets(

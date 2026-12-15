@@ -11,13 +11,9 @@ class DownloadButton extends StatelessWidget {
     required this.assetFullPath,
     this.fileActions,
     this.iconSize = 44,
-    this.outline,
   });
 
   final double iconSize;
-
-  /// A rounded outline drawn by the button itself, so it never takes room from the tap target.
-  final Color? outline;
 
   @override
   Widget build(BuildContext context) {
@@ -27,15 +23,6 @@ class DownloadButton extends StatelessWidget {
       onPressed: () => performFileAction(
         context,
         () => (fileActions ?? FileActionsScope.of(context)).save(assetFullPath),
-      ),
-      style: ElevatedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-        shape: outline == null
-            ? null
-            : RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                side: BorderSide(color: outline!, width: 3),
-              ),
       ),
     );
   }

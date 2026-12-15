@@ -68,5 +68,12 @@
   "agentFailed": "L'agent a échoué ({kind}) : {message}",
   "downloadFile": "Télécharger",
   "chatThinking": "{chars} caractères de réflexion",
-  "chatThinkingShow": "La réflexion du modèle"
+  "chatThinkingShow": "La réflexion du modèle",
+  "pageNotFound": "Cette page n’existe pas",
+  "pageNotFoundHint": "Le lien est peut-être périmé, ou l’adresse contient une faute de frappe.",
+  "toStartPage": "Aller à la page d’accueil",
+  "columnTitle": "Titre",
+  "columnDate": "Date",
+  "columnArticle": "Article",
+  "hoursShort": "{hours} h"
 }
