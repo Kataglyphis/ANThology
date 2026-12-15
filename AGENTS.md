@@ -67,7 +67,7 @@ runs it, so fix behaviour in the hub, never in the wrapper.
   `.antfrastructure-shared.manifest` declares only the copied bootstrap.
 - Never `dart format .`: the gate formats tracked files, so a new `.dart` file escapes the format check
   until it is `git add`ed
-  ([hub § dart format](third_party/ANTfrastructure/docs/code-quality-tooling.md#dart-format-the-tracked-files-in-the-floors-style)).
+  ([hub § dart format](third_party/ANTfrastructure/docs/cpp-and-python-tooling.md#dart-format-the-tracked-files-in-the-floors-style)).
 - Never pass `--strict false` to the Dart gate; `scripts/run-dart-checks.sh` takes only `--test-platform`.
 - Mark a test that reads the checkout or loads an asset through `rootBundle` `@TestOn('vm')`, and a
   browser-only one `@TestOn('browser')`: the suite runs on the VM and in Chrome.
