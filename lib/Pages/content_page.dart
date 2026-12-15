@@ -1,0 +1,100 @@
+import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/app_attributes.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// A scrolling page of an app's own content: a title, an introduction, then whatever [builder] returns.
+///
+/// On a phone the [footer] ends the page; on wider screens the shell shows it under every page instead.
+class ContentPage extends StatelessWidget {
+  const ContentPage({
+    super.key,
+    required this.appAttributes,
+    required this.footer,
+    required this.title,
+    required this.builder,
+    this.intro,
+    this.note,
+    this.maxWidth = 1100,
+  });
+
+  /// From this width on the page is wide: larger margins, and [builder] may put things side by side.
+  static const double wideFrom = 900;
+
+  final AppAttributes appAttributes;
+  final Footer footer;
+  final String title;
+
+  /// A short text under the title, kept to a readable line length.
+  final String? intro;
+
+  /// A quieter line under the introduction, such as the date of the data.
+  final String? note;
+
+  /// The widest the content gets; it stays at the leading edge.
+  final double maxWidth;
+
+  final Widget Function(BuildContext context, bool wide) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final TextTheme text = theme.textTheme;
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final bool wide = constraints.maxWidth >= wideFrom;
+        return ListView(
+          children: <Widget>[
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: wide ? 56 : 24,
+                vertical: 48,
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.topStart,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: maxWidth),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Semantics(
+                        // Its own node: merged into the page's text, it would not be a heading.
+                        container: true,
+                        header: true,
+                        child: Text(title, style: text.displayMedium),
+                      ),
+                      if (intro case final String intro) ...<Widget>[
+                        const SizedBox(height: 16),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 680),
+                          child: Text(
+                            intro,
+                            style: text.bodyLarge?.copyWith(height: 1.55),
+                          ),
+                        ),
+                      ],
+                      if (note case final String note) ...<Widget>[
+                        const SizedBox(height: 8),
+                        Text(
+                          note,
+                          style: text.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 32),
+                      builder(context, wide),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            if (!appAttributes.appSettings.disableFooter &&
+                !appAttributes.showMediumSizeLayout &&
+                !appAttributes.showLargeSizeLayout)
+              footer,
+          ],
+        );
+      },
+    );
+  }
+}

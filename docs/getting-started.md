@@ -55,6 +55,15 @@ real bottom navigation, brightness and language buttons. Consumers provide their
 route list and navigation target; see its
 [README](https://github.com/Kataglyphis/ANThology/blob/develop/packages/anthology_test_support/README.md).
 
+## Pages, commands and the owner's profile
+
+- `ContentPage` lays out a page of an app's own content. Its `builder` learns whether the screen is wide.
+- `CommandPalette` goes into `KataglyphisAppShell.overlayBuilder`. The app supplies the commands and the texts;
+  Ctrl+K, Cmd+K or `CommandPalette.open` shows them.
+- `parseKataglyphisProfile` reads `profile/profile.json` of the
+  [Kataglyphis repository](https://github.com/Kataglyphis/Kataglyphis). The app mounts that repository as a submodule
+  at `third_party/Kataglyphis` and lists `profile/` and `profile/skills/` in its assets.
+
 ## Dependency upgrades
 
 The Renovate GitHub App opens the upgrade pull requests; Dependabot is off. The local CLI reports

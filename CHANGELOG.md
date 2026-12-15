@@ -4,6 +4,9 @@
 
 ### Added
 
+- Three parts that grew in jotrockenmitlocken, for every app: `CommandPalette` (Ctrl+K or Cmd+K searches the app's
+  commands), `ContentPage` (title, introduction, content and the phone's footer) and `parseKataglyphisProfile`
+  (the owner's details from the Kataglyphis repository as `UserSettings`).
 - `KataglyphisAppShell.overlayBuilder`: an app wraps every routed page with its own layer, such as a command
   palette, below the theme and localizations and with the shell's `GoRouter`.
 - `KataglyphisAppShell.themeBuilder`: an app builds its own light and dark theme from the brightness, seed and
