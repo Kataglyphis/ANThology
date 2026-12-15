@@ -4,6 +4,8 @@
 
 ### Changed
 
+- A push to `main` is a release now: `release.yml` runs the checks, publishes the docs and tags `v<version>`, by the
+  [family's versioning rule](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/versioning.md). The README shows the newest release.
 - Every shared page has one calm frame: `ContentPage` with its new `PageHeader`. The tables, text pages, licences,
   blog overview, SQLite check and 404 page use it. The thick mint borders are gone.
 - `AnthologyTable` pages without blank rows, and on a phone it shows each row as an entry, so no column is cut off.

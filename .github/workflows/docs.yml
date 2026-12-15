@@ -5,7 +5,16 @@ permissions:
 
 on:
   push:
-    branches: ["main", "develop"]
+    branches: ["develop"]
+  # release.yml calls it on main, so one run checks, publishes the site and releases.
+  workflow_call:
+    secrets:
+      SERVER:
+        required: false
+      USERNAME:
+        required: false
+      PW:
+        required: false
   # Pull requests too: the gates below are this repo's only pre-merge verdict.
   pull_request:
     branches: ["main", "develop"]

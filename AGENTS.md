@@ -98,8 +98,8 @@ The wrappers find the hub at `third_party/ANTfrastructure` after `git submodule 
 
 - Turn on the hooks once per clone:
   `git config core.hooksPath third_party/ANTfrastructure/shared/linux/templates/git-hooks`.
-- Workflows, each described in [docs/ci.md](docs/ci.md): `docs.yml`, `submodule-pins.yml`,
-  `code-quality-report.yml`, `renovate-entrypoint.yml`.
+- [docs/ci.md](docs/ci.md) describes the workflows. On a push or pull request: `docs.yml`, `submodule-pins.yml`,
+  `code-quality-report.yml`, `renovate-entrypoint.yml`. On `main`: `release.yml`.
 
 ## 6. Docs owned by this repo
 
