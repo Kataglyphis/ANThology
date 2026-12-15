@@ -266,7 +266,7 @@ abstract class AnthologyLocalizations {
   /// **'Note: on the web, sqlite3.wasm must be served beside the page (the build copies web/sqlite3.wasm there).'**
   String get sqliteWebHint;
 
-  /// Title of the pie chart breaking a day down into activities.
+  /// Title of the bars breaking a day down into activities.
   ///
   /// In en, this message translates to:
   /// **'My perfect Day'**
@@ -517,6 +517,48 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'The model\'s thinking'**
   String get chatThinkingShow;
+
+  /// Title of the 404 page.
+  ///
+  /// In en, this message translates to:
+  /// **'This page does not exist'**
+  String get pageNotFound;
+
+  /// Introduction of the 404 page.
+  ///
+  /// In en, this message translates to:
+  /// **'The link may be out of date, or the address has a typo.'**
+  String get pageNotFoundHint;
+
+  /// Button of the 404 page.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the start page'**
+  String get toStartPage;
+
+  /// Column of the blog-post overview: the post.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get columnTitle;
+
+  /// Column of the blog-post overview: its last change.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get columnDate;
+
+  /// Column of the blog-post overview: the link to the post.
+  ///
+  /// In en, this message translates to:
+  /// **'Article'**
+  String get columnArticle;
+
+  /// How long an activity of the perfect day takes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String hoursShort(int hours);
 }
 
 class _AnthologyLocalizationsDelegate

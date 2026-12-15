@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:anthology/Layout/ResponsiveDesign/single_page.dart';
+import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Pages/DataPage/BlockOverviewPage/block_entry.dart';
 import 'package:anthology/Pages/DataPage/BlockOverviewPage/block_entry_list.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
@@ -41,22 +41,22 @@ class BlockOverviewPageState extends State<BlockOverviewPage> {
           ),
         )
         .toList();
-    return SinglePage(
-      footer: widget.footer,
+    return ContentPage(
       appAttributes: widget.appAttributes,
-      showMediumSizeLayout: widget.appAttributes.showMediumSizeLayout,
-      showLargeSizeLayout: widget.appAttributes.showLargeSizeLayout,
-      children: [
-        BlockEntryList(
-          entryRedirectText: localizations.entryRedirectText,
-          appAttributes: widget.appAttributes,
-          title: localizations.blockEntryOverview,
-          description: "${localizations.blockEntryOverviewDescription}😺",
-          sortColumnIndex: 2,
-          dataCategories: const ["Titel", "Date", "Comment"],
-          data: blockEntries,
-        ),
-      ],
+      footer: widget.footer,
+      builder: (_, _) => BlockEntryList(
+        entryRedirectText: localizations.entryRedirectText,
+        appAttributes: widget.appAttributes,
+        title: localizations.blockEntryOverview,
+        description: "${localizations.blockEntryOverviewDescription} 😺",
+        sortColumnIndex: 2,
+        dataCategories: <String>[
+          localizations.columnTitle,
+          localizations.columnDate,
+          localizations.columnArticle,
+        ],
+        data: blockEntries,
+      ),
     );
   }
 }

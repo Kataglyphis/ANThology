@@ -1,5 +1,5 @@
-import 'package:anthology/Media/Download/download_file_icon.dart';
 import 'package:anthology/Media/Files/file.dart';
+import 'package:anthology/Media/Files/file_tile.dart';
 import 'package:anthology/Pages/Home/Widgets/brightness_button.dart';
 import 'package:anthology/Pages/Home/Widgets/language_button.dart';
 import 'package:anthology/SocialMedia/social_media_widgets.dart';
@@ -57,16 +57,12 @@ void main() {
                 ),
                 SizedBox(
                   width: 300,
-                  child: ListTile(
-                    dense: true,
-                    leading: FileDownloadIcon(
-                      document: File(
-                        title: 'a.pdf',
-                        additionalInfo: '',
-                        baseDir: 'assets/',
-                      ),
+                  child: FileTile(
+                    currentDocument: File(
+                      title: 'a.pdf',
+                      additionalInfo: '',
+                      baseDir: 'assets/',
                     ),
-                    title: const Text('a.pdf'),
                   ),
                 ),
               ],

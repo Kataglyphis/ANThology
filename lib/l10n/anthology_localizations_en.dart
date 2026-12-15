@@ -239,4 +239,28 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
 
   @override
   String get chatThinkingShow => 'The model\'s thinking';
+
+  @override
+  String get pageNotFound => 'This page does not exist';
+
+  @override
+  String get pageNotFoundHint =>
+      'The link may be out of date, or the address has a typo.';
+
+  @override
+  String get toStartPage => 'Go to the start page';
+
+  @override
+  String get columnTitle => 'Title';
+
+  @override
+  String get columnDate => 'Date';
+
+  @override
+  String get columnArticle => 'Article';
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours h';
+  }
 }

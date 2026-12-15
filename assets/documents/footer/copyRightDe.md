@@ -7,8 +7,7 @@ Dieses Werk ist lizenziert unter der [Creative Commons Namensnennung 4.0 Interna
 ### Sie sind frei zu:
 
 - **Teilen** — das Material in jedwedem Format oder Medium vervielfältigen und weiterverbreiten
-- **Bearbeiten** — das Material remixen, verändern und darauf aufbauen
-und zwar für jedweden Zweck, sogar kommerziell.
+- **Bearbeiten** — das Material remixen, verändern und darauf aufbauen und zwar für jedweden Zweck, sogar kommerziell.
 
 Der Lizenzgeber kann diese Freiheiten nicht widerrufen solange Sie die Lizenzbedingungen einhalten.
 

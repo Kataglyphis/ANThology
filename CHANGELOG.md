@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Every shared page has one calm frame: `ContentPage` with its new `PageHeader`. The tables, text pages, licences,
+  blog overview, SQLite check and 404 page use it. The thick mint borders are gone.
+- `AnthologyTable` pages without blank rows, and on a phone it shows each row as an entry, so no column is cut off.
+- The wide footer takes two lines instead of five. Links in Markdown take the theme's primary colour: their blue was
+  unreadable on a dark page.
+- `AboutMeTable`, `SkillTable`, `PerfectDay`, `FileTable` and `DataPageEntry` are redrawn. `PerfectDay` shows bars
+  in the theme's colour. `File.label` names a file for readers.
+
+### Removed
+
+- `PieChartWidget` and the `fl_chart` dependency, `CenteredBoxDecoration`, `FileDownloadIcon`,
+  `DownloadButton.outline`, and `lastModified`, `followLabel` and `imageCaptioning` of `DataPageEntry`.
+
 ### Added
 
 - Three parts that grew in jotrockenmitlocken, for every app: `CommandPalette` (Ctrl+K or Cmd+K searches the app's

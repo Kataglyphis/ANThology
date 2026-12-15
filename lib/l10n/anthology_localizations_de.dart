@@ -116,7 +116,7 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get guitar => 'Gitarre';
 
   @override
-  String get familyFriends => 'Familie&Freunde';
+  String get familyFriends => 'Familie und Freunde';
 
   @override
   String get shortDescriptionTextMyPersona =>
@@ -242,4 +242,28 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
 
   @override
   String get chatThinkingShow => 'Was das Modell gedacht hat';
+
+  @override
+  String get pageNotFound => 'Diese Seite gibt es nicht';
+
+  @override
+  String get pageNotFoundHint =>
+      'Vielleicht ist der Link veraltet oder die Adresse enthält einen Tippfehler.';
+
+  @override
+  String get toStartPage => 'Zur Startseite';
+
+  @override
+  String get columnTitle => 'Titel';
+
+  @override
+  String get columnDate => 'Datum';
+
+  @override
+  String get columnArticle => 'Beitrag';
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours Std.';
+  }
 }

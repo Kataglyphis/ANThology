@@ -10,7 +10,7 @@ const List<LocalizationsDelegate<dynamic>> anthologyLocalizationsDelegates = [
 
 /// A MaterialApp.builder that gives packages still on flutter/material this app's theme and localizations.
 Widget anthologyMaterialBuilder(BuildContext context, Widget? child) =>
-    // The official bridge is deprecated as temporary: drop it once markdown_widget and fl_chart import material_ui.
+    // The official bridge is deprecated as temporary: drop it once markdown_widget imports material_ui.
     // ignore: deprecated_member_use
     MaterialUiCompatibilityBridge(child: child ?? const SizedBox.shrink());
 

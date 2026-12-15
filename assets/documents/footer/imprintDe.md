@@ -1,7 +1,6 @@
 # Impressum
 
-> **_NOTE:_** Das Impressum befindet sich in einer experimentellen Phase und 
-beinhaltet derzeit unvollständige/dummy Daten.
+> **_NOTE:_** Das Impressum befindet sich in einer experimentellen Phase und beinhaltet derzeit unvollständige/dummy Daten.
 
 ## Anbieter
 Jonas Heinle

@@ -33,7 +33,7 @@
   "sports": "Sport",
   "meditation": "Meditation",
   "guitar": "Gitarre",
-  "familyFriends": "Familie&Freunde",
+  "familyFriends": "Familie und Freunde",
   "shortDescriptionTextMyPersona": "Interessiert in vielen Sachen. Ich liebe es künstlichen Neuronen Leben einzuhauchen.​",
   "mailMe": "Schreib mir",
   "spendCoffe": "Spendiere mir einen Kaffee",
@@ -68,5 +68,12 @@
   "agentFailed": "Der Agent ist fehlgeschlagen ({kind}): {message}",
   "downloadFile": "Herunterladen",
   "chatThinking": "{chars} Zeichen Denken",
-  "chatThinkingShow": "Was das Modell gedacht hat"
+  "chatThinkingShow": "Was das Modell gedacht hat",
+  "pageNotFound": "Diese Seite gibt es nicht",
+  "pageNotFoundHint": "Vielleicht ist der Link veraltet oder die Adresse enthält einen Tippfehler.",
+  "toStartPage": "Zur Startseite",
+  "columnTitle": "Titel",
+  "columnDate": "Datum",
+  "columnArticle": "Beitrag",
+  "hoursShort": "{hours} Std."
 }

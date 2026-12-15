@@ -10,8 +10,8 @@ class ContentPage extends StatelessWidget {
     super.key,
     required this.appAttributes,
     required this.footer,
-    required this.title,
     required this.builder,
+    this.title,
     this.intro,
     this.note,
     this.maxWidth = 1100,
@@ -22,7 +22,9 @@ class ContentPage extends StatelessWidget {
 
   final AppAttributes appAttributes;
   final Footer footer;
-  final String title;
+
+  /// Left out when what [builder] returns brings its own [PageHeader].
+  final String? title;
 
   /// A short text under the title, kept to a readable line length.
   final String? intro;
@@ -37,8 +39,6 @@ class ContentPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final TextTheme text = theme.textTheme;
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool wide = constraints.maxWidth >= wideFrom;
@@ -47,7 +47,7 @@ class ContentPage extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: wide ? 56 : 24,
-                vertical: 48,
+                vertical: wide ? 48 : 28,
               ),
               child: Align(
                 alignment: AlignmentDirectional.topStart,
@@ -56,32 +56,8 @@ class ContentPage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Semantics(
-                        // Its own node: merged into the page's text, it would not be a heading.
-                        container: true,
-                        header: true,
-                        child: Text(title, style: text.displayMedium),
-                      ),
-                      if (intro case final String intro) ...<Widget>[
-                        const SizedBox(height: 16),
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 680),
-                          child: Text(
-                            intro,
-                            style: text.bodyLarge?.copyWith(height: 1.55),
-                          ),
-                        ),
-                      ],
-                      if (note case final String note) ...<Widget>[
-                        const SizedBox(height: 8),
-                        Text(
-                          note,
-                          style: text.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 32),
+                      if (title case final String title)
+                        PageHeader(title: title, intro: intro, note: note),
                       builder(context, wide),
                     ],
                   ),
@@ -95,6 +71,54 @@ class ContentPage extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// What every page opens with: its title, a short introduction and a quieter note, then room for the content.
+class PageHeader extends StatelessWidget {
+  const PageHeader({super.key, required this.title, this.intro, this.note});
+
+  final String title;
+  final String? intro;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final TextTheme text = theme.textTheme;
+    // A long German word in the display size is wider than a phone.
+    final bool narrow = MediaQuery.sizeOf(context).width < 600;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Semantics(
+          // Its own node: merged into the page's text, it would not be a heading.
+          container: true,
+          header: true,
+          child: Text(
+            title,
+            style: narrow ? text.displaySmall : text.displayMedium,
+          ),
+        ),
+        if (intro case final String intro) ...<Widget>[
+          const SizedBox(height: 16),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Text(intro, style: text.bodyLarge?.copyWith(height: 1.55)),
+          ),
+        ],
+        if (note case final String note) ...<Widget>[
+          const SizedBox(height: 8),
+          Text(
+            note,
+            style: text.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+        const SizedBox(height: 32),
+      ],
     );
   }
 }

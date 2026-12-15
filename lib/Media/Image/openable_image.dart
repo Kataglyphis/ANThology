@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:anthology/Decoration/centered_box_decoration.dart';
 import 'package:anthology/Decoration/row_divider.dart';
 import 'package:anthology/Media/Open/open_button.dart';
 
@@ -87,21 +86,15 @@ class _OpenableImageState extends State<OpenableImage> {
           constraints: BoxConstraints(maxWidth: imageWidth),
           child: Stack(
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 32.0),
-                child: CenteredBoxDecoration(
-                  color: Theme.of(context).colorScheme.primary,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(0),
-                    child: widget.ourMainImage,
-                  ),
-                ),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: widget.ourMainImage,
               ),
               if (!widget.disableOpen)
                 Align(
                   alignment: Alignment.topRight,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                    padding: const EdgeInsets.all(8),
                     child: OpenButton(assetFullPath: widget.displayedImage),
                   ),
                 ),
