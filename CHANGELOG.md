@@ -19,6 +19,10 @@
 
 ### Added
 
+- **One docs structure.** The hub's markdown builder makes the site (`builder: markdown`, `api: dartdoc`). The README
+  is the start page, its documentation table the cards and the sidebar, and the API reference sits under `api/`. It looks and works like every
+  other docs site of the family. `scripts/build-docs.sh` is gone; a guide moves from
+  `guide-<name>.html` to `docs/<name>.html`.
 - Three parts that grew in jotrockenmitlocken, for every app: `CommandPalette` (Ctrl+K or Cmd+K searches the app's
   commands), `ContentPage` (title, introduction, content and the phone's footer) and `parseKataglyphisProfile`
   (the owner's details from the Kataglyphis repository as `UserSettings`).

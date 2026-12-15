@@ -60,7 +60,7 @@ route list and navigation target; see its
 - `ContentPage` lays out a page of an app's own content. Its `builder` learns whether the screen is wide.
 - `CommandPalette` goes into `KataglyphisAppShell.overlayBuilder`. The app supplies the commands and the texts;
   Ctrl+K, Cmd+K or `CommandPalette.open` shows them.
-- `parseKataglyphisProfile` reads `profile/profile.json` of the
+- `parseKataglyphisProfile` reads `profile.json` of the
   [Kataglyphis repository](https://github.com/Kataglyphis/Kataglyphis). The app mounts that repository as a submodule
   at `third_party/Kataglyphis` and lists `profile/` and `profile/skills/` in its assets.
 
