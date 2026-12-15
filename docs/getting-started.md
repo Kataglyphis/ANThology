@@ -1,28 +1,25 @@
 # Getting started
 
 What ANThology needs, the Dart gate CI runs, what to try when things go wrong, and how its
-dependencies move. The rules behind each command: [AGENTS.md](../AGENTS.md).
+dependencies move. Every command, with where it runs: [AGENTS.md § 5](../AGENTS.md#5-build-run-test).
 
 ## Prerequisites
 
 [Install Flutter/Dart](https://docs.flutter.dev/get-started/install). CI takes Flutter from the
 family image instead, and its version must satisfy the `flutter:` floor in `pubspec.yaml`.
 
-The scripts under `scripts/` need an ANTfrastructure checkout, and this repository has none of
-its own; a sibling clone is enough:
+The scripts under `scripts/` need an ANTfrastructure checkout: the submodule, or a sibling clone.
 
 ```sh
-git clone --branch develop https://github.com/Kataglyphis/ANThology.git
-git clone --depth 1 --branch develop https://github.com/Kataglyphis/ANTfrastructure.git
+git clone --recurse-submodules --branch develop https://github.com/Kataglyphis/ANThology.git
 cd ANThology
 bash scripts/run-dart-checks.sh   # the Dart gate CI runs: pub get, format, analyze, test
 bash scripts/run-dart-checks.sh --test-platform chrome   # the same, the tests in Chrome
 ```
 
-How the scripts find that checkout: [AGENTS.md § 4](../AGENTS.md#4-pitfalls-specific-to-this-project).
-When none of the paths they probe holds the tool, they print every path they tried and the
-`git clone` that fixes it, never a bare "command not found". Every other command, the lint gates
-and `flutter gen-l10n` among them: [AGENTS.md § 5](../AGENTS.md#5-build-run-test).
+`scripts/lib/find-hub.sh` looks for the hub in this order: `--hub`, `$ANTFRASTRUCTURE_DIR`, the
+submodule, `./antfrastructure-tools`, then a sibling clone. When none holds the tool, the scripts
+print every path they tried and the `git clone` that fixes it.
 
 ## Tips
 
@@ -58,18 +55,10 @@ real bottom navigation, brightness and language buttons. Consumers provide their
 route list and navigation target; see its
 [README](https://github.com/Kataglyphis/ANThology/blob/develop/packages/anthology_test_support/README.md).
 
-## Shared scripts
-
-Before adding a Bash or PowerShell helper, search this repository and its direct submodules,
-including ANTfrastructure. Reuse or extend the existing owner and pass ANThology-specific values
-as arguments. [AGENTS.md](https://github.com/Kataglyphis/ANThology/blob/develop/AGENTS.md)
-holds the contributor rule; product-specific behavior stays here.
-
 ## Dependency upgrades
 
-No workflow runs Renovate here, so it blocks nothing and nobody runs it for you; it is the only
-dependency watch, since Dependabot is off (owner, 2026-10-20). How the local CLI works, `--apply`,
-the token and WSL:
+The Renovate GitHub App opens the upgrade pull requests; Dependabot is off. The local CLI reports
+what is behind. How it works, `--apply`, the token and WSL:
 [ANTfrastructure's `dependency-updates.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/dependency-updates.md).
 
 ```sh

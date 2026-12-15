@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://jonasheinle.de">
-    <img src="images/logo.svg" alt="ANThology logo: an ant inside an app window, with a phone behind it" width="200" />
+    <img src="https://raw.githubusercontent.com/Kataglyphis/ANThology/develop/images/logo.svg" alt="An ant inside an app window" width="200" />
   </a>
 
   <h1>ANThology</h1>
@@ -52,8 +52,9 @@ gate CI runs and dependency upgrades: [docs/getting-started.md](https://github.c
 | The API | [omnifronteer.jonasheinle.de](https://omnifronteer.jonasheinle.de/) |
 | Prerequisites, the Dart gate, tips, upgrades | [getting-started.md](https://github.com/Kataglyphis/ANThology/blob/develop/docs/getting-started.md) |
 | Chat widgets for language models | [docs/chat-widgets.md](https://github.com/Kataglyphis/ANThology/blob/develop/docs/chat-widgets.md) |
+| Continuous integration | [docs/ci.md](https://github.com/Kataglyphis/ANThology/blob/develop/docs/ci.md) |
 | Quality reports, submodule pin checks | [quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
-| Rules for agents and contributors, including shared Bash/PowerShell reuse | [AGENTS.md](https://github.com/Kataglyphis/ANThology/blob/develop/AGENTS.md) |
+| Rules and commands for agents and contributors | [AGENTS.md](https://github.com/Kataglyphis/ANThology/blob/develop/AGENTS.md) |
 | Known work | [BACKLOG.md](https://github.com/Kataglyphis/ANThology/blob/develop/BACKLOG.md) |
 | Changes | [CHANGELOG.md](https://github.com/Kataglyphis/ANThology/blob/develop/CHANGELOG.md) |
 
