@@ -4,6 +4,8 @@
 
 ### Changed
 
+- The README shows the newest release in its Release row, by the
+  [family's versioning rule](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/versioning.md).
 - A push to `main` is a release now: `release.yml` runs the checks, publishes the docs and tags `v<version>`, by the
   [family's versioning rule](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/versioning.md). The README shows the newest release.
 - Every shared page has one calm frame: `ContentPage` with its new `PageHeader`. The tables, text pages, licences,
