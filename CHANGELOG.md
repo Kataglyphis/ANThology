@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The wide footer's links keep their 32 px look but take 48 px taps, as the tap-target guideline asks. Its rule sits
+  16 px below the page, so a text line the page cuts at the footer no longer fails the contrast guideline on the
+  rule's colour.
+
 ## [3.0.0] - 2026-12-16
 
 ### Changed
