@@ -4,6 +4,10 @@
 
 ### Changed
 
+- The README shows the newest release in its Release row, by the
+  [family's versioning rule](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/versioning.md).
+- A push to `main` is a release now: `release.yml` runs the checks, publishes the docs and tags `v<version>`, by the
+  [family's versioning rule](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/versioning.md). The README shows the newest release.
 - Every shared page has one calm frame: `ContentPage` with its new `PageHeader`. The tables, text pages, licences,
   blog overview, SQLite check and 404 page use it. The thick mint borders are gone.
 - `AnthologyTable` pages without blank rows, and on a phone it shows each row as an entry, so no column is cut off.
@@ -19,6 +23,10 @@
 
 ### Added
 
+- **One docs structure.** The hub's markdown builder makes the site (`builder: markdown`, `api: dartdoc`). The README
+  is the start page, its documentation table the cards and the sidebar, and the API reference sits under `api/`. It looks and works like every
+  other docs site of the family. `scripts/build-docs.sh` is gone; a guide moves from
+  `guide-<name>.html` to `docs/<name>.html`.
 - Three parts that grew in jotrockenmitlocken, for every app: `CommandPalette` (Ctrl+K or Cmd+K searches the app's
   commands), `ContentPage` (title, introduction, content and the phone's footer) and `parseKataglyphisProfile`
   (the owner's details from the Kataglyphis repository as `UserSettings`).

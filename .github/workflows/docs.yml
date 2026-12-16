@@ -5,7 +5,16 @@ permissions:
 
 on:
   push:
-    branches: ["main", "develop"]
+    branches: ["develop"]
+  # release.yml calls it on main, so one run checks, publishes the site and releases.
+  workflow_call:
+    secrets:
+      SERVER:
+        required: false
+      USERNAME:
+        required: false
+      PW:
+        required: false
   # Pull requests too: the gates below are this repo's only pre-merge verdict.
   pull_request:
     branches: ["main", "develop"]
@@ -57,10 +66,9 @@ jobs:
   docs:
     uses: Kataglyphis/ANTfrastructure/.github/workflows/build-docs.yml@develop
     with:
-      # A command, not builder: dartdoc, because that builder takes no guide list.
-      command: bash scripts/build-docs.sh
-      site-dir: doc/api
-      hub-path: third_party/ANTfrastructure
+      # README and docs/ as the site, the API reference under api/ (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-site-structure.md).
+      builder: markdown
+      api: dartdoc
     secrets:
       FTP_SERVER: ${{ secrets.SERVER }}
       FTP_USERNAME: ${{ secrets.USERNAME }}

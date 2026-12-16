@@ -40,8 +40,8 @@ each topic to its owning page. When this file contradicts the hub, the hub wins.
 | Renovate: the App's pull requests and the local CLI | [dependency-updates.md](third_party/ANTfrastructure/docs/dependency-updates.md) |
 | What the CI image ships | [consumer-image-contract.md](third_party/ANTfrastructure/docs/consumer-image-contract.md) |
 
-This repo runs four hub scripts and copies none: `flutter_checks.sh` (the Dart gate), `run-lint-gates.sh`,
-`renovate-local.sh` and `lib/dartdoc-build.sh`. A local file with such a name is a wrapper that finds and
+This repo runs the hub's scripts and copies none: `flutter_checks.sh` (the Dart gate), `run-lint-gates.sh`,
+`renovate-local.sh` and `docs-site.sh`. A local file with such a name is a wrapper that finds and
 runs it, so fix behaviour in the hub, never in the wrapper.
 
 ## 3. Critical invariant: submodule pins
@@ -60,7 +60,7 @@ runs it, so fix behaviour in the hub, never in the wrapper.
   ([getting-started.md](docs/getting-started.md#application-state-and-files)).
 - Reload a stateful asset widget's future in `didUpdateWidget` when its path, locale or bundle changes,
   never on a theme change alone.
-- Route every file button through `Media/Files/file_actions.dart`; `pickFile` is the one file-open dialog.
+- Route every file button through `lib/Media/Files/file_actions.dart`; `pickFile` is the one file-open dialog.
   Tests inject `FakeFileActions` under a `FileActionsScope`.
 - Keep `flutter_test` out of the production dependencies; `anthology_test_support` owns it.
 - Source `scripts/lib/find-hub.sh` for the hub lookup; never retype its search order.
@@ -92,25 +92,26 @@ The wrappers find the hub at `third_party/ANTfrastructure` after `git submodule 
 | Dart gate (VM) | `bash scripts/run-dart-checks.sh` | CI image |
 | Dart gate (Chrome) | `bash scripts/run-dart-checks.sh --test-platform chrome` | CI image |
 | Lint gates | `bash third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh "$(pwd)" --ratchets --agents-drift` | host |
-| Docs site | `bash scripts/build-docs.sh`, then `bash third_party/ANTfrastructure/linux/scripts/docs-site.sh stage doc/api` | CI image |
+| Docs site | `DOCS_BUILDER=markdown DOCS_API=dartdoc bash third_party/ANTfrastructure/linux/scripts/docs-site.sh build` | CI image |
 | After editing a `lib/l10n/*.arb` | `flutter gen-l10n`; commit the generated Dart | CI image |
 | What is behind | `GITHUB_COM_TOKEN="$(gh auth token)" bash scripts/linux/renovate-local.sh` | host |
 
 - Turn on the hooks once per clone:
   `git config core.hooksPath third_party/ANTfrastructure/shared/linux/templates/git-hooks`.
-- Workflows, each described in [docs/ci.md](docs/ci.md): `docs.yml`, `submodule-pins.yml`,
-  `code-quality-report.yml`, `renovate-entrypoint.yml`.
+- [docs/ci.md](docs/ci.md) describes the workflows. On a push or pull request: `docs.yml`, `submodule-pins.yml`,
+  `code-quality-report.yml`, `renovate-entrypoint.yml`. On `main`: `release.yml`.
 
 ## 6. Docs owned by this repo
 
 | Page | Topic |
 | --- | --- |
-| [README.md](README.md) | The overview; `dart doc` renders it as the site's front page, so its links are absolute GitHub URLs |
+| [README.md](README.md) | The overview, and the site's start page; `dart doc` shows it too, so its links are absolute GitHub URLs |
 | [docs/getting-started.md](docs/getting-started.md) | Prerequisites, the Dart gate, application state and files, dependency upgrades |
 | [docs/chat-widgets.md](docs/chat-widgets.md) | The chat and agent-run widgets |
 | [docs/ci.md](docs/ci.md) | Every workflow and job |
 
-- A new page goes into `DARTDOC_BUILD_GUIDES` in `scripts/build-docs.sh`.
+- A new page gets a row in the README's documentation table. The row is its card and its place in the
+  sidebar. [How the site is laid out](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-site-structure.md).
 - `docs.yml`'s `docs` job publishes the site to <https://omnifronteer.jonasheinle.de> on a push to
   `develop` or `main`.
 - A page that restates a hub page fails `doc-dupes --against-hub`: link the hub instead.
