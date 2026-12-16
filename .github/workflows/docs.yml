@@ -64,7 +64,7 @@ jobs:
       # Again in the image's Chrome, for the web halves (lib/Boot/, lib/Sqlite/); the @TestOn('vm') files sit out.
       - name: Dart checks in Chrome
         # Tier 2: nightly.yml and release.yml run it; a pull request or develop push keeps the VM pass only.
-        if: github.event_name != 'pull_request' && !(github.event_name == 'push' && github.ref == 'refs/heads/develop')
+        if: github.event_name != 'pull_request' && (github.event_name != 'push' || github.ref == 'refs/heads/main')
         uses: Kataglyphis/ANTfrastructure/.github/actions/run-in-linux-container@develop
         with:
           extra-args: --platform "linux/amd64"
@@ -73,7 +73,7 @@ jobs:
   # The hub's lane builds, link-checks and publishes the site; it publishes release.yml's push to main and nightly.yml's scheduled run (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-sites.md).
   docs:
     # Tier 2: the full site build and its publish run from nightly.yml and release.yml, never on a pull request.
-    if: github.event_name != 'pull_request' && !(github.event_name == 'push' && github.ref == 'refs/heads/develop')
+    if: github.event_name != 'pull_request' && (github.event_name != 'push' || github.ref == 'refs/heads/main')
     uses: Kataglyphis/ANTfrastructure/.github/workflows/build-docs.yml@develop
     with:
       publish-on-schedule: true
