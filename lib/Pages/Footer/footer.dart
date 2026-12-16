@@ -68,7 +68,8 @@ class _WideFooter extends StatelessWidget {
     final ButtonStyle link = TextButton.styleFrom(
       minimumSize: const Size(0, 32),
       padding: const EdgeInsets.symmetric(horizontal: 8),
-      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      // The link looks 32 px tall, but a finger needs 48 px: padded adds the rest as hit area.
+      tapTargetSize: MaterialTapTargetSize.padded,
       textStyle: theme.textTheme.bodyMedium?.copyWith(
         fontWeight: FontWeight.w500,
       ),
@@ -76,62 +77,67 @@ class _WideFooter extends StatelessWidget {
     final String liability = footer.footerConfig
         .getLiabilityText(context)
         .replaceAll(RegExp(r'\s*\n\s*'), ' ');
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(color: theme.colorScheme.outlineVariant),
+    // A text line cut at this edge reaches half its height lower: on the rule, the contrast check takes the rule for the text.
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: theme.colorScheme.outlineVariant),
+          ),
         ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: Wrap(
-                    children: <Widget>[
-                      for (final FooterPageConfig page
-                          in footer.footerPagesConfigs)
-                        TextButton(
-                          style: link,
-                          onPressed: () => context.go(page.getRoutingName()),
-                          child: Text(page.getHeading(context)),
-                        ),
-                    ],
+        child: Padding(
+          // The padded tap targets already give 8 px above and below each link.
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Wrap(
+                      children: <Widget>[
+                        for (final FooterPageConfig page
+                            in footer.footerPagesConfigs)
+                          TextButton(
+                            style: link,
+                            onPressed: () => context.go(page.getRoutingName()),
+                            child: Text(page.getHeading(context)),
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-                SocialMediaWidgets(
-                  size: 18,
-                  socialMediaLinksConfig:
-                      footer.userSettings.socialMediaLinksConfig!,
-                ),
-              ],
-            ),
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Text(
-                      liability,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                  SocialMediaWidgets(
+                    size: 18,
+                    socialMediaLinksConfig:
+                        footer.userSettings.socialMediaLinksConfig!,
+                  ),
+                ],
+              ),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Text(
+                        liability,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                for (final ExternalLinkConfig site
-                    in footer.footerConfig.getExternalLinks(context))
-                  TextButton(
-                    style: link,
-                    onPressed: () => BrowserHelper.launchInBrowser(site),
-                    child: Text(site.host),
-                  ),
-              ],
-            ),
-          ],
+                  for (final ExternalLinkConfig site
+                      in footer.footerConfig.getExternalLinks(context))
+                    TextButton(
+                      style: link,
+                      onPressed: () => BrowserHelper.launchInBrowser(site),
+                      child: Text(site.host),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
