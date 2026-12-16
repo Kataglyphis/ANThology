@@ -1,6 +1,6 @@
 name: anthology
 description: "Central modular code for my flutter/dart projects."
-version: 2.0.0
+version: 3.0.0
 homepage: https://jonasheinle.de
 
 environment:
