@@ -99,7 +99,8 @@ The wrappers find the hub at `third_party/ANTfrastructure` after `git submodule 
 - Turn on the hooks once per clone:
   `git config core.hooksPath third_party/ANTfrastructure/shared/linux/templates/git-hooks`.
 - [docs/ci.md](docs/ci.md) describes the workflows. On a push or pull request: `docs.yml`, `submodule-pins.yml`,
-  `code-quality-report.yml`, `renovate-entrypoint.yml`. On `main`: `release.yml`.
+  `code-quality-report.yml`, `renovate-entrypoint.yml`. Nightly: `nightly.yml`. Weekly and on `main`: `codeql.yml`.
+  On `main`: `release.yml`.
 
 ## 6. Docs owned by this repo
 
@@ -112,6 +113,6 @@ The wrappers find the hub at `third_party/ANTfrastructure` after `git submodule 
 
 - A new page gets a row in the README's documentation table. The row is its card and its place in the
   sidebar. [How the site is laid out](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-site-structure.md).
-- `docs.yml`'s `docs` job publishes the site to <https://omnifronteer.jonasheinle.de> on a push to
-  `develop` or `main`.
+- `docs.yml`'s `docs` job publishes the site to <https://omnifronteer.jonasheinle.de> from `nightly.yml`
+  and `release.yml`, never on a pull request or a `develop` push.
 - A page that restates a hub page fails `doc-dupes --against-hub`: link the hub instead.

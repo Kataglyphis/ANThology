@@ -9,11 +9,15 @@ works: the hub's
 | Workflow | Job | What it runs | Locally |
 | --- | --- | --- | --- |
 | `docs.yml` | `lint` | The hub's lint gates with the ratchets | `bash third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh "$(pwd)" --ratchets --agents-drift` |
-| `docs.yml` | `checks` | The Dart gate in the family image, on the VM and again in Chrome | `bash scripts/run-dart-checks.sh`, then with `--test-platform chrome` |
-| `docs.yml` | `docs` | The hub's `build-docs.yml`: builds and link-checks the site, and publishes it on a push to `develop` or `main` | `DOCS_BUILDER=markdown DOCS_API=dartdoc bash third_party/ANTfrastructure/linux/scripts/docs-site.sh build` |
+| `docs.yml` | `checks` | The Dart gate in the family image on the VM; the Chrome pass only when called by `nightly.yml` or `release.yml` | `bash scripts/run-dart-checks.sh`, then with `--test-platform chrome` |
+| `docs.yml` | `docs` | The hub's `build-docs.yml`: builds and link-checks the site, and publishes it; only when called by `nightly.yml` or `release.yml` | `DOCS_BUILDER=markdown DOCS_API=dartdoc bash third_party/ANTfrastructure/linux/scripts/docs-site.sh build` |
+| `nightly.yml` | `changed`, `docs`, `verdict` | At 01:37 UTC when `develop` moved: all of `docs.yml`, then `Nightly verdict` | `gh workflow run nightly.yml --ref develop -f force=true` |
+| `codeql.yml` | `analyze` | The hub's CodeQL for `actions`, weekly and on a push to `main` | none |
 | `release.yml` | `version`, `docs`, `release` | On a push to `main`: the version check, `docs.yml`, then the tag `v<version>` and its notes | `gh workflow run release.yml --ref develop -f dry-run=true` |
 | `submodule-pins.yml` | `pins` | The hub's pin suite | none |
 | `code-quality-report.yml` | `report` | The hub's quality report | none |
 | `renovate-entrypoint.yml` | `renovate-entrypoint`, `renovate-bootstrap` | The hub's check of the Renovate wrapper and config, then the wrapper's offline fixture; no upgrade | `bash scripts/tests/test-renovate-wrapper.sh` |
 
-`docs.yml` runs on pull requests too: its gates are this repository's only verdict before a merge.
+A pull request or a push to `develop` runs the cheap tier: the lint gates, the VM Dart gate, the pins, the quality
+report and the Renovate check. The Chrome pass and the site build run nightly and on a release, so the site follows
+`develop` once a night.

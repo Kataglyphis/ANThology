@@ -1,0 +1,49 @@
+name: Nightly · develop when it moved
+
+on:
+  schedule:
+    - cron: '37 1 * * *'   # an odd minute of its own per repository
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run the lanes even when develop did not move.
+        type: boolean
+        default: false
+
+permissions: {}
+
+# One nightly run per ref at a time; a new one waits instead of cancelling a round.
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  changed:
+    permissions:
+      contents: read
+      actions: read
+    uses: Kataglyphis/ANTfrastructure/.github/workflows/nightly-gate.yml@develop
+    with:
+      force: ${{ inputs.force == true }}
+
+  # The lint gates, both Dart passes, then the full site build and its publish.
+  docs:
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/docs.yml
+    secrets: inherit
+
+  # Never skipped: a skipped required check counts as passed.
+  verdict:
+    name: Nightly verdict
+    needs: [changed, docs]
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - uses: Kataglyphis/ANTfrastructure/.github/actions/nightly-verdict@develop
+        with:
+          needs: ${{ toJSON(needs) }}
