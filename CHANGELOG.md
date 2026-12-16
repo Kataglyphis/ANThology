@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Changed
+
+- CI runs in the family's three tiers. A pull request or a `develop` push runs the lint gates and the VM Dart gate.
+  The Chrome pass, the site build and its publish move to the new `nightly.yml`, and still run on every release.
+  `codeql.yml` replaces CodeQL's default setup: weekly and on a push to `main`. Pushes to other branches no longer
+  run the pins and the quality report; their pull requests do.
+
 ### Fixed
 
 - The wide footer's links keep their 32 px look but take 48 px taps, as the tap-target guideline asks. Its rule sits
