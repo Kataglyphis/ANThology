@@ -1,5 +1,5 @@
 import 'package:csv/csv.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Media/DataTable/anthology_table.dart';
 import 'package:anthology/Media/DataTable/anthology_table_info_provider.dart';
@@ -43,6 +43,15 @@ abstract class CsvDataListState<T extends TableData, U extends CsvDataList>
   void initState() {
     super.initState();
     _rawCsvData = _loadDataFromCSV();
+  }
+
+  @override
+  void didUpdateWidget(covariant U oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.dataFilePath != widget.dataFilePath ||
+        oldWidget.assetBundle != widget.assetBundle) {
+      _rawCsvData = _loadDataFromCSV();
+    }
   }
 
   Future<(List<T>, List<String>)> _loadDataFromCSV() async {

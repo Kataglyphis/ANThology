@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -102,6 +103,12 @@ abstract class AnthologyLocalizations {
     Locale('en'),
     Locale('fr'),
   ];
+
+  /// Shown when a bundled file cannot be opened or saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open or save this file.'**
+  String get fileActionFailed;
 
   /// Label for the light/dark mode affordance.
   ///
@@ -259,7 +266,7 @@ abstract class AnthologyLocalizations {
   /// **'Note: on the web, sqlite3.wasm must be served beside the page (the build copies web/sqlite3.wasm there).'**
   String get sqliteWebHint;
 
-  /// Title of the pie chart breaking a day down into activities.
+  /// Title of the bars breaking a day down into activities.
   ///
   /// In en, this message translates to:
   /// **'My perfect Day'**
@@ -366,6 +373,192 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'Disclaimer: I accept no liability for the content of external links.'**
   String get disclaimer;
+
+  /// Placeholder of the chat input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chatInputHint;
+
+  /// Tooltip of the button that sends the typed message to the model.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// Tooltip of the button that stops the answer being generated.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get chatStop;
+
+  /// Speed figures under a finished answer: generated tokens, time to the first token, decode rate.
+  ///
+  /// In en, this message translates to:
+  /// **'{tokens} tokens · {ttft} ms to the first · {rate} tokens/s'**
+  String chatFigures(int tokens, String ttft, String rate);
+
+  /// Marks an answer the user stopped before it finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get chatStopped;
+
+  /// Marks an answer that ended because it reached its token budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut off at the token limit'**
+  String get chatTruncated;
+
+  /// Badge of a tool call that only reads; it runs without asking.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get agentToolRead;
+
+  /// Badge of a tool call that changes something; it asks for approval first.
+  ///
+  /// In en, this message translates to:
+  /// **'Acts'**
+  String get agentToolActs;
+
+  /// Label above the arguments of a tool call.
+  ///
+  /// In en, this message translates to:
+  /// **'Arguments'**
+  String get agentArguments;
+
+  /// Label above what a tool returned.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get agentResult;
+
+  /// Button that lets the agent run the tool call.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get agentApprove;
+
+  /// Button that refuses the tool call.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny'**
+  String get agentDeny;
+
+  /// State of a tool call the agent may run only after the user approves it.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval'**
+  String get agentAwaitingApproval;
+
+  /// State of a tool call that runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get agentRunning;
+
+  /// State of a tool call the user refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Denied'**
+  String get agentDenied;
+
+  /// Error line of a tool call that failed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} failed: {error}'**
+  String agentToolFailed(String name, String error);
+
+  /// Heading of one step of the agent run.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}'**
+  String agentStep(int number);
+
+  /// What the agent run may still spend after a step.
+  ///
+  /// In en, this message translates to:
+  /// **'{steps} steps, {tokens} tokens, {seconds} s left'**
+  String agentBudgetLeft(int steps, int tokens, String seconds);
+
+  /// The agent run ended on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get agentFinished;
+
+  /// The agent run ended because its budget ran out.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped at the step, token or time budget'**
+  String get agentFinishedBudget;
+
+  /// The agent run broke off with an error.
+  ///
+  /// In en, this message translates to:
+  /// **'The agent failed ({kind}): {message}'**
+  String agentFailed(String kind, String message);
+
+  /// Tooltip and screen-reader label of a file's download button
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get downloadFile;
+
+  /// The figures line: how much the model thought before it answered; the answer leaves that out.
+  ///
+  /// In en, this message translates to:
+  /// **'{chars} characters of thinking'**
+  String chatThinking(int chars);
+
+  /// Title of the collapsed view that shows the model's thinking on request.
+  ///
+  /// In en, this message translates to:
+  /// **'The model\'s thinking'**
+  String get chatThinkingShow;
+
+  /// Title of the 404 page.
+  ///
+  /// In en, this message translates to:
+  /// **'This page does not exist'**
+  String get pageNotFound;
+
+  /// Introduction of the 404 page.
+  ///
+  /// In en, this message translates to:
+  /// **'The link may be out of date, or the address has a typo.'**
+  String get pageNotFoundHint;
+
+  /// Button of the 404 page.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the start page'**
+  String get toStartPage;
+
+  /// Column of the blog-post overview: the post.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get columnTitle;
+
+  /// Column of the blog-post overview: its last change.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get columnDate;
+
+  /// Column of the blog-post overview: the link to the post.
+  ///
+  /// In en, this message translates to:
+  /// **'Article'**
+  String get columnArticle;
+
+  /// How long an activity of the perfect day takes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String hoursShort(int hours);
 }
 
 class _AnthologyLocalizationsDelegate

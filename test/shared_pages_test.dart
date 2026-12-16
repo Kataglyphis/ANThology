@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:anthology/material_compatibility.dart';
 import 'package:anthology/Pages/AboutMePage/Widgets/perfect_day_chart.dart';
 import 'package:anthology/Pages/DataPage/BlockOverviewPage/block_entry.dart';
 import 'package:anthology/Pages/ErrorPage/error_page_stateful_branch_info_provider.dart';
@@ -47,7 +48,8 @@ Future<T> _pumpAndRead<T>(
   await tester.pumpWidget(
     MaterialApp(
       locale: locale,
-      localizationsDelegates: AnthologyLocalizations.localizationsDelegates,
+      localizationsDelegates: anthologyLocalizationsDelegates,
+      builder: anthologyMaterialBuilder,
       supportedLocales: AnthologyLocalizations.supportedLocales,
       home: Builder(
         builder: (BuildContext context) {
@@ -174,14 +176,18 @@ void main() {
     });
   });
 
-  group('PerfectDayState.getDayHourPercentage', () {
-    test('converts hours to a rounded share of the day', () {
-      expect(PerfectDayState.getDayHourPercentage(8), 33.33);
-      expect(PerfectDayState.getDayHourPercentage(24), 100.0);
-      expect(PerfectDayState.getDayHourPercentage(12), 50.0);
-      expect(PerfectDayState.getDayHourPercentage(0), 0.0);
-      expect(PerfectDayState.getDayHourPercentage(1), 4.17);
-    });
+  testWidgets('the perfect day fills exactly 24 hours, the longest first', (
+    WidgetTester tester,
+  ) async {
+    final List<(String, int)> day = await _pumpAndRead(
+      tester,
+      const Locale('en'),
+      (BuildContext context) =>
+          PerfectDay.activities(AnthologyLocalizations.of(context)!),
+    );
+    final List<int> hours = <int>[for (final (_, int h) in day) h];
+    expect(hours.reduce((int a, int b) => a + b), 24);
+    expect(hours, List<int>.of(hours)..sort((int a, int b) => b - a));
   });
 
   group('DefaultHomeConfig', () {

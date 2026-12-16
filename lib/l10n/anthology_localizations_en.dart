@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'anthology_localizations.dart';
@@ -7,6 +9,9 @@ import 'anthology_localizations.dart';
 /// The translations for English (`en`).
 class AnthologyLocalizationsEn extends AnthologyLocalizations {
   AnthologyLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get fileActionFailed => 'Could not open or save this file.';
 
   @override
   String get brightness => 'Brightness';
@@ -150,4 +155,112 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   @override
   String get disclaimer =>
       'Disclaimer: I accept no liability for the content of external links.';
+
+  @override
+  String get chatInputHint => 'Message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatStop => 'Stop';
+
+  @override
+  String chatFigures(int tokens, String ttft, String rate) {
+    return '$tokens tokens · $ttft ms to the first · $rate tokens/s';
+  }
+
+  @override
+  String get chatStopped => 'Stopped';
+
+  @override
+  String get chatTruncated => 'Cut off at the token limit';
+
+  @override
+  String get agentToolRead => 'Read';
+
+  @override
+  String get agentToolActs => 'Acts';
+
+  @override
+  String get agentArguments => 'Arguments';
+
+  @override
+  String get agentResult => 'Result';
+
+  @override
+  String get agentApprove => 'Approve';
+
+  @override
+  String get agentDeny => 'Deny';
+
+  @override
+  String get agentAwaitingApproval => 'Waiting for approval';
+
+  @override
+  String get agentRunning => 'Running';
+
+  @override
+  String get agentDenied => 'Denied';
+
+  @override
+  String agentToolFailed(String name, String error) {
+    return '$name failed: $error';
+  }
+
+  @override
+  String agentStep(int number) {
+    return 'Step $number';
+  }
+
+  @override
+  String agentBudgetLeft(int steps, int tokens, String seconds) {
+    return '$steps steps, $tokens tokens, $seconds s left';
+  }
+
+  @override
+  String get agentFinished => 'Finished';
+
+  @override
+  String get agentFinishedBudget => 'Stopped at the step, token or time budget';
+
+  @override
+  String agentFailed(String kind, String message) {
+    return 'The agent failed ($kind): $message';
+  }
+
+  @override
+  String get downloadFile => 'Download';
+
+  @override
+  String chatThinking(int chars) {
+    return '$chars characters of thinking';
+  }
+
+  @override
+  String get chatThinkingShow => 'The model\'s thinking';
+
+  @override
+  String get pageNotFound => 'This page does not exist';
+
+  @override
+  String get pageNotFoundHint =>
+      'The link may be out of date, or the address has a typo.';
+
+  @override
+  String get toStartPage => 'Go to the start page';
+
+  @override
+  String get columnTitle => 'Title';
+
+  @override
+  String get columnDate => 'Date';
+
+  @override
+  String get columnArticle => 'Article';
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours h';
+  }
 }

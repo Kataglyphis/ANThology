@@ -1,6 +1,6 @@
 name: anthology
 description: "Central modular code for my flutter/dart projects."
-version: 2.0.0
+version: 3.0.0
 homepage: https://jonasheinle.de
 
 environment:
@@ -13,23 +13,29 @@ dependencies:
   # Needed by the generated AnthologyLocalizations (see l10n.yaml).
   flutter_localizations:
     sdk: flutter
+  # Flutter 3.50 deprecates flutter/material and flutter/cupertino for these split packages.
+  material_ui: ^1.11.1
+  cupertino_ui: ^1.1.7
   intl: ^0.20.2
   csv: ^8.0.0
   url_launcher: ^6.3.2
+  file_saver: ^0.7.0
+  file_selector: ^1.1.0
+  open_filex: ^5.0.0
+  path_provider: ^2.1.5
   go_router: ^18.0.0
   markdown: ^7.3.1
   markdown_widget: ^2.3.2+8
-  flutter_highlighter: ^0.1.1
   font_awesome_flutter: ^11.0.0
-  fl_chart: ^1.2.0
   mime: ^2.0.0
   web: ^1.1.1
-  flutter_markdown_plus: ^1.0.7
   sqlite3: ^3.3.1
 dev_dependencies:
-  mockito: ^5.7.0
   flutter_test:
     sdk: flutter
+  # The fakes the consumers' tests use; its path dependency back on this package resolves to the root.
+  anthology_test_support:
+    path: packages/anthology_test_support
   flutter_lints: ^6.0.0
 
 flutter:
@@ -50,6 +56,8 @@ flutter:
     - assets/images/Pages/AboutMe/Bewerbungsbilder/a95a64ca_runterskaliert.jpg
     - assets/images/Pages/Data/
     - assets/images/Pages/Error/
+    # Roboto's Apache-2.0 text; lib/Licenses/bundled_licenses.dart lists it beside the fonts.
+    - assets/fonts/Roboto/LICENSE.txt
 
   # Nested under `flutter:` (top-level is silently ignored); use `packages/anthology/<family>` or `package: 'anthology'`.
   fonts:

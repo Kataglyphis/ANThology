@@ -2,6 +2,124 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The wide footer's links keep their 32 px look but take 48 px taps, as the tap-target guideline asks. Its rule sits
+  16 px below the page, so a text line the page cuts at the footer no longer fails the contrast guideline on the
+  rule's colour.
+
+## [3.0.0] - 2026-12-16
+
+### Changed
+
+- A push to `main` is a release now: `release.yml` runs the checks, publishes the docs and tags `v<version>`, by the
+  [family's versioning rule](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/versioning.md). The README shows the newest release.
+- Every shared page has one calm frame: `ContentPage` with its new `PageHeader`. The tables, text pages, licences,
+  blog overview, SQLite check and 404 page use it. The thick mint borders are gone.
+- `AnthologyTable` pages without blank rows, and on a phone it shows each row as an entry, so no column is cut off.
+- The wide footer takes two lines instead of five. Links in Markdown take the theme's primary colour: their blue was
+  unreadable on a dark page.
+- `AboutMeTable`, `SkillTable`, `PerfectDay`, `FileTable` and `DataPageEntry` are redrawn. `PerfectDay` shows bars
+  in the theme's colour. `File.label` names a file for readers.
+
+### Removed
+
+- `PieChartWidget` and the `fl_chart` dependency, `CenteredBoxDecoration`, `FileDownloadIcon`,
+  `DownloadButton.outline`, and `lastModified`, `followLabel` and `imageCaptioning` of `DataPageEntry`.
+
+### Added
+
+- **One docs structure.** The hub's markdown builder makes the site (`builder: markdown`, `api: dartdoc`). The README
+  is the start page, its documentation table the cards and the sidebar, and the API reference sits under `api/`. It looks and works like every
+  other docs site of the family. `scripts/build-docs.sh` is gone; a guide moves from
+  `guide-<name>.html` to `docs/<name>.html`.
+- Three parts that grew in jotrockenmitlocken, for every app: `CommandPalette` (Ctrl+K or Cmd+K searches the app's
+  commands), `ContentPage` (title, introduction, content and the phone's footer) and `parseKataglyphisProfile`
+  (the owner's details from the Kataglyphis repository as `UserSettings`).
+- `KataglyphisAppShell.overlayBuilder`: an app wraps every routed page with its own layer, such as a command
+  palette, below the theme and localizations and with the shell's `GoRouter`.
+- `KataglyphisAppShell.themeBuilder`: an app builds its own light and dark theme from the brightness, seed and
+  font family; without it the seeded Material 3 themes stay (jotrockenmitlocken's sky-compass look).
+- `ChatFigures.thinkingChars`: the figures line names how many characters the model spent thinking.
+- `ChatEntry.thinking` and `ChatThinking`: the model's thinking, collapsed under its answer until the reader opens it
+  (OmniAccelerANT, "A thinking model's reasoning can be read").
+
+- 2026-12-07: shared status widgets (OmniAccelerANT TP-W9.4). `StatusLine` and `StatusNotice` take a
+  `StatusTone` (neutral, success, warning, error) and its colours from the theme: error and neutral from the
+  scheme's roles, success and warning from green and amber tonal palettes at the theme's brightness, or from a
+  `StatusColors` theme extension. Every tone meets the contrast guideline in both themes; an error notice is a
+  live region.
+- 2026-12-06: accessibility guidelines (OmniAccelerANT TP-W9.5). `registerAppLayoutTests(guidelines: true)`
+  checks every route in the light and the dark theme against the tap-target, label and contrast guidelines.
+  The brightness, language, social media, GitHub and download buttons name themselves to a screen reader;
+  the wide language button and the file tile's download button keep a 48 px target; footer links take
+  medium weight; dark code blocks sit on a11y-dark's own #2b2b2b, not #555.
+  `DownloadButton` takes `iconSize` and `outline`; `downloadFile` in en, de and fr.
+- 2026-12-05: the README keeps to the family's README rule: its Renovate paragraph leaves for
+  `docs/getting-started.md`, which already held it, and eight highlights merge to six.
+- 2026-12-05: the docs site publishes `docs/chat-widgets.md` as a guide beside Getting started; it was
+  written but on no page. `AGENTS.md` takes the family template's section 3 heading and names every
+  workflow; `docs.yml` turns on the hub's `agents-drift` gate, which caught the missing guide.
+  `BACKLOG.md` and `quality-report.toml` complete the family layout.
+- 2026-12-01: agent run widgets (TP-W6.5): `AgentRunView` over an `AgentSession`, the tool call card
+  with its Read or Acts badge and Approve / Deny, the step list with Stop, tool results and errors, the
+  finish reason. `AgentEvent` is a sealed Dart class over the family's agent event shape. Strings in
+  English, German and French. `anthology_test_support` adds `FakeAgentSession` and `sampleAgentTurn`.
+  See `docs/chat-widgets.md`.
+- 2026-12-01: `FileActions.pickFile` opens one file the user chooses and returns its name and bytes:
+  `file_selector` ^1.1.0's dialog natively, the browser's file input on the web (moved here from
+  OmniAccelerANT). `FileActionsScope` gives a widget tree one `FileActions`; the buttons fall back to it.
+  `anthology_test_support` adds `FakeFileActions`.
+- 2026-11-25: one host path for the split Material packages. `material_compatibility.dart` exports
+  `anthologyLocalizationsDelegates` (ANThology's catalogue and material_ui's), `anthologyMaterialBuilder`, the
+  `MaterialApp.builder` that wraps the app in material_ui's `MaterialUiCompatibilityBridge` so packages still
+  on `flutter/material` (markdown_widget, fl_chart) get the app's theme and localizations, and
+  `anthologyMarkdownConfig`, whose images tap through material_ui's `InkWell`: markdown_widget's own needs
+  `flutter/material`'s `Material` and threw under a material_ui `Scaffold`. The shell, the Markdown page and the
+  chat list use them; a host building its own `MaterialApp` passes the first two. The bridge's deprecation is
+  ignored at that one call until those packages migrate.
+- 2026-11-25: Material and Cupertino come from the split `material_ui` and `cupertino_ui` packages, which
+  Flutter 3.50 asks for in place of `flutter/material` and `flutter/cupertino`. A host or test never passes
+  gen-l10n's `localizationsDelegates`, whose Material delegates are the deprecated copy's. gen-l10n's output
+  carries an `ignore_for_file: deprecated_member_use` header until it emits the new delegates itself.
+- `KataglyphisAppShell.preferredLocales` are tried in order after `initialLocale`, matched by language
+  code; the first supported one starts the app, and the user's later choice still wins. A web app passes
+  the browser's languages, so `?lang=` comes first, then the browser, then the first supported locale.
+- 2026-11-25: `KataglyphisAppShell.initialLocale` picks the starting language by its language code
+  before the user touches the language menu; an unsupported one keeps the first locale. OmniAccelerANT
+  passes `?lang=` from the page address.
+- 2026-10-30: chat widgets for language models (LAI-F3): `ChatPanel`, `ChatMessageList` with Markdown
+  answers and the speed figures, and `ChatInput`, whose Enter sends and whose button stops a running
+  answer; their strings are in the English, German and French catalogues. See `docs/chat-widgets.md`.
+- 2026-10-27: ship Roboto's Apache-2.0 text with its fonts and list it on the licences page;
+  `KataglyphisAppShell` registers it, so every consuming app's bundle names it.
+  `registerAssetLicense` lets an app add its own bundled licence texts the same way.
+- 2026-10-26: require a search of local and direct-submodule Bash/PowerShell helpers before
+  adding a new implementation; share behavior needed by multiple consumers upstream.
+- 2026-10-26: pin the shared Bash/PowerShell reuse scanner so CI reports consumer-to-hub
+  overlap candidates.
+- 2026-10-26: reuse ANTfrastructure's offline Renovate Git fixture in the wrapper test while
+  retaining ANThology's own hub lookup and failure cases.
+- 2026-10-26: keep the copied Renovate bootstrap within strict complexity and trailing-return
+  limits in CI.
+- 2026-10-26: copy the shared Renovate Git mode helper so a Windows-authored WSL checkout uses
+  Windows Git for hub bootstrap and restores its parent config after a failure.
+- 2026-10-26: bootstrap a missing pinned ANTfrastructure checkout during a real Renovate apply;
+  keep the explicit hub lookup order and leave reports and previews without cloning. CI runs an
+  offline Git fixture for the custom wrapper.
+- 2026-10-25: verify the Renovate wrapper and shared config in CI without applying updates.
+- 2026-10-25: add shared size, complexity, duplication and submodule-pin checks to CI;
+  generated local reports stay in ignored `logs/`.
+- 2026-10-22: keep one router across theme, language and breakpoint changes, update pages through
+  `AppAttributesScope`, and dispose the router with the shell. Bottom navigation reports its
+  selection consistently with the rail. Retained Markdown, skills and CSV widgets refresh changed
+  asset inputs; locale variants such as `de_AT` load German Markdown.
+- 2026-10-22: `FileActions` opens and saves bundled files on native platforms instead of throwing
+  from enabled buttons. Browser actions use the asset prefix in debug and release; failures show
+  localized feedback. Native extraction and actual button taps have regression tests.
+- 2026-10-22: `packages/anthology_test_support` supplies both apps' layout and navigation
+  contracts as a dev dependency. Remove unused direct Markdown/highlighter and mock dependencies.
+
 - 2026-10-21: `MarkdownFilePage` shows a Markdown image by the asset it names: relative to the
   file, else under `imageDirectory` by path or by name (`resolveMarkdownImage`,
   `withResolvedImages`). The `imageDirectory` it took went unused, so the AI blog's

@@ -1,50 +1,43 @@
-import 'package:flutter/material.dart';
-import 'package:anthology/Decoration/row_divider.dart';
-import 'package:anthology/Media/Image/openable_image.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 
-/// Donation call-to-action: the PayPal and coffee images plus their caption.
+/// Donation call-to-action: the PayPal code beside the mug it pays for.
 /// Requires [AnthologyLocalizations.delegate] on the enclosing [MaterialApp], or it throws.
-class Donation extends StatefulWidget {
+class Donation extends StatelessWidget {
   const Donation({super.key});
 
-  @override
-  State<Donation> createState() => _DonationState();
-}
+  static const String _images =
+      'packages/anthology/assets/images/Pages/AboutMe';
 
-class _DonationState extends State<Donation> {
+  Widget _picture(String name, String? label) => ClipRRect(
+    borderRadius: BorderRadius.circular(8),
+    child: Image.asset(
+      '$_images/$name',
+      width: 120,
+      height: 120,
+      fit: BoxFit.cover,
+      semanticLabel: label,
+      excludeFromSemantics: label == null,
+    ),
+  );
+
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Flexible(
-              child: OpenableImage(
-                displayedImage:
-                    "packages/anthology/assets/images/Pages/AboutMe/paypal.jpg",
-                disableOpen: true,
-              ),
-            ),
-            Flexible(
-              child: OpenableImage(
-                displayedImage:
-                    "packages/anthology/assets/images/Pages/AboutMe/Coffee-removebg.png",
-                disableOpen: false,
-              ),
-            ),
-          ],
-        ),
-        rowDivider,
-        Text(
-          "${AnthologyLocalizations.of(context)!.spendCoffe}☕",
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: <Widget>[
+      Text(
+        '${AnthologyLocalizations.of(context)!.spendCoffe} ☕',
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      const SizedBox(height: 12),
+      Wrap(
+        spacing: 12,
+        runSpacing: 12,
+        children: <Widget>[
+          _picture('paypal.jpg', 'PayPal'),
+          _picture('Coffee-removebg.png', null),
+        ],
+      ),
+    ],
+  );
 }

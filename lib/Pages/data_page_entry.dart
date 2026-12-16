@@ -1,89 +1,85 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anthology/Decoration/component_group_decoration.dart';
-import 'package:anthology/Decoration/row_divider.dart';
-import 'package:anthology/Media/Image/openable_image.dart';
 
+/// One way into a collection: a picture or an [icon], what it is, and the whole row opens it.
 class DataPageEntry extends StatelessWidget {
   const DataPageEntry({
     super.key,
     required this.label,
     required this.routerPath,
-    required this.imagePath,
     required this.description,
-    required this.lastModified,
-    required this.followLabel,
-    this.imageCaptioning,
+    this.imagePath,
+    this.icon = Icons.folder_open_outlined,
+    this.note,
   });
 
   final String label;
   final String routerPath;
-  final String imagePath;
   final String description;
-  final String? imageCaptioning;
-  final String lastModified;
-  final String followLabel;
+  final String? imagePath;
+
+  /// Shown when there is no [imagePath].
+  final IconData icon;
+
+  /// A quiet last line.
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          ComponentGroupDecoration(
-            label: label,
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+    return MergeSemantics(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => context.go(routerPath),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(
             children: <Widget>[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: Text(
-                      description,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                  ),
-                ],
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: SizedBox(
+                  width: 96,
+                  height: 128,
+                  child: imagePath == null
+                      ? ColoredBox(
+                          color: scheme.surfaceContainerHigh,
+                          child: Icon(icon, size: 36, color: scheme.primary),
+                        )
+                      : Image.asset(
+                          imagePath!,
+                          fit: BoxFit.cover,
+                          excludeFromSemantics: true,
+                        ),
+                ),
               ),
-              rowDivider,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  FilledButton.tonal(
-                    onPressed: () {
-                      context.go(routerPath);
-                    },
-                    child: Text(
-                      followLabel,
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                  ),
-                ],
-              ),
-              rowDivider,
-              OpenableImage(
-                displayedImage: imagePath,
-                disableOpen: true,
-                imageCaptioning: imageCaptioning,
-              ),
-              rowDivider,
-              Padding(
-                padding: const EdgeInsets.only(right: 34.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
+              const SizedBox(width: 20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(label, style: theme.textTheme.headlineSmall),
+                    const SizedBox(height: 6),
                     Text(
-                      lastModified,
-                      style: Theme.of(context).textTheme.titleSmall,
+                      description,
+                      style: theme.textTheme.bodyLarge?.copyWith(height: 1.45),
                     ),
+                    if (note case final String note) ...<Widget>[
+                      const SizedBox(height: 6),
+                      Text(
+                        note,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
+              Icon(Icons.chevron_right, color: scheme.onSurfaceVariant),
             ],
           ),
-        ],
+        ),
       ),
     );
   }

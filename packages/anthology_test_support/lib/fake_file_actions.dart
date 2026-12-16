@@ -1,0 +1,30 @@
+import 'package:anthology/Media/Files/file_actions.dart';
+
+/// A [FileActions] that opens no dialog: it records each call and [pickFile] answers [picked].
+class FakeFileActions implements FileActions {
+  FakeFileActions({this.picked});
+
+  /// What the next [pickFile] returns; `null` is a cancelled dialog.
+  PickedFile? picked;
+
+  final List<String> opened = <String>[];
+  final List<String> saved = <String>[];
+  final List<({String label, List<String> extensions, List<String> mimeTypes})>
+  picks = <({String label, List<String> extensions, List<String> mimeTypes})>[];
+
+  @override
+  Future<void> open(String asset) async => opened.add(asset);
+
+  @override
+  Future<void> save(String asset) async => saved.add(asset);
+
+  @override
+  Future<PickedFile?> pickFile({
+    String label = '',
+    List<String> extensions = const <String>[],
+    List<String> mimeTypes = const <String>[],
+  }) async {
+    picks.add((label: label, extensions: extensions, mimeTypes: mimeTypes));
+    return picked;
+  }
+}

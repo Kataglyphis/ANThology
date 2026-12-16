@@ -1,9 +1,13 @@
 import 'dart:async';
+import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:anthology/Pages/Footer/default_footer_config.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/Footer/footer_page_config.dart';
@@ -13,6 +17,7 @@ import 'package:anthology/Pages/stateful_branch_info_provider.dart';
 import 'package:anthology/Routing/router_creater.dart';
 import 'package:anthology/Routing/screen_configurations.dart';
 import 'package:anthology/app_attributes.dart';
+import 'package:anthology/app_attributes_scope.dart';
 import 'package:anthology/app_settings.dart';
 import 'package:anthology/app_shell.dart';
 import 'package:anthology/constants.dart';
@@ -72,9 +77,16 @@ class _FakeRoutesCreator extends RoutesCreator {
       routes: <RouteBase>[
         GoRoute(
           path: '/',
-          builder: (BuildContext context, GoRouterState state) => Text(
-            'locale=${Localizations.localeOf(context)}',
-            textDirection: TextDirection.ltr,
+          builder: (BuildContext context, GoRouterState state) => Material(
+            child: Column(
+              children: [
+                Text('locale=${Localizations.localeOf(context)}'),
+                Text(
+                  'seed=${AppAttributesScope.maybeOf(context)?.colorSelected.name}',
+                ),
+                const TextField(key: ValueKey('draft')),
+              ],
+            ),
           ),
         ),
       ],
@@ -111,10 +123,18 @@ KataglyphisAppShell<(AppSettings, UserSettings)> _shell(
   Future<(AppSettings, UserSettings)> Function() load, {
   void Function(KataglyphisAppShellRuntime runtime)? onRuntime,
   List<Locale> fallbackLocales = const <Locale>[Locale('en')],
+  Locale? initialLocale,
+  List<Locale> preferredLocales = const <Locale>[],
+  AppShellThemeBuilder? themeBuilder,
+  AppShellOverlayBuilder? overlayBuilder,
 }) {
   return KataglyphisAppShell<(AppSettings, UserSettings)>(
     loadBootstrapData: load,
+    themeBuilder: themeBuilder,
+    overlayBuilder: overlayBuilder,
     fallbackLocales: fallbackLocales,
+    initialLocale: initialLocale,
+    preferredLocales: preferredLocales,
     buildBinding:
         ((AppSettings, UserSettings) data, KataglyphisAppShellRuntime runtime) {
           onRuntime?.call(runtime);
@@ -133,6 +153,43 @@ KataglyphisAppShell<(AppSettings, UserSettings)> _shell(
 }
 
 void main() {
+  testWidgets(
+    'appearance changes keep a routed form and publish current attributes',
+    (tester) async {
+      late KataglyphisAppShellRuntime runtime;
+      tester.view.physicalSize = const Size(800, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _shell(
+          () async =>
+              (_appSettings(supportedLocales: ['en', 'de']), _userSettings()),
+          onRuntime: (value) => runtime = value,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final router = GoRouter.of(
+        tester.element(find.byKey(const ValueKey('draft'))),
+      );
+      final state = tester.state(find.byType(EditableText));
+      await tester.enterText(find.byType(TextField), 'unsaved camera name');
+      runtime.handleBrightnessChange(true);
+      await tester.pumpAndSettle();
+      runtime.handleColorSelect(ColorSeed.pink.index);
+      await tester.pumpAndSettle();
+      runtime.handleLanguageSelect(1);
+      await tester.pumpAndSettle();
+      tester.view.physicalSize = const Size(1600, 900);
+      await tester.pumpAndSettle();
+      expect(GoRouter.of(tester.element(find.byType(TextField))), same(router));
+      expect(tester.state(find.byType(EditableText)), same(state));
+      expect(find.text('unsaved camera name'), findsOneWidget);
+      expect(find.text('locale=de'), findsOneWidget);
+      expect(find.text('seed=pink'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets(
     'a resize within a breakpoint or an open keyboard keeps the router and its pages',
     (WidgetTester tester) async {
@@ -154,12 +211,75 @@ void main() {
       await tester.pumpAndSettle();
       expect(_FakeRoutesCreator.routersBuilt, before);
 
-      // Past the large breakpoint the pages lay out anew, so a new router is right.
+      // The layout updates without discarding routed page state.
       tester.view.physicalSize = const Size(1600, 700);
       await tester.pumpAndSettle();
-      expect(_FakeRoutesCreator.routersBuilt, before + 1);
+      expect(_FakeRoutesCreator.routersBuilt, before);
     },
   );
+
+  testWidgets('a themeBuilder replaces both seeded themes', (
+    WidgetTester tester,
+  ) async {
+    final List<(Brightness, Color, String)> calls = [];
+    await tester.pumpWidget(
+      _shell(
+        () async =>
+            (_appSettings(supportedLocales: <String>['en']), _userSettings()),
+        themeBuilder: (Brightness brightness, Color seed, String fontFamily) {
+          calls.add((brightness, seed, fontFamily));
+          return ThemeData(
+            brightness: brightness,
+            scaffoldBackgroundColor: const Color(0xFF123456),
+          );
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    final MaterialApp app = tester.widget(find.byType(MaterialApp));
+    expect(app.theme?.scaffoldBackgroundColor, const Color(0xFF123456));
+    expect(app.darkTheme?.scaffoldBackgroundColor, const Color(0xFF123456));
+    expect(
+      calls.map(((Brightness, Color, String) c) => c.$1).toSet(),
+      <Brightness>{Brightness.light, Brightness.dark},
+    );
+    expect(calls.first.$2, ColorSeed.baseColor.color);
+    expect(calls.first.$3, kAppShellFontFamily);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('an overlayBuilder wraps every page and gets the router', (
+    WidgetTester tester,
+  ) async {
+    GoRouter? seen;
+    await tester.pumpWidget(
+      _shell(
+        () async =>
+            (_appSettings(supportedLocales: <String>['en']), _userSettings()),
+        overlayBuilder: (BuildContext context, Widget child, GoRouter router) {
+          seen = router;
+          return Stack(
+            textDirection: TextDirection.ltr,
+            children: <Widget>[
+              child,
+              Text(
+                'overlay ${Localizations.localeOf(context)}',
+                textDirection: TextDirection.ltr,
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('overlay en'), findsOneWidget);
+    expect(find.text('locale=en'), findsOneWidget);
+    expect(
+      seen,
+      same(GoRouter.of(tester.element(find.byKey(const ValueKey('draft'))))),
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
 
   testWidgets('shows the progress indicator until the loader completes', (
     WidgetTester tester,
@@ -179,6 +299,130 @@ void main() {
 
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.text('locale=en'), findsOneWidget);
+  });
+
+  testWidgets('initialLocale picks the starting language, matched by its code', (
+    WidgetTester tester,
+  ) async {
+    Future<(AppSettings, UserSettings)> load() async =>
+        (_appSettings(supportedLocales: <String>['de', 'en']), _userSettings());
+    late KataglyphisAppShellRuntime runtime;
+    await tester.pumpWidget(
+      _shell(
+        load,
+        initialLocale: const Locale('en', 'US'),
+        onRuntime: (KataglyphisAppShellRuntime r) => runtime = r,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('locale=en'), findsOneWidget);
+    // The language menu reads the same index, so it shows the language on screen.
+    expect(runtime.currentLanguageIndex, 1);
+
+    // Only the start: the user's later choice wins.
+    runtime.handleLanguageSelect(0);
+    await tester.pumpAndSettle();
+    expect(find.text('locale=de'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('an initialLocale the app does not support keeps the first', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      _shell(
+        () async => (
+          _appSettings(supportedLocales: <String>['de', 'en']),
+          _userSettings(),
+        ),
+        initialLocale: const Locale('fr'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('locale=de'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('preferredLocales start the app on the first supported one', (
+    WidgetTester tester,
+  ) async {
+    late KataglyphisAppShellRuntime runtime;
+    await tester.pumpWidget(
+      _shell(
+        () async => (
+          _appSettings(supportedLocales: <String>['en', 'de']),
+          _userSettings(),
+        ),
+        preferredLocales: const <Locale>[
+          Locale('fr', 'FR'),
+          Locale('de', 'AT'),
+        ],
+        onRuntime: (KataglyphisAppShellRuntime r) => runtime = r,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('locale=de'), findsOneWidget);
+    expect(runtime.currentLanguageIndex, 1);
+
+    // Only the start: the user's later choice wins.
+    runtime.handleLanguageSelect(0);
+    await tester.pumpAndSettle();
+    expect(find.text('locale=en'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a supported initialLocale wins over preferredLocales', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      _shell(
+        () async => (
+          _appSettings(supportedLocales: <String>['en', 'de']),
+          _userSettings(),
+        ),
+        initialLocale: const Locale('en'),
+        preferredLocales: const <Locale>[Locale('de')],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('locale=en'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    'an unsupported initialLocale falls through to preferredLocales',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        _shell(
+          () async => (
+            _appSettings(supportedLocales: <String>['en', 'de']),
+            _userSettings(),
+          ),
+          initialLocale: const Locale('fr'),
+          preferredLocales: const <Locale>[Locale('de', 'DE')],
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('locale=de'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('no supported preferred locale keeps the first', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      _shell(
+        () async => (
+          _appSettings(supportedLocales: <String>['en', 'de']),
+          _userSettings(),
+        ),
+        preferredLocales: const <Locale>[Locale('fr'), Locale('ja')],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('locale=en'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('the loader runs exactly once across rebuilds', (
@@ -298,5 +542,44 @@ void main() {
     await tester.pumpAndSettle();
     expect(seen.showMediumSizeLayout, isFalse);
     expect(seen.showLargeSizeLayout, isTrue);
+  });
+
+  testWidgets('the shell lists the Roboto licence its fonts ship with', (
+    WidgetTester tester,
+  ) async {
+    LicenseRegistry.reset();
+    resetAnthologyLicenseRegistration();
+    addTearDown(LicenseRegistry.reset);
+    final List<String> asked = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMessageHandler(
+      'flutter/assets',
+      (ByteData? message) async {
+        final String key = utf8.decode(message!.buffer.asUint8List());
+        asked.add(key);
+        return ByteData.sublistView(utf8.encode('Apache License'));
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMessageHandler(
+        'flutter/assets',
+        null,
+      ),
+    );
+
+    await tester.pumpWidget(
+      _shell(
+        () async =>
+            (_appSettings(supportedLocales: <String>['en']), _userSettings()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final LicenseEntry? roboto = await tester.runAsync(
+      () => LicenseRegistry.licenses.firstWhere(
+        (LicenseEntry entry) => entry.packages.contains('Roboto'),
+      ),
+    );
+    expect(roboto!.paragraphs.single.text, 'Apache License');
+    expect(asked, contains(robotoLicenseAsset));
+    await tester.pumpWidget(const SizedBox());
   });
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Pages/Home/button_names.dart';
 
 import 'package:anthology/Pages/Home/Widgets/expanded_color_seed_action.dart';
@@ -29,7 +29,7 @@ class ExpandedTrailingActions extends StatelessWidget {
           if (buttonNames.language != null &&
               appAttributes.handleLanguageSelect != null)
             if (appAttributes.currentLanguageIndex != null &&
-                appAttributes.appSettings.supportedLocales!.length >= 2)
+                (appAttributes.appSettings.supportedLocales?.length ?? 0) >= 2)
               Row(
                 children: [
                   Text(buttonNames.language!),

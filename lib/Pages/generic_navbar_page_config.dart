@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Pages/navbar_page_config.dart';
 
 class GenericNavBarPageConfig extends NavBarPageConfig {
@@ -17,7 +17,6 @@ class GenericNavBarPageConfig extends NavBarPageConfig {
   @override
   NavigationDestination getNavigationDestination(BuildContext context) {
     return NavigationDestination(
-      tooltip: '',
       icon: Icon(icon),
       label: labelBuilder(context),
       selectedIcon: Icon(selectedIcon),

@@ -1,15 +1,16 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:anthology/Pages/Footer/footer_config.dart';
 import 'package:anthology/Pages/Home/home_config.dart';
 import 'package:anthology/Routing/router_creater.dart';
 import 'package:anthology/Routing/screen_configurations.dart';
 import 'package:anthology/app_attributes.dart';
+import 'package:anthology/app_attributes_scope.dart';
 import 'package:anthology/app_settings.dart';
 import 'package:anthology/constants.dart';
-import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:anthology/material_compatibility.dart';
 import 'package:anthology/user_settings.dart';
 
 /// Default font family; package fonts register under the `packages/<name>/` prefix.
@@ -25,6 +26,14 @@ typedef AppShellBindingBuilder<T> =
       T data,
       KataglyphisAppShellRuntime runtime,
     );
+
+/// Builds one of the two app themes; an app that wants its own look passes this instead of the seeded default.
+typedef AppShellThemeBuilder =
+    ThemeData Function(Brightness brightness, Color seed, String fontFamily);
+
+/// Wraps the routed app, below [MaterialApp]'s theme and localizations; [router] navigates from there.
+typedef AppShellOverlayBuilder =
+    Widget Function(BuildContext context, Widget child, GoRouter router);
 
 /// Builds the screen shown while [AppShellDataLoader] is still running.
 typedef AppShellLoadingBuilder = Widget Function(BuildContext context);
@@ -134,8 +143,12 @@ class KataglyphisAppShell<T> extends StatefulWidget {
     this.initialThemeMode = ThemeMode.dark,
     this.initialColorSeed = ColorSeed.baseColor,
     this.fallbackLocales = const <Locale>[Locale('en')],
+    this.initialLocale,
+    this.preferredLocales = const <Locale>[],
     this.loadingBuilder,
     this.errorBuilder,
+    this.themeBuilder,
+    this.overlayBuilder,
   });
 
   /// Runs once, from `initState`.
@@ -144,7 +157,7 @@ class KataglyphisAppShell<T> extends StatefulWidget {
   /// Turns the loaded data into an [AppAttributes] and a [RoutesCreator].
   final AppShellBindingBuilder<T> buildBinding;
 
-  /// The app's own delegates; the shell appends [AnthologyLocalizations.delegate] and the `Global*Localizations` ones.
+  /// The app's own delegates; the shell appends [anthologyLocalizationsDelegates].
   final List<LocalizationsDelegate<dynamic>> appLocalizationsDelegates;
 
   /// Font family for both generated themes.
@@ -159,11 +172,25 @@ class KataglyphisAppShell<T> extends StatefulWidget {
   /// Used when `AppSettings.supportedLocales` is null or empty; must not be empty itself.
   final List<Locale> fallbackLocales;
 
+  /// The language before the user touches the language menu, matched by language code; null, or one
+  /// the app does not support, falls through to [preferredLocales], then to the first supported locale.
+  final Locale? initialLocale;
+
+  /// Tried in order after [initialLocale] when that one is null or unsupported, matched by language
+  /// code; the first supported one starts the app. A web app passes the browser's languages here.
+  final List<Locale> preferredLocales;
+
   /// Overrides the default progress indicator.
   final AppShellLoadingBuilder? loadingBuilder;
 
   /// Overrides the default failure screen.
   final AppShellErrorBuilder? errorBuilder;
+
+  /// Overrides the seeded Material 3 themes; null keeps them.
+  final AppShellThemeBuilder? themeBuilder;
+
+  /// Adds app-wide layers over every page, such as a command palette; null adds none.
+  final AppShellOverlayBuilder? overlayBuilder;
 
   @override
   State<KataglyphisAppShell<T>> createState() => _KataglyphisAppShellState<T>();
@@ -174,13 +201,14 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
   late ThemeMode themeMode = widget.initialThemeMode;
   late ColorSeed colorSelected = widget.initialColorSeed;
   int currentLanguageIndex = 0;
+  bool _initialLocaleApplied = false;
   int currentPageIndex = 0;
 
   late final AnimationController controller;
   late final CurvedAnimation railAnimation;
   late final Future<T> _bootstrapData;
 
-  // A new router drops every page's state, so it is rebuilt only when what the pages read changes.
+  // Appearance changes update the scope; replacing this router would stop native sessions.
   GoRouter? _router;
   AppAttributes? _appAttributes;
   Object? _routerInputs;
@@ -204,15 +232,14 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
   late final List<LocalizationsDelegate<dynamic>> localizationsDelegates = [
     ...widget.appLocalizationsDelegates,
     // Without it AnthologyLocalizations.of(context) is null and every package page throws.
-    AnthologyLocalizations.delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
+    ...anthologyLocalizationsDelegates,
   ];
 
   @override
   void initState() {
     super.initState();
+    // The package's own fonts ship in every consumer, so their licence must too.
+    registerAnthologyLicenses();
     controller = AnimationController(
       duration: Duration(milliseconds: transitionLength.toInt() * 2),
       value: 0,
@@ -227,6 +254,8 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
 
   @override
   void dispose() {
+    _router?.dispose();
+    railAnimation.dispose();
     controller.dispose();
     super.dispose();
   }
@@ -286,6 +315,50 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
     });
   }
 
+  /// Once, before the first binding: [KataglyphisAppShell.initialLocale], then
+  /// [KataglyphisAppShell.preferredLocales], picks the starting language index.
+  void _applyInitialLocale(T data) {
+    if (_initialLocaleApplied) {
+      return;
+    }
+    _initialLocaleApplied = true;
+    final List<Locale> wanted = <Locale>[
+      ?widget.initialLocale,
+      ...widget.preferredLocales,
+    ];
+    if (wanted.isEmpty) {
+      return;
+    }
+    // The supported locales live in the app's settings, which only a binding exposes; this one is discarded.
+    final AppSettings appSettings = widget
+        .buildBinding(
+          data,
+          KataglyphisAppShellRuntime(
+            railAnimation: railAnimation,
+            showMediumSizeLayout: showMediumSizeLayout,
+            showLargeSizeLayout: showLargeSizeLayout,
+            currentLanguageIndex: currentLanguageIndex,
+            useLightMode: useLightMode,
+            colorSelected: colorSelected,
+            handleBrightnessChange: handleBrightnessChange,
+            handleLanguageSelect: handleLanguageSelect,
+            handleColorSelect: handleColorSelect,
+          ),
+        )
+        .appAttributes
+        .appSettings;
+    final List<Locale> supported = _supportedLocales(appSettings);
+    for (final Locale candidate in wanted) {
+      final int index = supported.indexWhere(
+        (Locale locale) => locale.languageCode == candidate.languageCode,
+      );
+      if (index >= 0) {
+        currentLanguageIndex = index;
+        return;
+      }
+    }
+  }
+
   /// The app's declared locales, or [KataglyphisAppShell.fallbackLocales] when there are none.
   List<Locale> _supportedLocales(AppSettings appSettings) {
     final List<Locale> supportedLanguages =
@@ -343,24 +416,28 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
     );
   }
 
+  ThemeData _theme(Brightness brightness) {
+    final AppShellThemeBuilder? builder = widget.themeBuilder;
+    if (builder != null) {
+      return builder(brightness, colorSelected.color, widget.fontFamily);
+    }
+    return ThemeData(
+      fontFamily: widget.fontFamily,
+      colorSchemeSeed: colorSelected.color,
+      useMaterial3: true,
+      brightness: brightness,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final ThemeData darkTheme = ThemeData(
-      fontFamily: widget.fontFamily,
-      colorSchemeSeed: colorSelected.color,
-      useMaterial3: true,
-      brightness: Brightness.dark,
-    );
-    final ThemeData lightTheme = ThemeData(
-      fontFamily: widget.fontFamily,
-      colorSchemeSeed: colorSelected.color,
-      useMaterial3: true,
-      brightness: Brightness.light,
-    );
+    final ThemeData darkTheme = _theme(Brightness.dark);
+    final ThemeData lightTheme = _theme(Brightness.light);
     return FutureBuilder<T>(
       future: _bootstrapData,
       builder: (BuildContext context, AsyncSnapshot<T> data) {
         if (data.hasData) {
+          _applyInitialLocale(data.requireData);
           final Object inputs = (
             data.requireData,
             showMediumSizeLayout,
@@ -385,7 +462,7 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
               ),
             );
             _appAttributes = binding.appAttributes;
-            _router = binding.routesCreator.getRouterConfig(
+            _router ??= binding.routesCreator.getRouterConfig(
               binding.appAttributes,
               controller,
               handlePageChange,
@@ -399,6 +476,16 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
             appAttributes.appSettings,
           );
           return MaterialApp.router(
+            builder: (context, child) {
+              final AppShellOverlayBuilder? overlay = widget.overlayBuilder;
+              final Widget routed = overlay == null
+                  ? child!
+                  : overlay(context, child!, routerConfig);
+              return anthologyMaterialBuilder(
+                context,
+                AppAttributesScope(attributes: appAttributes, child: routed),
+              );
+            },
             debugShowCheckedModeBanner: false,
             localizationsDelegates: localizationsDelegates,
             onGenerateTitle: (BuildContext context) =>

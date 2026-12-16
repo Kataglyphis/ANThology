@@ -1,0 +1,10 @@
+{
+ "workflows": {
+  "code-quality-report.yml": {"label": "Code quality"},
+  "docs.yml": {"group": "Build"},
+  "renovate-entrypoint.yml": {"label": "Renovate"}
+ },
+ "extra": [
+  {"path": "github-code-scanning/codeql", "label": "CodeQL"}
+ ]
+}

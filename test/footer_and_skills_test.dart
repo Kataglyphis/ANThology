@@ -4,11 +4,12 @@ library;
 
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import 'package:anthology/material_compatibility.dart';
 import 'package:anthology/Pages/Footer/default_footer_config.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/Footer/footer_page_config.dart';
@@ -154,8 +155,8 @@ void main() {
         addTearDown(tester.view.reset);
         await tester.pumpWidget(
           MaterialApp(
-            localizationsDelegates:
-                AnthologyLocalizations.localizationsDelegates,
+            localizationsDelegates: anthologyLocalizationsDelegates,
+            builder: anthologyMaterialBuilder,
             supportedLocales: AnthologyLocalizations.supportedLocales,
             locale: const Locale('en'),
             home: Scaffold(
@@ -178,21 +179,99 @@ void main() {
     );
   }
 
+  // The wide footer is the bottom bar under a scrolled page, so a line of text is often cut at its top edge.
+  for (final Brightness brightness in Brightness.values) {
+    for (final (String name, double fontSize, double lineHeight)
+        in <(String, double, double)>[
+          ('body', 14, 1.43),
+          ('quotation', 16, 1.55),
+        ]) {
+      testWidgets(
+        'the wide footer meets the tap-target and contrast guidelines under a $name line cut at its edge, ${brightness.name}',
+        (WidgetTester tester) async {
+          tester.view.physicalSize = const Size(1280, 900);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+          final SemanticsHandle semantics = tester.ensureSemantics();
+          await tester.pumpWidget(
+            MaterialApp(
+              localizationsDelegates: anthologyLocalizationsDelegates,
+              builder: anthologyMaterialBuilder,
+              supportedLocales: AnthologyLocalizations.supportedLocales,
+              locale: const Locale('en'),
+              theme: ThemeData(brightness: brightness, fontFamily: 'Roboto'),
+              home: Scaffold(
+                bottomNavigationBar: Footer(
+                  footerPagesConfigs: _footerPages,
+                  userSettings: _userWithLinks(),
+                  footerConfig: DefaultFooterConfig(),
+                ),
+                body: LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints page) =>
+                      SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            // The line's centre one pixel above the footer, so it still counts as on screen.
+                            SizedBox(
+                              height:
+                                  page.maxHeight -
+                                  fontSize * lineHeight / 2 -
+                                  1,
+                            ),
+                            Text(
+                              'basic knowledge and personal experience in projects',
+                              style: TextStyle(
+                                fontSize: fontSize,
+                                height: lineHeight,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: 400),
+                          ],
+                        ),
+                      ),
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          for (final AccessibilityGuideline guideline
+              in <AccessibilityGuideline>[
+                androidTapTargetGuideline,
+                iOSTapTargetGuideline,
+                labeledTapTargetGuideline,
+                textContrastGuideline,
+              ]) {
+            await expectLater(tester, meetsGuideline(guideline));
+          }
+          semantics.dispose();
+        },
+      );
+    }
+  }
+
   testWidgets('on a phone each skill title stacks above its list', (
     WidgetTester tester,
   ) async {
     await _pumpSkills(tester, 360);
-    expect(find.byType(Table), findsNothing);
     expect(find.text('Programmiersprachen'), findsOneWidget);
-    expect(find.text('• C++\n• Rust'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('C++')).dy,
+      greaterThan(tester.getBottomLeft(find.text('Programmiersprachen')).dy),
+    );
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('on a wide screen the skills stay a table', (
+  testWidgets('on a wide screen the skills stand beside their title', (
     WidgetTester tester,
   ) async {
     await _pumpSkills(tester, 1200);
-    expect(find.byType(Table), findsOneWidget);
-    expect(find.text('• C++\n• Rust'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('C++')).dx,
+      greaterThan(tester.getTopRight(find.text('Programmiersprachen')).dx),
+    );
   });
 }

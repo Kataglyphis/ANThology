@@ -1,5 +1,5 @@
 import 'package:url_launcher/url_launcher.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EMailButton extends StatefulWidget {
   const EMailButton({
@@ -19,11 +19,8 @@ class EMailButton extends StatefulWidget {
 class EMailButtonState extends State<EMailButton> {
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        textStyle: Theme.of(context).textTheme.titleLarge,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-      ),
+    return FilledButton.icon(
+      icon: const Icon(Icons.mail_outline),
       onPressed: () async {
         String email = Uri.encodeComponent(widget.eMail);
         String subject = Uri.encodeComponent("Awesome job offer");
@@ -36,7 +33,7 @@ class EMailButtonState extends State<EMailButton> {
           //email app is not opened
         }
       },
-      child: Text(widget.title),
+      label: Text(widget.title),
     );
   }
 }

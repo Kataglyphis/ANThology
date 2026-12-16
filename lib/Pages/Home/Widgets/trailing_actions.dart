@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Pages/Home/Widgets/brightness_button.dart';
 import 'package:anthology/Pages/Home/Widgets/color_seed_button.dart';
 import 'package:anthology/Pages/Home/Widgets/language_button.dart';
@@ -22,7 +22,8 @@ class TrailingActionsState extends State<TrailingActions> {
         if (buttonNames.language != null &&
             widget.appAttributes.handleLanguageSelect != null &&
             widget.appAttributes.currentLanguageIndex != null &&
-            widget.appAttributes.appSettings.supportedLocales!.length >= 2)
+            (widget.appAttributes.appSettings.supportedLocales?.length ?? 0) >=
+                2)
           Flexible(
             child: LanguageButton(
               supportedLocales:

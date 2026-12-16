@@ -1,49 +1,76 @@
-import 'package:flutter/material.dart';
-import 'package:anthology/Decoration/Charts/pie_chart.dart';
-import 'package:anthology/Decoration/Charts/pie_chart_data_entry.dart';
-import 'package:anthology/constants.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 
-/// Pie chart breaking a 24 hour day down into activities.
+/// How the 24 hours of a perfect day split up, one bar per activity.
 /// Requires [AnthologyLocalizations.delegate] on the enclosing [MaterialApp].
-class PerfectDay extends StatefulWidget {
+class PerfectDay extends StatelessWidget {
   const PerfectDay({super.key});
 
-  @override
-  PerfectDayState createState() => PerfectDayState();
-}
-
-class PerfectDayState extends State<PerfectDay> {
-  /// The percentage of a day that [hoursPerDay] represents, rounded to 2 decimals.
-  static double getDayHourPercentage(double hoursPerDay) {
-    final percentage = (hoursPerDay / 24) * 100;
-    return double.parse(percentage.toStringAsFixed(2));
-  }
+  /// Each activity's hours, the longest first; together one day.
+  static List<(String, int)> activities(AnthologyLocalizations l10n) =>
+      <(String, int)>[
+        (l10n.sleep, 8),
+        (l10n.studying, 8),
+        (l10n.familyFriends, 4),
+        (l10n.sports, 2),
+        (l10n.meditation, 1),
+        (l10n.guitar, 1),
+      ];
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AnthologyLocalizations.of(context)!;
-    final Map<String, double> chartConfig = {
-      localizations.sleep: getDayHourPercentage(8),
-      localizations.studying: getDayHourPercentage(8),
-      localizations.sports: getDayHourPercentage(2),
-      localizations.meditation: getDayHourPercentage(1),
-      localizations.guitar: getDayHourPercentage(1),
-      localizations.familyFriends: getDayHourPercentage(4),
-    };
-
-    final List<PieChartDataEntry> chartData = [];
-    chartConfig.forEach((entryName, valueInPercentage) {
-      chartData.add(PieChartDataEntry(entryName, valueInPercentage));
-    });
-    double currentWidth = MediaQuery.of(context).size.width;
-    // IntrinsicHeight: in an unbounded scroll column the pie would get no height at all.
-    return IntrinsicHeight(
-      child: PieChartWidget(
-        chartConfig: chartConfig,
-        title: localizations.myPerfectDay,
-        animate: currentWidth > narrowScreenWidthThreshold,
-      ),
+    final AnthologyLocalizations l10n = AnthologyLocalizations.of(context)!;
+    final ThemeData theme = Theme.of(context);
+    final List<(String, int)> day = activities(l10n);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Semantics(
+          container: true,
+          header: true,
+          child: Text(l10n.myPerfectDay, style: theme.textTheme.headlineSmall),
+        ),
+        const SizedBox(height: 16),
+        for (final (String name, int hours) in day)
+          MergeSemantics(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    flex: 2,
+                    child: Text(name, style: theme.textTheme.bodyLarge),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: FractionallySizedBox(
+                      alignment: AlignmentDirectional.centerStart,
+                      widthFactor: hours / day.first.$2,
+                      child: Container(
+                        height: 12,
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.primary,
+                          borderRadius:
+                              const BorderRadiusDirectional.horizontal(
+                                end: Radius.circular(4),
+                              ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 72,
+                    child: Text(
+                      l10n.hoursShort(hours),
+                      textAlign: TextAlign.end,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

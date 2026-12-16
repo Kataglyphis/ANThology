@@ -1,22 +1,28 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'download_stub.dart' if (dart.library.js_interop) 'download_web.dart';
+import 'package:anthology/Media/Files/file_actions.dart';
+import 'package:anthology/l10n/anthology_localizations.dart';
 
 class DownloadButton extends StatelessWidget {
   final String assetFullPath;
-  const DownloadButton({super.key, required this.assetFullPath});
+  final FileActions? fileActions;
+  const DownloadButton({
+    super.key,
+    required this.assetFullPath,
+    this.fileActions,
+    this.iconSize = 44,
+  });
 
-  void _onPressed() async {
-    myPluginDownload(assetFullPath);
-  }
+  final double iconSize;
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      icon: const Icon(Icons.file_download, size: 44),
-      onPressed: _onPressed,
-      style: ElevatedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      tooltip: AnthologyLocalizations.of(context)?.downloadFile,
+      icon: Icon(Icons.file_download, size: iconSize),
+      onPressed: () => performFileAction(
+        context,
+        () => (fileActions ?? FileActionsScope.of(context)).save(assetFullPath),
       ),
     );
   }

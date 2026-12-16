@@ -1,5 +1,9 @@
 {
   "@@locale": "en",
+  "fileActionFailed": "Could not open or save this file.",
+  "@fileActionFailed": {
+    "description": "Shown when a bundled file cannot be opened or saved."
+  },
   "brightness": "Brightness",
   "@brightness": {
     "description": "Label for the light/dark mode affordance."
@@ -106,7 +110,7 @@
   },
   "myPerfectDay": "My perfect Day",
   "@myPerfectDay": {
-    "description": "Title of the pie chart breaking a day down into activities."
+    "description": "Title of the bars breaking a day down into activities."
   },
   "sleep": "Sleep",
   "@sleep": {
@@ -180,5 +184,182 @@
   "disclaimer": "Disclaimer: I accept no liability for the content of external links.",
   "@disclaimer": {
     "description": "External-link liability disclaimer rendered in the footer."
+  },
+  "chatInputHint": "Message",
+  "@chatInputHint": {
+    "description": "Placeholder of the chat input field."
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "Tooltip of the button that sends the typed message to the model."
+  },
+  "chatStop": "Stop",
+  "@chatStop": {
+    "description": "Tooltip of the button that stops the answer being generated."
+  },
+  "chatFigures": "{tokens} tokens · {ttft} ms to the first · {rate} tokens/s",
+  "@chatFigures": {
+    "description": "Speed figures under a finished answer: generated tokens, time to the first token, decode rate.",
+    "placeholders": {
+      "tokens": {
+        "type": "int"
+      },
+      "ttft": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "chatStopped": "Stopped",
+  "@chatStopped": {
+    "description": "Marks an answer the user stopped before it finished."
+  },
+  "chatTruncated": "Cut off at the token limit",
+  "@chatTruncated": {
+    "description": "Marks an answer that ended because it reached its token budget."
+  },
+  "agentToolRead": "Read",
+  "@agentToolRead": {
+    "description": "Badge of a tool call that only reads; it runs without asking."
+  },
+  "agentToolActs": "Acts",
+  "@agentToolActs": {
+    "description": "Badge of a tool call that changes something; it asks for approval first."
+  },
+  "agentArguments": "Arguments",
+  "@agentArguments": {
+    "description": "Label above the arguments of a tool call."
+  },
+  "agentResult": "Result",
+  "@agentResult": {
+    "description": "Label above what a tool returned."
+  },
+  "agentApprove": "Approve",
+  "@agentApprove": {
+    "description": "Button that lets the agent run the tool call."
+  },
+  "agentDeny": "Deny",
+  "@agentDeny": {
+    "description": "Button that refuses the tool call."
+  },
+  "agentAwaitingApproval": "Waiting for approval",
+  "@agentAwaitingApproval": {
+    "description": "State of a tool call the agent may run only after the user approves it."
+  },
+  "agentRunning": "Running",
+  "@agentRunning": {
+    "description": "State of a tool call that runs."
+  },
+  "agentDenied": "Denied",
+  "@agentDenied": {
+    "description": "State of a tool call the user refused."
+  },
+  "agentToolFailed": "{name} failed: {error}",
+  "@agentToolFailed": {
+    "description": "Error line of a tool call that failed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "agentStep": "Step {number}",
+  "@agentStep": {
+    "description": "Heading of one step of the agent run.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "agentBudgetLeft": "{steps} steps, {tokens} tokens, {seconds} s left",
+  "@agentBudgetLeft": {
+    "description": "What the agent run may still spend after a step.",
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "tokens": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "agentFinished": "Finished",
+  "@agentFinished": {
+    "description": "The agent run ended on its own."
+  },
+  "agentFinishedBudget": "Stopped at the step, token or time budget",
+  "@agentFinishedBudget": {
+    "description": "The agent run ended because its budget ran out."
+  },
+  "agentFailed": "The agent failed ({kind}): {message}",
+  "@agentFailed": {
+    "description": "The agent run broke off with an error.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadFile": "Download",
+  "@downloadFile": {
+    "description": "Tooltip and screen-reader label of a file's download button"
+  },
+  "chatThinking": "{chars} characters of thinking",
+  "@chatThinking": {
+    "description": "The figures line: how much the model thought before it answered; the answer leaves that out.",
+    "placeholders": {
+      "chars": {
+        "type": "int"
+      }
+    }
+  },
+  "chatThinkingShow": "The model's thinking",
+  "@chatThinkingShow": {
+    "description": "Title of the collapsed view that shows the model's thinking on request."
+  },
+  "pageNotFound": "This page does not exist",
+  "@pageNotFound": {
+    "description": "Title of the 404 page."
+  },
+  "pageNotFoundHint": "The link may be out of date, or the address has a typo.",
+  "@pageNotFoundHint": {
+    "description": "Introduction of the 404 page."
+  },
+  "toStartPage": "Go to the start page",
+  "@toStartPage": {
+    "description": "Button of the 404 page."
+  },
+  "columnTitle": "Title",
+  "@columnTitle": {
+    "description": "Column of the blog-post overview: the post."
+  },
+  "columnDate": "Date",
+  "@columnDate": {
+    "description": "Column of the blog-post overview: its last change."
+  },
+  "columnArticle": "Article",
+  "@columnArticle": {
+    "description": "Column of the blog-post overview: the link to the post."
+  },
+  "hoursShort": "{hours} h",
+  "@hoursShort": {
+    "description": "How long an activity of the perfect day takes.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
   }
 }

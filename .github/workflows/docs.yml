@@ -5,7 +5,16 @@ permissions:
 
 on:
   push:
-    branches: ["main", "develop"]
+    branches: ["develop"]
+  # release.yml calls it on main, so one run checks, publishes the site and releases.
+  workflow_call:
+    secrets:
+      SERVER:
+        required: false
+      USERNAME:
+        required: false
+      PW:
+        required: false
   # Pull requests too: the gates below are this repo's only pre-merge verdict.
   pull_request:
     branches: ["main", "develop"]
@@ -14,29 +23,13 @@ jobs:
   # Local twin in AGENTS.md section 5.
   lint:
     name: 🧹 lint gates
-    runs-on: ubuntu-26.04
-    timeout-minutes: 20
-    permissions:
-      contents: read
-
-    steps:
-      # No container: the hub runner bootstraps its pinned gate binaries itself.
-      - name: 🚚 Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
-
-      # No submodule, so CI checks the tooling out; it stays untracked, so no gate grades it.
-      - name: 🚚 Get ANTfrastructure tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: Kataglyphis/ANTfrastructure
-          ref: develop
-          path: antfrastructure-tools
-
-      # The root is explicit: a self-derived one would grade ANTfrastructure's tree instead.
-      - name: Lint gates
-        run: bash antfrastructure-tools/linux/scripts/run-lint-gates.sh "${{ github.workspace }}" --ratchets
+    uses: Kataglyphis/ANTfrastructure/.github/workflows/lint-gates.yml@develop
+    with:
+      submodules: 'true'
+      ratchets: true
+      # AGENTS.md keeps the family template's six sections; every docs/ page is on the site.
+      agents-drift: true
+      code-dupes-report: true
 
   checks:
     name: Dart checks
@@ -52,15 +45,7 @@ jobs:
       - name: 🚚 Prepare CI host
         uses: Kataglyphis/ANTfrastructure/.github/actions/prepare-linux-ci-host@develop
         with:
-          submodules: 'false'
-
-      # The gate script comes from here, the Flutter toolchain from the image; find-hub.sh probes this path first.
-      - name: 🚚 Get ANTfrastructure tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: Kataglyphis/ANTfrastructure
-          ref: develop
-          path: antfrastructure-tools
+          submodules: 'true'
 
       # Via run-dart-checks.sh so the gate runs the same locally; the image's Flutter must satisfy pubspec's floor.
       - name: Dart checks (format, analyze, test)
@@ -81,9 +66,11 @@ jobs:
   docs:
     uses: Kataglyphis/ANTfrastructure/.github/workflows/build-docs.yml@develop
     with:
-      # A command, not builder: dartdoc, because that builder takes no guide list.
-      command: bash scripts/build-docs.sh
-      site-dir: doc/api
+      # The first upload of a moved API reference is thousands of files, and a cut-off upload starts over.
+      publish-timeout-minutes: 180
+      # README and docs/ as the site, the API reference under api/ (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-site-structure.md).
+      builder: markdown
+      api: dartdoc
     secrets:
       FTP_SERVER: ${{ secrets.SERVER }}
       FTP_USERNAME: ${{ secrets.USERNAME }}

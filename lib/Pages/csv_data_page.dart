@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/app_attributes.dart';
-import 'package:anthology/Layout/ResponsiveDesign/single_page.dart';
+import 'package:anthology/Pages/content_page.dart';
 
 class CsvDataPage extends StatefulWidget {
   final AppAttributes appAttributes;
@@ -22,12 +22,10 @@ class CsvDataPage extends StatefulWidget {
 class CsvDataPageState extends State<CsvDataPage> {
   @override
   Widget build(BuildContext context) {
-    return SinglePage(
-      footer: widget.footer,
+    return ContentPage(
       appAttributes: widget.appAttributes,
-      showMediumSizeLayout: widget.appAttributes.showMediumSizeLayout,
-      showLargeSizeLayout: widget.appAttributes.showLargeSizeLayout,
-      children: [widget.child],
+      footer: widget.footer,
+      builder: (_, _) => widget.child,
     );
   }
 }

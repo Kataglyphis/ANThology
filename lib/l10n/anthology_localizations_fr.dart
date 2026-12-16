@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'anthology_localizations.dart';
@@ -7,6 +9,10 @@ import 'anthology_localizations.dart';
 /// The translations for French (`fr`).
 class AnthologyLocalizationsFr extends AnthologyLocalizations {
   AnthologyLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get fileActionFailed =>
+      'Impossible d’ouvrir ou d’enregistrer ce fichier.';
 
   @override
   String get brightness => 'Luminosité';
@@ -150,4 +156,113 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
   @override
   String get disclaimer =>
       'Avertissement : je décline toute responsabilité quant au contenu des liens externes.';
+
+  @override
+  String get chatInputHint => 'Message';
+
+  @override
+  String get chatSend => 'Envoyer';
+
+  @override
+  String get chatStop => 'Arrêter';
+
+  @override
+  String chatFigures(int tokens, String ttft, String rate) {
+    return '$tokens jetons · $ttft ms jusqu\'au premier · $rate jetons/s';
+  }
+
+  @override
+  String get chatStopped => 'Interrompu';
+
+  @override
+  String get chatTruncated => 'Coupé à la limite de jetons';
+
+  @override
+  String get agentToolRead => 'Lecture';
+
+  @override
+  String get agentToolActs => 'Action';
+
+  @override
+  String get agentArguments => 'Arguments';
+
+  @override
+  String get agentResult => 'Résultat';
+
+  @override
+  String get agentApprove => 'Autoriser';
+
+  @override
+  String get agentDeny => 'Refuser';
+
+  @override
+  String get agentAwaitingApproval => 'En attente d\'autorisation';
+
+  @override
+  String get agentRunning => 'En cours';
+
+  @override
+  String get agentDenied => 'Refusé';
+
+  @override
+  String agentToolFailed(String name, String error) {
+    return '$name a échoué : $error';
+  }
+
+  @override
+  String agentStep(int number) {
+    return 'Étape $number';
+  }
+
+  @override
+  String agentBudgetLeft(int steps, int tokens, String seconds) {
+    return 'Reste $steps étapes, $tokens jetons, $seconds s';
+  }
+
+  @override
+  String get agentFinished => 'Terminé';
+
+  @override
+  String get agentFinishedBudget =>
+      'Arrêté à la limite d\'étapes, de jetons ou de temps';
+
+  @override
+  String agentFailed(String kind, String message) {
+    return 'L\'agent a échoué ($kind) : $message';
+  }
+
+  @override
+  String get downloadFile => 'Télécharger';
+
+  @override
+  String chatThinking(int chars) {
+    return '$chars caractères de réflexion';
+  }
+
+  @override
+  String get chatThinkingShow => 'La réflexion du modèle';
+
+  @override
+  String get pageNotFound => 'Cette page n’existe pas';
+
+  @override
+  String get pageNotFoundHint =>
+      'Le lien est peut-être périmé, ou l’adresse contient une faute de frappe.';
+
+  @override
+  String get toStartPage => 'Aller à la page d’accueil';
+
+  @override
+  String get columnTitle => 'Titre';
+
+  @override
+  String get columnDate => 'Date';
+
+  @override
+  String get columnArticle => 'Article';
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours h';
+  }
 }

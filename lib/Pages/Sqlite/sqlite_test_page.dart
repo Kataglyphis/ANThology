@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:anthology/Layout/ResponsiveDesign/single_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Sqlite/sqlite_self_test.dart';
 import 'package:anthology/app_attributes.dart';
@@ -59,42 +59,30 @@ class SqliteTestPageState extends State<SqliteTestPage> {
   @override
   Widget build(BuildContext context) {
     final AnthologyLocalizations l10n = AnthologyLocalizations.of(context)!;
-    return SinglePage(
-      footer: widget.footer,
+    return ContentPage(
       appAttributes: widget.appAttributes,
-      showMediumSizeLayout: widget.appAttributes.showMediumSizeLayout,
-      showLargeSizeLayout: widget.appAttributes.showLargeSizeLayout,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.sqliteSelfTestTitle,
-              style: Theme.of(context).textTheme.headlineSmall,
+      footer: widget.footer,
+      title: l10n.sqliteSelfTestTitle,
+      intro: l10n.sqliteSelfTestDescription,
+      builder: (BuildContext context, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          FilledButton.tonal(
+            onPressed: _isRunning ? null : _run,
+            child: Text(
+              _isRunning
+                  ? l10n.sqliteSelfTestRunningLabel
+                  : l10n.sqliteSelfTestRunLabel,
             ),
-            const SizedBox(height: 12),
-            Text(
-              l10n.sqliteSelfTestDescription,
-              style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: 16),
+          if (_result != null)
+            SelectableText(
+              _result!,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
-            const SizedBox(height: 16),
-            FilledButton.tonal(
-              onPressed: _isRunning ? null : _run,
-              child: Text(
-                _isRunning
-                    ? l10n.sqliteSelfTestRunningLabel
-                    : l10n.sqliteSelfTestRunLabel,
-              ),
-            ),
-            const SizedBox(height: 16),
-            if (_result != null)
-              SelectableText(
-                _result!,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-          ],
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

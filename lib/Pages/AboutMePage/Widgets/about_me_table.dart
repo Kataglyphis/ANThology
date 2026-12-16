@@ -1,82 +1,82 @@
-import 'package:flutter/material.dart';
-import 'package:anthology/Decoration/col_divider.dart';
-import 'package:anthology/Decoration/row_divider.dart';
-import 'package:anthology/Media/Image/openable_image.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Media/email_button.dart';
 import 'package:anthology/Pages/AboutMePage/Widgets/donation.dart';
 import 'package:anthology/SocialMedia/social_media_widgets.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:anthology/user_settings.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-/// Portrait, bio, social links, contact button and donation block.
+/// Portrait, name, bio, mail button, social links, a quotation and the donation block.
 /// Requires [AnthologyLocalizations.delegate] on the enclosing [MaterialApp].
-class AboutMeTable extends StatefulWidget {
+class AboutMeTable extends StatelessWidget {
   const AboutMeTable({super.key, required this.userSettings});
 
   final UserSettings userSettings;
-  @override
-  AboutMeTableState createState() => AboutMeTableState();
-}
 
-class AboutMeTableState extends State<AboutMeTable> {
   @override
   Widget build(BuildContext context) {
-    final localizations = AnthologyLocalizations.of(context)!;
+    final AnthologyLocalizations l10n = AnthologyLocalizations.of(context)!;
+    final ThemeData theme = Theme.of(context);
+    final TextTheme text = theme.textTheme;
     return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        OpenableImage(
-          displayedImage: widget.userSettings.assetPathImgOfMe!,
-          imageCaptioning: widget.userSettings.myName,
-          captioningStyle: Theme.of(context).textTheme.headlineLarge,
-          disableOpen: true,
-        ),
-        Text(
-          localizations.shortDescriptionTextMyPersona,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        rowDivider,
-        SocialMediaWidgets(
-          socialMediaLinksConfig: widget.userSettings.socialMediaLinksConfig!,
-        ),
-        rowDivider,
-        EMailButton(
-          title: localizations.mailMe,
-          eMail: widget.userSettings.businessEmail!,
-          firstName: widget.userSettings.firstName!,
-        ),
-        rowDivider,
-        Text(
-          widget.userSettings.businessEmail!,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        rowDivider,
-        SizedBox(
-          width: MediaQuery.of(context).size.width * 0.95,
-          child: Text(
-            widget.userSettings.myQuotation!,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Image.asset(
+            userSettings.assetPathImgOfMe!,
+            semanticLabel: userSettings.myName,
           ),
         ),
-        rowDivider,
-        const Donation(),
-        rowDivider,
+        const SizedBox(height: 24),
+        Semantics(
+          container: true,
+          header: true,
+          child: Text(userSettings.myName!, style: text.displaySmall),
+        ),
+        const SizedBox(height: 12),
         Text(
-          "I love to cURL",
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleMedium,
+          l10n.shortDescriptionTextMyPersona,
+          style: text.bodyLarge?.copyWith(height: 1.55),
         ),
-        const IconButton(
-          iconSize: 40,
-          icon: FaIcon(FontAwesomeIcons.dumbbell),
-          onPressed: null, // Decorative icon, no action.
+        const SizedBox(height: 20),
+        EMailButton(
+          title: l10n.mailMe,
+          eMail: userSettings.businessEmail!,
+          firstName: userSettings.firstName!,
         ),
-        colDivider,
+        const SizedBox(height: 8),
+        Text(
+          userSettings.businessEmail!,
+          style: text.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Transform.translate(
+          // The first icon lines up with the text, its press area reaches past it.
+          offset: const Offset(-12, 0),
+          child: SocialMediaWidgets(
+            alignment: WrapAlignment.start,
+            socialMediaLinksConfig: userSettings.socialMediaLinksConfig!,
+          ),
+        ),
+        const SizedBox(height: 20),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            border: BorderDirectional(
+              start: BorderSide(color: theme.colorScheme.primary, width: 3),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(start: 16),
+            child: Text(
+              userSettings.myQuotation!,
+              style: text.bodyLarge?.copyWith(height: 1.55),
+            ),
+          ),
+        ),
+        const SizedBox(height: 32),
+        const Donation(),
       ],
     );
   }
