@@ -96,8 +96,8 @@ The wrappers find the hub at `third_party/ANTfrastructure` after `git submodule 
 | After editing a `lib/l10n/*.arb` | `flutter gen-l10n`; commit the generated Dart | CI image |
 | What is behind | `GITHUB_COM_TOKEN="$(gh auth token)" bash scripts/linux/renovate-local.sh` | host |
 
-- Turn on the hooks once per clone:
-  `git config core.hooksPath third_party/ANTfrastructure/shared/linux/templates/git-hooks`.
+- Turn on the hooks once per clone, by absolute path:
+  `git config core.hooksPath "$(git rev-parse --show-toplevel)/third_party/ANTfrastructure/shared/linux/templates/git-hooks"`.
 - [docs/ci.md](docs/ci.md) describes the workflows. On a push or pull request: `docs.yml`, `submodule-pins.yml`,
   `code-quality-report.yml`, `renovate-entrypoint.yml`. Nightly: `nightly.yml`. Weekly and on `main`: `codeql.yml`.
   On `main`: `release.yml`.

@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `AGENTS.md` sets `core.hooksPath` by absolute path, `"$(git rev-parse --show-toplevel)/…"`: the hub's lint gates warn that a relative one runs no hook in a linked worktree.
 - CI runs in the family's three tiers. A pull request or a `develop` push runs the lint gates and the VM Dart gate.
   The Chrome pass, the site build and its publish move to the new `nightly.yml`, and still run on every release.
   `codeql.yml` replaces CodeQL's default setup: weekly and on a push to `main`. Pushes to other branches no longer
