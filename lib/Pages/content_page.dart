@@ -1,5 +1,6 @@
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Widgets/Scroll/back_to_top.dart';
+import 'package:anthology/Widgets/Scroll/reading_progress.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,6 +18,7 @@ class ContentPage extends StatelessWidget {
     this.intro,
     this.note,
     this.maxWidth = 1100,
+    this.showProgress = false,
   });
 
   /// From this width on the page is wide: larger margins, and [builder] may put things side by side.
@@ -37,6 +39,9 @@ class ContentPage extends StatelessWidget {
   /// The widest the content gets; it stays at the leading edge.
   final double maxWidth;
 
+  /// A bar along the top that shows how far down a long page the reader is; for articles.
+  final bool showProgress;
+
   final Widget Function(BuildContext context, bool wide) builder;
 
   @override
@@ -44,7 +49,7 @@ class ContentPage extends StatelessWidget {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool wide = constraints.maxWidth >= wideFrom;
-        return BackToTop(
+        final Widget page = BackToTop(
           child: ListView(
             children: <Widget>[
               Padding(
@@ -74,6 +79,7 @@ class ContentPage extends StatelessWidget {
             ],
           ),
         );
+        return showProgress ? ReadingProgress(child: page) : page;
       },
     );
   }

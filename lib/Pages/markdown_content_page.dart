@@ -106,6 +106,7 @@ class MarkdownContentPage extends StatelessWidget {
       footer: footer,
       appAttributes: appAttributes,
       maxWidth: 760,
+      showProgress: true,
       builder: (BuildContext context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[

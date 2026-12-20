@@ -7,6 +7,9 @@
 - `BackToTop` (`lib/Widgets/Scroll/`): a small button in the corner of a long page once the reader is more than a
   screen down; it glides back to the start, or jumps under reduced motion. Hidden, it takes no focus. Every
   `ContentPage` has it. Its label is in English, German and French (`backToTop`).
+- `ReadingProgress` (`lib/Widgets/Scroll/`): a thin bar along the top of a long page that fills as the reader goes
+  down; only its scale changes, so the page is not repainted. `ContentPage(showProgress: true)` adds it, and
+  `MarkdownContentPage` does so for every article.
 - `editorialTheme` (`lib/Theme/editorial_theme.dart`) for `KataglyphisAppShell.themeBuilder`: flat surfaces with
   hairline outlines, tighter headings, one corner radius, 44 px buttons, slim scrollbars and fading route changes,
   still seeded by the colour chosen in the shell.
