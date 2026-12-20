@@ -9,6 +9,7 @@ import 'package:anthology/Widgets/Motion/reveal.dart';
 import 'package:anthology/app_shell.dart';
 import 'package:anthology/material_compatibility.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -244,6 +245,51 @@ void main() {
       final Color resting = edge();
       await hover(tester, find.byType(HoverCard));
       expect(edge(), isNot(resting));
+    });
+
+    testWidgets(
+      'a HoverCard with onTap answers a tap, and Enter once focused',
+      (WidgetTester tester) async {
+        int taps = 0;
+        await tester.pumpWidget(
+          _host(
+            HoverCard(
+              onTap: () => taps++,
+              child: const SizedBox(width: 120, height: 60),
+            ),
+          ),
+        );
+        Color edge() =>
+            ((tester
+                                .widget<AnimatedContainer>(
+                                  find.byType(AnimatedContainer),
+                                )
+                                .decoration!
+                            as BoxDecoration)
+                        .border!
+                    as Border)
+                .top
+                .color;
+        final Color resting = edge();
+        await tester.tap(find.byType(HoverCard));
+        expect(taps, 1);
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pumpAndSettle();
+        expect(edge(), isNot(resting));
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pump();
+        expect(taps, 2);
+      },
+    );
+
+    testWidgets('a HoverCard without onTap takes no focus', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        _host(const HoverCard(child: SizedBox(width: 120, height: 60))),
+      );
+      expect(find.byType(InkWell), findsNothing);
     });
   });
 

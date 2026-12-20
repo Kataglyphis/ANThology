@@ -11,7 +11,8 @@
   (`lib/Widgets/Motion/`): `Reveal` and `FadeRise` fade a child in as it rises, `PageEntrance` replays that whenever a
   shell branch is shown again and keeps its state, `GrowIn` runs a value from 0 to 1 once, `HoverZoom` grows a child
   under the mouse.
-- `HoverCard` and `SectionHeading` in `lib/Decoration/`, and `SizedAssetImage` (`lib/Media/Image/`), which decodes an
+- `HoverCard` (with `onTap`, one focusable button that lights up under focus as under a mouse) and `SectionHeading` in
+  `lib/Decoration/`, and `SizedAssetImage` (`lib/Media/Image/`), which decodes an
   asset at the size it is drawn.
 
 ### Changed
