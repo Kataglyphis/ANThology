@@ -1,6 +1,6 @@
 import 'package:anthology/Decoration/hover_card.dart';
 import 'package:anthology/Decoration/section_heading.dart';
-import 'package:anthology/Media/Images/sized_asset_image.dart';
+import 'package:anthology/Media/Image/sized_asset_image.dart';
 import 'package:anthology/Theme/editorial_theme.dart';
 import 'package:anthology/Widgets/Motion/grow_in.dart';
 import 'package:anthology/Widgets/Motion/hover_zoom.dart';

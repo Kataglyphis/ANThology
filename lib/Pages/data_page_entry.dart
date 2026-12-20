@@ -1,3 +1,4 @@
+import 'package:anthology/Media/Image/sized_asset_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -46,7 +47,7 @@ class DataPageEntry extends StatelessWidget {
                           color: scheme.surfaceContainerHigh,
                           child: Icon(icon, size: 36, color: scheme.primary),
                         )
-                      : Image.asset(
+                      : SizedAssetImage(
                           imagePath!,
                           fit: BoxFit.cover,
                           excludeFromSemantics: true,

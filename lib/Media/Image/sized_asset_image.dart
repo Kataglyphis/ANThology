@@ -10,6 +10,7 @@ class SizedAssetImage extends StatelessWidget {
     super.key,
     this.fit,
     this.semanticLabel,
+    this.excludeFromSemantics = false,
     this.width,
     this.height,
   });
@@ -17,6 +18,7 @@ class SizedAssetImage extends StatelessWidget {
   final String path;
   final BoxFit? fit;
   final String? semanticLabel;
+  final bool excludeFromSemantics;
   final double? width;
   final double? height;
 
@@ -40,6 +42,7 @@ class SizedAssetImage extends StatelessWidget {
             width: width,
             height: height,
             semanticLabel: semanticLabel,
+            excludeFromSemantics: excludeFromSemantics,
             cacheWidth: decodeWidth(constraints, ratio),
           ),
     );
