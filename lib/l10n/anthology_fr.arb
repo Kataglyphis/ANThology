@@ -75,5 +75,6 @@
   "columnTitle": "Titre",
   "columnDate": "Date",
   "columnArticle": "Article",
-  "hoursShort": "{hours} h"
+  "hoursShort": "{hours} h",
+  "backToTop": "Retour en haut"
 }

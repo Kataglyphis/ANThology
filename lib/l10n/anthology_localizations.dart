@@ -559,6 +559,12 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'{hours} h'**
   String hoursShort(int hours);
+
+  /// The button that scrolls a long page back to its start.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to top'**
+  String get backToTop;
 }
 
 class _AnthologyLocalizationsDelegate

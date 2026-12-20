@@ -361,5 +361,9 @@
         "type": "int"
       }
     }
+  },
+  "backToTop": "Back to top",
+  "@backToTop": {
+    "description": "The button that scrolls a long page back to its start."
   }
 }

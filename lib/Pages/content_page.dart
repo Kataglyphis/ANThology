@@ -1,10 +1,12 @@
 import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Widgets/Scroll/back_to_top.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A scrolling page of an app's own content: a title, an introduction, then whatever [builder] returns.
 ///
-/// On a phone the [footer] ends the page; on wider screens the shell shows it under every page instead.
+/// On a phone the [footer] ends the page; on wider screens the shell shows it under every page instead. A long page
+/// offers a way [BackToTop].
 class ContentPage extends StatelessWidget {
   const ContentPage({
     super.key,
@@ -42,33 +44,35 @@ class ContentPage extends StatelessWidget {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool wide = constraints.maxWidth >= wideFrom;
-        return ListView(
-          children: <Widget>[
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: wide ? 56 : 24,
-                vertical: wide ? 48 : 28,
-              ),
-              child: Align(
-                alignment: AlignmentDirectional.topStart,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: maxWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      if (title case final String title)
-                        PageHeader(title: title, intro: intro, note: note),
-                      builder(context, wide),
-                    ],
+        return BackToTop(
+          child: ListView(
+            children: <Widget>[
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: wide ? 56 : 24,
+                  vertical: wide ? 48 : 28,
+                ),
+                child: Align(
+                  alignment: AlignmentDirectional.topStart,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: maxWidth),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        if (title case final String title)
+                          PageHeader(title: title, intro: intro, note: note),
+                        builder(context, wide),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            if (!appAttributes.appSettings.disableFooter &&
-                !appAttributes.showMediumSizeLayout &&
-                !appAttributes.showLargeSizeLayout)
-              footer,
-          ],
+              if (!appAttributes.appSettings.disableFooter &&
+                  !appAttributes.showMediumSizeLayout &&
+                  !appAttributes.showLargeSizeLayout)
+                footer,
+            ],
+          ),
         );
       },
     );

@@ -263,4 +263,7 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String hoursShort(int hours) {
     return '$hours h';
   }
+
+  @override
+  String get backToTop => 'Back to top';
 }
