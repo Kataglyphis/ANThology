@@ -17,6 +17,7 @@ routing, decoration and media widgets, the l10n catalogue and the assets both ap
 | `lib/Boot/` | `dismissBootOverlay()` for the hub's shared web shell; a no-op off the web |
 | `lib/Licenses/` | `registerAnthologyLicenses()` and `registerAssetLicense()`: licence texts pub's NOTICES omits |
 | `lib/Decoration/`, `lib/Layout/`, `lib/Media/`, `lib/Pages/`, `lib/Routing/`, `lib/SocialMedia/`, `lib/Url/`, `lib/Widgets/` | Decoration, layout, media and file widgets, the pages, go_router, social icons, links, chat, agent and palette widgets |
+| `lib/Theme/` | `editorialTheme`, a theme an app passes to the shell's `themeBuilder` |
 | `lib/Sqlite/` | `loadSqlite3`: FFI natively, `sqlite3.wasm` over IndexedDB or in memory on the web |
 | `lib/Testing/` | `loadAnthologyFonts()` for widget tests that measure real text |
 | `lib/l10n/` | The en/de/fr `.arb` catalogues and the committed generated Dart |

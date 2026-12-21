@@ -1,3 +1,4 @@
+import 'package:anthology/Media/Image/sized_asset_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Media/email_button.dart';
 import 'package:anthology/Pages/AboutMePage/Widgets/donation.dart';
@@ -22,7 +23,7 @@ class AboutMeTable extends StatelessWidget {
       children: <Widget>[
         ClipRRect(
           borderRadius: BorderRadius.circular(12),
-          child: Image.asset(
+          child: SizedAssetImage(
             userSettings.assetPathImgOfMe!,
             semanticLabel: userSettings.myName,
           ),

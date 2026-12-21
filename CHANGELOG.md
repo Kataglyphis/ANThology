@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Added
+
+- `editorialTheme` (`lib/Theme/editorial_theme.dart`) for `KataglyphisAppShell.themeBuilder`: flat surfaces with
+  hairline outlines, tighter headings, one corner radius, 44 px buttons, slim scrollbars and fading route changes,
+  still seeded by the colour chosen in the shell.
+- Motion that paints its child once and stays still under the system's reduced-motion setting
+  (`lib/Widgets/Motion/`): `Reveal` and `FadeRise` fade a child in as it rises, `PageEntrance` replays that whenever a
+  shell branch is shown again and keeps its state, `GrowIn` runs a value from 0 to 1 once, `HoverZoom` grows a child
+  under the mouse.
+- `HoverCard` (with `onTap`, one focusable button that lights up under focus as under a mouse) and `SectionHeading` in
+  `lib/Decoration/`, and `SizedAssetImage` (`lib/Media/Image/`), which decodes an
+  asset at the size it is drawn.
+
 ### Changed
 
 - `AGENTS.md` sets `core.hooksPath` by absolute path, `"$(git rev-parse --show-toplevel)/…"`: the hub's lint gates warn that a relative one runs no hook in a linked worktree.
