@@ -560,6 +560,12 @@ abstract class AnthologyLocalizations {
   /// **'Search the site'**
   String get searchSite;
 
+  /// Button of the 404 page that leads to the page a mistyped address probably meant.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you mean {route}?'**
+  String didYouMean(String route);
+
   /// Column of the blog-post overview: the post.
   ///
   /// In en, this message translates to:

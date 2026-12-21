@@ -266,6 +266,11 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get searchSite => 'Seite durchsuchen';
 
   @override
+  String didYouMean(String route) {
+    return 'Meintest du $route?';
+  }
+
+  @override
   String get columnTitle => 'Titel';
 
   @override

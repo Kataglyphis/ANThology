@@ -4,6 +4,7 @@
 
 ### Added
 
+- The 404 page suggests the page a mistyped address probably meant ("Did you mean /colony?", `closestRoute`): the router passes the missed path on as `?from=`, and a page within a third of its letters, at most four, is offered first.
 - Every code block on a markdown page has a copy button in its top right corner (`copyableCode`), with the tooltip "Copy the code" in German, English and French.
 - `FileTile` starts with an icon for the file's type (PDF, picture or other document) in rows 480 px wide and up, so a phone or a narrow card keeps the width for the label; `fileTypeIcon` picks it.
 - `FileActions.saveBytes` offers bytes made at run time for saving: a Blob download on the web, the system's save dialog elsewhere.
