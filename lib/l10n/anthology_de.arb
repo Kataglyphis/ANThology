@@ -80,6 +80,7 @@
   "searchSite": "Seite durchsuchen",
   "searchList": "Liste durchsuchen",
   "searchNothing": "Nichts passt.",
+  "searchSkills": "Fähigkeiten durchsuchen",
   "didYouMean": "Meintest du {route}?",
   "columnTitle": "Titel",
   "columnDate": "Datum",

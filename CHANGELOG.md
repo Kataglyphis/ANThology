@@ -4,6 +4,7 @@
 
 ### Added
 
+- `SkillTable` gets a search field: a group whose heading matches stays whole, otherwise only its matching skills stay, and a group without one goes.
 - `AnthologyTable` gets a search field when its list is longer than one page: a row stays when every word typed appears in one of its cells, and "Nothing matches." stands in for an empty result. The quotes, books, films and games lists become searchable.
 - A blog post opens with `PostMeta`: its date and reading time in one line and, in a browser, a button that copies the post's address. `readingMinutes` and `loadReadingMinutes` move here from jotrockenmitlocken, so its home page cards show the same line.
 - The 404 page suggests the page a mistyped address probably meant ("Did you mean /colony?", `closestRoute`): the router passes the missed path on as `?from=`, and a page within a third of its letters, at most four, is offered first.

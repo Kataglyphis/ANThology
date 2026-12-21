@@ -584,6 +584,12 @@ abstract class AnthologyLocalizations {
   /// **'Nothing matches.'**
   String get searchNothing;
 
+  /// Hint of the search field above the skills on the about-me page.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the skills'**
+  String get searchSkills;
+
   /// Button of the 404 page that leads to the page a mistyped address probably meant.
   ///
   /// In en, this message translates to:

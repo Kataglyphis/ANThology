@@ -80,6 +80,7 @@
   "searchSite": "Chercher sur le site",
   "searchList": "Rechercher dans la liste",
   "searchNothing": "Aucun résultat.",
+  "searchSkills": "Rechercher une compétence",
   "didYouMean": "Vouliez-vous dire {route} ?",
   "columnTitle": "Titre",
   "columnDate": "Date",

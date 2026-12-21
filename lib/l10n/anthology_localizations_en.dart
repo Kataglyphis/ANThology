@@ -277,6 +277,9 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String get searchNothing => 'Nothing matches.';
 
   @override
+  String get searchSkills => 'Search the skills';
+
+  @override
   String didYouMean(String route) {
     return 'Did you mean $route?';
   }

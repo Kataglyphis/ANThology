@@ -280,6 +280,9 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get searchNothing => 'Nichts passt.';
 
   @override
+  String get searchSkills => 'Fähigkeiten durchsuchen';
+
+  @override
   String didYouMean(String route) {
     return 'Meintest du $route?';
   }
