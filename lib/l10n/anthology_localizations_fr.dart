@@ -54,6 +54,14 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
   String get lastModified => 'Dernière modification';
 
   @override
+  String readingTime(int minutes) {
+    return '$minutes min de lecture';
+  }
+
+  @override
+  String get copyLink => 'Copier le lien de cette page';
+
+  @override
   String get openSourceLicenses => 'Licences open source';
 
   @override

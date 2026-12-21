@@ -188,6 +188,18 @@ abstract class AnthologyLocalizations {
   /// **'Last modified'**
   String get lastModified;
 
+  /// Estimated reading time of a post, beside its date.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min read'**
+  String readingTime(int minutes);
+
+  /// Button beside a post's date that copies its address.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the link to this page'**
+  String get copyLink;
+
   /// Title of OpenSourceLicensesPage.
   ///
   /// In en, this message translates to:

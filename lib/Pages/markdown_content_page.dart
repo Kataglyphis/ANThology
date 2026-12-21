@@ -1,3 +1,5 @@
+import 'package:anthology/Pages/post_meta.dart';
+import 'package:anthology/blog_page_config.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
 import 'package:anthology/Pages/content_page.dart';
@@ -110,6 +112,14 @@ class MarkdownContentPage extends StatelessWidget {
       builder: (BuildContext context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          if (resolvedConfig case final BlogPageConfig post) ...<Widget>[
+            PostMeta(
+              lastModified: post.lastModified,
+              filePath: post.filePath,
+              route: post.getRoutingName(),
+            ),
+            const SizedBox(height: 16),
+          ],
           MarkdownFilePage(
             currentLocale: Localizations.localeOf(context),
             filePathDe: '',

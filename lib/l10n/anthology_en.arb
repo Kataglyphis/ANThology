@@ -56,6 +56,19 @@
   "@lastModified": {
     "description": "Prefix in front of a document's last-modification date."
   },
+  "readingTime": "{minutes} min read",
+  "@readingTime": {
+    "description": "Estimated reading time of a post, beside its date.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "copyLink": "Copy the link to this page",
+  "@copyLink": {
+    "description": "Button beside a post's date that copies its address."
+  },
   "openSourceLicenses": "Open source licenses",
   "@openSourceLicenses": {
     "description": "Title of OpenSourceLicensesPage."

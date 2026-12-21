@@ -14,6 +14,8 @@
   "copyrightFooterTitle": "Droits d'auteur",
   "externalLinks": "Liens externes",
   "lastModified": "Dernière modification",
+  "readingTime": "{minutes} min de lecture",
+  "copyLink": "Copier le lien de cette page",
   "openSourceLicenses": "Licences open source",
   "openSourceLicensesDescription": "Cette page répertorie les paquets tiers et leurs textes de licence utilisés dans cette application.",
   "openSourceLicensesError": "Les licences open source n'ont pas pu être chargées.",

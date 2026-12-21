@@ -14,6 +14,8 @@
   "copyrightFooterTitle": "Urheberrecht",
   "externalLinks": "Externe Links",
   "lastModified": "Zuletzt geändert",
+  "readingTime": "{minutes} Min. Lesezeit",
+  "copyLink": "Link zu dieser Seite kopieren",
   "openSourceLicenses": "Open-Source-Lizenzen",
   "openSourceLicensesDescription": "Diese Seite listet Drittanbieter-Pakete und deren Lizenztexte auf, die in dieser App verwendet werden.",
   "openSourceLicensesError": "Die Open-Source-Lizenzen konnten nicht geladen werden.",
