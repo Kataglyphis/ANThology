@@ -46,6 +46,40 @@ void main() {
     expect(tickersOf(tester, 'item 5'), isFalse);
   });
 
+  testWidgets('onChanged tells when the child leaves and comes back', (
+    WidgetTester tester,
+  ) async {
+    final ScrollController controller = ScrollController();
+    addTearDown(controller.dispose);
+    final List<bool> seen = <bool>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SizedBox(
+            height: 400,
+            child: ListView(
+              controller: controller,
+              children: <Widget>[
+                OnScreenTickers(
+                  onChanged: seen.add,
+                  child: const SizedBox(height: 300, child: Text('canvas')),
+                ),
+                const SizedBox(height: 1000),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(seen, isEmpty);
+    controller.jumpTo(500);
+    await tester.pump();
+    controller.jumpTo(0);
+    await tester.pump();
+    expect(seen, <bool>[false, true]);
+  });
+
   testWidgets('without a scrollable the child runs as usual', (
     WidgetTester tester,
   ) async {

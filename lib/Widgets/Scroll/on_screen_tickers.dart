@@ -7,9 +7,13 @@ import 'package:material_ui/material_ui.dart';
 /// nobody sees. Outside the viewport [child] gets [TickerMode] off, which pauses such images and every ticker under it;
 /// they go on where they stopped once it scrolls back in. Without a scrollable above it, [child] runs as usual.
 class OnScreenTickers extends StatefulWidget {
-  const OnScreenTickers({super.key, required this.child});
+  const OnScreenTickers({super.key, required this.child, this.onChanged});
 
   final Widget child;
+
+  /// Told when [child] comes into view (true) or leaves it, for a ticker that lives above [child], such as the
+  /// page's own.
+  final ValueChanged<bool>? onChanged;
 
   @override
   State<OnScreenTickers> createState() => _OnScreenTickersState();
@@ -60,7 +64,9 @@ class _OnScreenTickersState extends State<OnScreenTickers> {
     final bool onScreen =
         start < position.pixels + position.viewportDimension &&
         start + extent > position.pixels;
-    if (onScreen != _onScreen) setState(() => _onScreen = onScreen);
+    if (onScreen == _onScreen) return;
+    setState(() => _onScreen = onScreen);
+    widget.onChanged?.call(onScreen);
   }
 
   @override
