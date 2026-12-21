@@ -41,6 +41,9 @@ abstract class CsvDataListState<T extends TableData, U extends CsvDataList>
     List<List<dynamic>> csvListData,
   );
 
+  /// What a list shows above its table, built from all its rows; nothing by default.
+  Widget? buildHeader(BuildContext context, List<T> data) => null;
+
   @override
   void initState() {
     super.initState();
@@ -88,6 +91,7 @@ abstract class CsvDataListState<T extends TableData, U extends CsvDataList>
             sortColumnIndex: widget.sortColumnIndex,
             isAscending: widget.isAscending,
             sortOnLoaded: widget.sortOnLoaded,
+            header: buildHeader(context, csvData),
             spacing: getSpacing(isMobileDevice),
             dataCellContentStrategies: getDataCellContentStrategies(),
           );

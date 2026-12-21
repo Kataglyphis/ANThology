@@ -280,6 +280,15 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String get searchSkills => 'Search the skills';
 
   @override
+  String get quoteOfTheDay => 'Quote of the day';
+
+  @override
+  String get anotherQuote => 'Another quote';
+
+  @override
+  String get copyQuote => 'Copy the quote';
+
+  @override
   String didYouMean(String route) {
     return 'Did you mean $route?';
   }

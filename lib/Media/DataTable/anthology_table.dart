@@ -23,6 +23,7 @@ class AnthologyTable<T extends TableData> extends StatefulWidget {
     this.sortColumnIndex = 0,
     this.sortOnLoaded = false,
     this.isAscending = false,
+    this.header,
   });
   final String title;
   final String entryRedirectText;
@@ -34,6 +35,9 @@ class AnthologyTable<T extends TableData> extends StatefulWidget {
   final bool sortOnLoaded;
   final int sortColumnIndex;
   final bool isAscending;
+
+  /// Shown between the page's heading and the search field.
+  final Widget? header;
   @override
   AnthologyTableState<T> createState() => AnthologyTableState<T>();
 }
@@ -265,6 +269,7 @@ class AnthologyTableState<T extends TableData>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         PageHeader(title: widget.title, intro: widget.description),
+        ?widget.header,
         if (widget.data.length > _rowsPerPage) _search(context),
         if (all.isEmpty && _query.isNotEmpty)
           Padding(
