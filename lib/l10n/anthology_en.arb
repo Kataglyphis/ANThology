@@ -148,6 +148,10 @@
   "@copyEmail": {
     "description": "Tooltip of the button beside the e-mail address that copies it."
   },
+  "copyCode": "Copy the code",
+  "@copyCode": {
+    "description": "Tooltip of the button on a code block that copies its code."
+  },
   "copied": "Copied",
   "@copied": {
     "description": "Said once something is on the clipboard."

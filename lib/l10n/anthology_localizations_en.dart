@@ -128,6 +128,9 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String get copyEmail => 'Copy the address';
 
   @override
+  String get copyCode => 'Copy the code';
+
+  @override
   String get copied => 'Copied';
 
   @override

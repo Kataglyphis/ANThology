@@ -326,6 +326,12 @@ abstract class AnthologyLocalizations {
   /// **'Copy the address'**
   String get copyEmail;
 
+  /// Tooltip of the button on a code block that copies its code.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get copyCode;
+
   /// Said once something is on the clipboard.
   ///
   /// In en, this message translates to:
