@@ -45,6 +45,7 @@
 
 ### Fixed
 
+- The footer's "external links" heading wraps instead of overflowing a phone at large text, and `registerAppLayoutTests` now scrolls each page to its end, so the footer and everything else below the fold are laid out at every size it checks.
 - `KataglyphisAppShell` builds its themes again only when the builder, seed colour or font changes. A theme with
   closures in it (as `editorialTheme` has) never equals a fresh copy of itself, so each crossing of a layout
   breakpoint made `MaterialApp` animate between two equal themes and rebuild every page on each frame of it.

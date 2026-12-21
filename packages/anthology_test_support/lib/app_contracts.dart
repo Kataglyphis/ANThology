@@ -22,6 +22,32 @@ Future<void> _waitForAssets(WidgetTester tester) async {
   }
 }
 
+/// Scrolls every vertical scrollable on screen to its end, so what lies below the fold, the footer too, is built and
+/// laid out at this size.
+Future<void> _scrollToEnd(WidgetTester tester) async {
+  // A lazy list learns its true end only as it builds, so jump until the end stops moving.
+  for (int round = 0; round < 20; round++) {
+    bool moved = false;
+    // The default finder skips the page on screen too; the shell's hidden branches have their tickers off.
+    for (final state in tester.stateList<ScrollableState>(
+      find.byType(Scrollable, skipOffstage: false),
+    )) {
+      if (!state.mounted) continue;
+      final position = state.position;
+      if (TickerMode.valuesOf(state.context).enabled &&
+          state.axisDirection == AxisDirection.down &&
+          position.hasContentDimensions &&
+          position.pixels < position.maxScrollExtent) {
+        position.jumpTo(position.maxScrollExtent);
+        moved = true;
+      }
+    }
+    await tester.pump();
+    if (!moved) break;
+  }
+  await _waitForAssets(tester);
+}
+
 Future<void> _mount(WidgetTester tester, Widget Function() app) async {
   await tester.runAsync(() async {
     await tester.pumpWidget(app());
@@ -131,6 +157,12 @@ void registerAppLayoutTests({
           final router = _router(tester)..go(route);
           await _waitForAssets(tester);
           expect(tester.takeException(), isNull, reason: route);
+          await _scrollToEnd(tester);
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: '$route, scrolled to its end',
+          );
           expect(router.routerDelegate.currentConfiguration.uri.path, route);
           expect(find.byType(ErrorPage), findsNothing, reason: route);
         }

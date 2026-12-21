@@ -51,10 +51,13 @@ class FooterExternalLinksState extends State<FooterExternalLinks> {
           mainAxisAlignment: align,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(
-              textAlign: TextAlign.center,
-              widget.footerConfig.getExternalLinksTitle(context),
-              style: Theme.of(context).textTheme.titleMedium,
+            // Flexible, so large text on a phone wraps the heading instead of overflowing it.
+            Flexible(
+              child: Text(
+                textAlign: TextAlign.center,
+                widget.footerConfig.getExternalLinksTitle(context),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
           ],
         ),
