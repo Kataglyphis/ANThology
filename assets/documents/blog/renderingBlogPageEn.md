@@ -1,12 +1,12 @@
-This is inline latex: $f(x) = \sum_{i=0}^{n} \frac{a_i}{1+x}$
-latex: $c = \pm\sqrt{a^2 + b^2}$
-This is block level latex:
+A formula in the text: f(x) = ∑ a(i) / (1 + x), summed over i = 0 … n
+and another: c = ±√(a² + b²)
+A formula on a line of its own:
 
-$
-c = \pm\sqrt{a^2 + b^2}
-$
+> c = ±√(a² + b²)
 
-This is inline latex with displayMode: $$f(x) = \sum_{i=0}^{n} \frac{a_i}{1+x}$$
+A displayed formula:
+
+> f(x) = ∑ a(i) / (1 + x), summed over i = 0 … n
 
 # Impressum
 
