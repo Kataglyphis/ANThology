@@ -31,6 +31,8 @@
 
 ### Fixed
 
+- A data table whose file cannot be read (`CsvDataList`) says so in a sentence on an error notice, in English, German
+  or French, with the technical error under it, instead of only the raw error text.
 - The wide footer's links keep their 32 px look but take 48 px taps, as the tap-target guideline asks. Its rule sits
   16 px below the page, so a text line the page cuts at the footer no longer fails the contrast guideline on the
   rule's colour.

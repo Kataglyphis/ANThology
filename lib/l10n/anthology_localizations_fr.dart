@@ -268,4 +268,8 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
 
   @override
   String get backToTop => 'Retour en haut';
+
+  @override
+  String get dataListLoadError =>
+      'Impossible de charger cette liste. Réessaie plus tard.';
 }

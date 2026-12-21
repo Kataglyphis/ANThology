@@ -76,5 +76,6 @@
   "columnDate": "Datum",
   "columnArticle": "Beitrag",
   "hoursShort": "{hours} Std.",
-  "backToTop": "Nach oben"
+  "backToTop": "Nach oben",
+  "dataListLoadError": "Diese Liste ließ sich nicht laden. Bitte versuche es später noch einmal."
 }

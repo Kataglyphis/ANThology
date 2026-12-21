@@ -9,6 +9,7 @@ import 'package:anthology/Media/DataTable/anthology_table.dart';
 import 'package:anthology/Media/DataTable/csv_data_list.dart';
 import 'package:anthology/Media/DataTable/datacell_content_strategies.dart';
 import 'package:anthology/Media/DataTable/table_data.dart';
+import 'package:anthology/Widgets/Status/status_widgets.dart';
 
 class _Row extends TableData {
   _Row(this.cells);
@@ -205,13 +206,19 @@ void main() {
       },
     );
 
-    testWidgets('a file that does not load shows the error, not a spinner', (
-      tester,
-    ) async {
-      await _pump(tester, _CsvBooks(_Bundle({})));
-      expect(find.byType(CircularProgressIndicator), findsNothing);
-      expect(find.textContaining('books.csv'), findsOneWidget);
-    });
+    testWidgets(
+      'a file that does not load says so in a sentence, with the error under it',
+      (tester) async {
+        await _pump(tester, _CsvBooks(_Bundle({})));
+        expect(find.byType(CircularProgressIndicator), findsNothing);
+        expect(find.byType(StatusNotice), findsOneWidget);
+        expect(
+          find.textContaining('This list could not be loaded'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('books.csv'), findsOneWidget);
+      },
+    );
   });
 }
 

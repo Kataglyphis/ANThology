@@ -565,6 +565,12 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'Back to top'**
   String get backToTop;
+
+  /// Shown instead of a data table whose file could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'This list could not be loaded. Please try again later.'**
+  String get dataListLoadError;
 }
 
 class _AnthologyLocalizationsDelegate

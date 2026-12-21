@@ -365,5 +365,9 @@
   "backToTop": "Back to top",
   "@backToTop": {
     "description": "The button that scrolls a long page back to its start."
+  },
+  "dataListLoadError": "This list could not be loaded. Please try again later.",
+  "@dataListLoadError": {
+    "description": "Shown instead of a data table whose file could not be read."
   }
 }
