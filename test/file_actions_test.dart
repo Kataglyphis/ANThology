@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:anthology/material_compatibility.dart';
 import 'package:anthology/Media/Download/download_button.dart';
 import 'package:anthology/Media/Files/file_actions.dart';
@@ -21,6 +23,15 @@ class _Actions implements FileActions {
   Future<void> save(String asset) async {
     if (fail) throw StateError('The save dialog failed');
     saved.add(asset);
+  }
+
+  @override
+  Future<void> saveBytes(
+    Uint8List bytes,
+    String filename,
+    String mimeType,
+  ) async {
+    saved.add(filename);
   }
 
   @override

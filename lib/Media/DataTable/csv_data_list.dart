@@ -6,7 +6,9 @@ import 'package:anthology/Media/DataTable/anthology_table_info_provider.dart';
 import 'package:anthology/Media/DataTable/table_data.dart';
 import 'package:flutter/services.dart';
 
+import 'package:anthology/Widgets/Status/status_widgets.dart';
 import 'package:anthology/constants.dart';
+import 'package:anthology/l10n/anthology_localizations.dart';
 
 abstract class CsvDataList extends StatefulWidget {
   const CsvDataList({
@@ -90,7 +92,19 @@ abstract class CsvDataListState<T extends TableData, U extends CsvDataList>
             dataCellContentStrategies: getDataCellContentStrategies(),
           );
         } else if (data.hasError) {
-          return Center(child: Text("${data.error}"));
+          // A sentence for the reader; the raw error only as the second, smaller line.
+          return Align(
+            alignment: AlignmentDirectional.topStart,
+            child: StatusNotice(
+              tone: StatusTone.error,
+              icon: Icons.error_outline,
+              lines: <String>[
+                AnthologyLocalizations.of(context)?.dataListLoadError ??
+                    'This list could not be loaded.',
+                '${data.error}',
+              ],
+            ),
+          );
         } else {
           return const Center(child: CircularProgressIndicator());
         }

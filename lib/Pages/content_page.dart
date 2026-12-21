@@ -1,10 +1,13 @@
 import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Widgets/Scroll/back_to_top.dart';
+import 'package:anthology/Widgets/Scroll/reading_progress.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A scrolling page of an app's own content: a title, an introduction, then whatever [builder] returns.
 ///
-/// On a phone the [footer] ends the page; on wider screens the shell shows it under every page instead.
+/// On a phone the [footer] ends the page; on wider screens the shell shows it under every page instead. A long page
+/// offers a way [BackToTop].
 class ContentPage extends StatelessWidget {
   const ContentPage({
     super.key,
@@ -15,6 +18,7 @@ class ContentPage extends StatelessWidget {
     this.intro,
     this.note,
     this.maxWidth = 1100,
+    this.showProgress = false,
   });
 
   /// From this width on the page is wide: larger margins, and [builder] may put things side by side.
@@ -35,6 +39,9 @@ class ContentPage extends StatelessWidget {
   /// The widest the content gets; it stays at the leading edge.
   final double maxWidth;
 
+  /// A bar along the top that shows how far down a long page the reader is; for articles.
+  final bool showProgress;
+
   final Widget Function(BuildContext context, bool wide) builder;
 
   @override
@@ -42,34 +49,37 @@ class ContentPage extends StatelessWidget {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool wide = constraints.maxWidth >= wideFrom;
-        return ListView(
-          children: <Widget>[
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: wide ? 56 : 24,
-                vertical: wide ? 48 : 28,
-              ),
-              child: Align(
-                alignment: AlignmentDirectional.topStart,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: maxWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      if (title case final String title)
-                        PageHeader(title: title, intro: intro, note: note),
-                      builder(context, wide),
-                    ],
+        final Widget page = BackToTop(
+          child: ListView(
+            children: <Widget>[
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: wide ? 56 : 24,
+                  vertical: wide ? 48 : 28,
+                ),
+                child: Align(
+                  alignment: AlignmentDirectional.topStart,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: maxWidth),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        if (title case final String title)
+                          PageHeader(title: title, intro: intro, note: note),
+                        builder(context, wide),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            if (!appAttributes.appSettings.disableFooter &&
-                !appAttributes.showMediumSizeLayout &&
-                !appAttributes.showLargeSizeLayout)
-              footer,
-          ],
+              if (!appAttributes.appSettings.disableFooter &&
+                  !appAttributes.showMediumSizeLayout &&
+                  !appAttributes.showLargeSizeLayout)
+                footer,
+            ],
+          ),
         );
+        return showProgress ? ReadingProgress(child: page) : page;
       },
     );
   }

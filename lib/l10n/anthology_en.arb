@@ -56,6 +56,19 @@
   "@lastModified": {
     "description": "Prefix in front of a document's last-modification date."
   },
+  "readingTime": "{minutes} min read",
+  "@readingTime": {
+    "description": "Estimated reading time of a post, beside its date.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "copyLink": "Copy the link to this page",
+  "@copyLink": {
+    "description": "Button beside a post's date that copies its address."
+  },
   "openSourceLicenses": "Open source licenses",
   "@openSourceLicenses": {
     "description": "Title of OpenSourceLicensesPage."
@@ -143,6 +156,18 @@
   "mailMe": "Mail Me",
   "@mailMe": {
     "description": "Label of the mailto button on the about-me table."
+  },
+  "copyEmail": "Copy the address",
+  "@copyEmail": {
+    "description": "Tooltip of the button beside the e-mail address that copies it."
+  },
+  "copyCode": "Copy the code",
+  "@copyCode": {
+    "description": "Tooltip of the button on a code block that copies its code."
+  },
+  "copied": "Copied",
+  "@copied": {
+    "description": "Said once something is on the clipboard."
   },
   "spendCoffe": "You can get me some coffee",
   "@spendCoffe": {
@@ -341,6 +366,31 @@
   "@toStartPage": {
     "description": "Button of the 404 page."
   },
+  "searchSite": "Search the site",
+  "@searchSite": {
+    "description": "Button of the 404 page that opens the command palette."
+  },
+  "searchList": "Search the list",
+  "@searchList": {
+    "description": "Hint of the search field above a long table."
+  },
+  "searchNothing": "Nothing matches.",
+  "@searchNothing": {
+    "description": "Shown instead of a table when the search matches no row."
+  },
+  "searchSkills": "Search the skills",
+  "@searchSkills": {
+    "description": "Hint of the search field above the skills on the about-me page."
+  },
+  "didYouMean": "Did you mean {route}?",
+  "@didYouMean": {
+    "description": "Button of the 404 page that leads to the page a mistyped address probably meant.",
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
   "columnTitle": "Title",
   "@columnTitle": {
     "description": "Column of the blog-post overview: the post."
@@ -361,5 +411,21 @@
         "type": "int"
       }
     }
+  },
+  "backToTop": "Back to top",
+  "@backToTop": {
+    "description": "The button that scrolls a long page back to its start."
+  },
+  "dataListLoadError": "This list could not be loaded. Please try again later.",
+  "@dataListLoadError": {
+    "description": "Shown instead of a data table whose file could not be read."
+  },
+  "sortNewest": "Newest first",
+  "@sortNewest": {
+    "description": "An order for the blog overview's posts."
+  },
+  "sortByTitle": "A–Z",
+  "@sortByTitle": {
+    "description": "An order for the blog overview's posts."
   }
 }

@@ -73,6 +73,10 @@ class CommandPalette extends StatefulWidget {
   static void open(BuildContext context) =>
       context.findAncestorStateOfType<_CommandPaletteState>()?._open();
 
+  /// Whether a palette sits above [context], so a button that offers it has somewhere to go.
+  static bool isAvailable(BuildContext context) =>
+      context.findAncestorStateOfType<_CommandPaletteState>() != null;
+
   @override
   State<CommandPalette> createState() => _CommandPaletteState();
 }
@@ -137,7 +141,14 @@ class _CommandPaletteState extends State<CommandPalette> {
       fit: StackFit.expand,
       children: <Widget>[
         widget.child,
-        if (_isOpen) Positioned.fill(child: _buildPalette(context)),
+        // Its own overlay: apps put the palette above the navigator, and the field's selection handles need one.
+        if (_isOpen)
+          Positioned.fill(
+            child: Overlay.wrap(
+              clipBehavior: Clip.none,
+              child: Builder(builder: _buildPalette),
+            ),
+          ),
       ],
     );
   }

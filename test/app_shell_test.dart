@@ -191,6 +191,48 @@ void main() {
   );
 
   testWidgets(
+    'crossing a breakpoint keeps the theme, so nothing animates between equal themes',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1100, 700);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      int built = 0;
+      ThemeData builder(Brightness brightness, Color seed, String font) {
+        built++;
+        // A closure, as real themes hold: no two calls give equal themes.
+        return ThemeData(
+          brightness: brightness,
+          colorSchemeSeed: seed,
+          scrollbarTheme: ScrollbarThemeData(
+            thickness: WidgetStateProperty.resolveWith((_) => 4),
+          ),
+        );
+      }
+
+      await tester.pumpWidget(
+        _shell(
+          () async =>
+              (_appSettings(supportedLocales: <String>['en']), _userSettings()),
+          themeBuilder: builder,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final int builtBefore = built;
+      ThemeData seen() => Theme.of(tester.element(find.byType(Navigator).last));
+      final ThemeData before = seen();
+
+      tester.view.physicalSize = const Size(500, 700);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+
+      expect(built, builtBefore);
+      // Mid-way through a theme animation a page would see a blend, not the theme it had.
+      expect(seen(), same(before));
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testWidgets(
     'a resize within a breakpoint or an open keyboard keeps the router and its pages',
     (WidgetTester tester) async {
       tester.view.physicalSize = const Size(1100, 700);

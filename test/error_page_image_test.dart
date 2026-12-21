@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Pages/ErrorPage/error_page_widget.dart';
 
@@ -28,5 +29,25 @@ void main() {
       frame.image.dispose();
       codec.dispose();
     });
+  });
+
+  testWidgets('only the dark theme dims the picture', (
+    WidgetTester tester,
+  ) async {
+    for (final Brightness brightness in Brightness.values) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(brightness: brightness),
+          home: const ErrorPageWidget(),
+        ),
+      );
+      // The theme animates from the previous round's brightness.
+      await tester.pump(const Duration(seconds: 1));
+      expect(
+        find.byType(ColorFiltered),
+        brightness == Brightness.dark ? findsOneWidget : findsNothing,
+        reason: '$brightness',
+      );
+    }
   });
 }

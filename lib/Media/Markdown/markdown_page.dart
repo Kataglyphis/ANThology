@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'package:markdown_widget/markdown_widget.dart';
 
+import 'package:anthology/Media/copy_text_button.dart';
+import 'package:anthology/l10n/anthology_localizations.dart';
+
 // A fenced code block, kept whole, or an HTML comment, which markdown_widget would print as text.
 final RegExp _fenceOrComment = RegExp(
   r'(^[ \t]*(```|~~~)[\s\S]*?^[ \t]*\2)|<!--[\s\S]*?-->',
@@ -171,6 +174,8 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AnthologyLocalizations.of(context)!;
+    final wrapper = copyableCode(l10n.copyCode, l10n.copied);
     final config = anthologyMarkdownConfig(
       dark: isDark,
       configs: [
@@ -182,8 +187,9 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
                   color: Color(0xff2b2b2b),
                   borderRadius: BorderRadius.all(Radius.circular(8)),
                 ),
+                wrapper: wrapper,
               )
-            : PreConfig().copy(),
+            : PreConfig().copy(wrapper: wrapper),
       ],
     );
     return FutureBuilder<String>(
@@ -205,6 +211,23 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
     );
   }
 }
+
+/// Wraps a code block with a [CopyTextButton] in its top right corner that copies the block's code as written, without the newline markdown leaves at its end.
+CodeWrapper copyableCode(String tooltip, String copiedTooltip) =>
+    (Widget child, String code, String language) => Stack(
+      children: <Widget>[
+        child,
+        Positioned(
+          top: 4,
+          right: 4,
+          child: CopyTextButton(
+            text: code.replaceFirst(RegExp(r'\n+$'), ''),
+            tooltip: tooltip,
+            copiedTooltip: copiedTooltip,
+          ),
+        ),
+      ],
+    );
 
 /// Headings, text and links in the app's theme: markdown_widget's own link blue is unreadable on a dark page.
 List<WidgetConfig> _themed(ThemeData theme) {

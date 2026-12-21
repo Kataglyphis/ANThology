@@ -165,10 +165,15 @@ abstract class RoutesCreator {
         var allValidRoutes = appAttributes.screenConfigurations
             .getAllValidRoutes();
         if (!allValidRoutes.contains(state.fullPath)) {
-          return appAttributes.screenConfigurations
+          final String errorRoute = appAttributes.screenConfigurations
               .getErrorPagesConfig()
               .first
               .getRoutingName();
+          // The missed path rides along, so the error page can suggest the page that was meant.
+          return Uri(
+            path: errorRoute,
+            queryParameters: <String, String>{'from': state.uri.path},
+          ).toString();
         }
         // no need to redirect at all
         return null;

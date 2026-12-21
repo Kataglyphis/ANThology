@@ -97,7 +97,16 @@ UserSettings _userWithLinks() => UserSettings(
   assetPathImgOfMe: '',
 );
 
-Future<void> _pumpSkills(WidgetTester tester, double width) async {
+Future<void> _pumpSkills(
+  WidgetTester tester,
+  double width, {
+  Map<String, List<String>> skills = const <String, List<String>>{
+    'Programmiersprachen (umfangreiche Erfahrung in Projekten)': <String>[
+      'C++',
+      'Rust',
+    ],
+  },
+}) async {
   tester.view.physicalSize = Size(width, 2000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -108,12 +117,7 @@ Future<void> _pumpSkills(WidgetTester tester, double width) async {
           child: SkillTable(
             userSettings: _user(),
             aboutMeFile: 'skills.json',
-            assetBundle: _SkillsBundle(
-              jsonEncode(<String, List<String>>{
-                'Programmiersprachen (umfangreiche Erfahrung in Projekten)':
-                    <String>['C++', 'Rust'],
-              }),
-            ),
+            assetBundle: _SkillsBundle(jsonEncode(skills)),
           ),
         ),
       ),
@@ -124,6 +128,35 @@ Future<void> _pumpSkills(WidgetTester tester, double width) async {
 
 void main() {
   setUpAll(_loadRoboto);
+
+  testWidgets(
+    'the skill search keeps matching skills, or a matching group whole',
+    (WidgetTester tester) async {
+      await _pumpSkills(
+        tester,
+        1000,
+        skills: <String, List<String>>{
+          'Programmiersprachen': <String>['C++', 'Rust'],
+          'Datenbanken': <String>['MySQL', 'SQLite', 'MongoDB'],
+        },
+      );
+      await tester.enterText(find.byType(TextField), 'sql');
+      await tester.pump();
+      expect(find.text('MySQL'), findsOneWidget);
+      expect(find.text('SQLite'), findsOneWidget);
+      expect(find.text('MongoDB'), findsNothing);
+      expect(find.text('Programmiersprachen'), findsNothing);
+
+      await tester.enterText(find.byType(TextField), 'daten');
+      await tester.pump();
+      expect(find.text('MongoDB'), findsOneWidget);
+      expect(find.text('Rust'), findsNothing);
+
+      await tester.enterText(find.byType(TextField), 'cobol');
+      await tester.pump();
+      expect(find.text('Nothing matches.'), findsOneWidget);
+    },
+  );
 
   test('the copyright runs from 2024 to the current year', () {
     expect(copyrightYears(DateTime(2024, 6)), '2024');

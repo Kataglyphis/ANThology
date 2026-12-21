@@ -56,6 +56,25 @@ void main() {
   );
 
   test(
+    'native saveBytes hands the bytes, name and MIME type to the save dialog unchanged',
+    () async {
+      (Uint8List, String, String)? saved;
+      final actions = NativeFileActions(
+        bundle: _Bundle(),
+        saveFile: (bytes, name, mime) async => saved = (bytes, name, mime),
+      );
+      await actions.saveBytes(
+        Uint8List.fromList(<int>[7, 8]),
+        'colony.png',
+        'image/png',
+      );
+      expect(saved!.$1, <int>[7, 8]);
+      expect(saved!.$2, 'colony.png');
+      expect(saved!.$3, 'image/png');
+    },
+  );
+
+  test(
     'native pick filters the dialog and returns the chosen name and bytes',
     () async {
       final directory = await Directory.systemTemp.createTemp(

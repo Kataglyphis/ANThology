@@ -53,6 +53,14 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String get lastModified => 'Last modified';
 
   @override
+  String readingTime(int minutes) {
+    return '$minutes min read';
+  }
+
+  @override
+  String get copyLink => 'Copy the link to this page';
+
+  @override
   String get openSourceLicenses => 'Open source licenses';
 
   @override
@@ -123,6 +131,15 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
 
   @override
   String get mailMe => 'Mail Me';
+
+  @override
+  String get copyEmail => 'Copy the address';
+
+  @override
+  String get copyCode => 'Copy the code';
+
+  @override
+  String get copied => 'Copied';
 
   @override
   String get spendCoffe => 'You can get me some coffee';
@@ -251,6 +268,23 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String get toStartPage => 'Go to the start page';
 
   @override
+  String get searchSite => 'Search the site';
+
+  @override
+  String get searchList => 'Search the list';
+
+  @override
+  String get searchNothing => 'Nothing matches.';
+
+  @override
+  String get searchSkills => 'Search the skills';
+
+  @override
+  String didYouMean(String route) {
+    return 'Did you mean $route?';
+  }
+
+  @override
   String get columnTitle => 'Title';
 
   @override
@@ -263,4 +297,17 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String hoursShort(int hours) {
     return '$hours h';
   }
+
+  @override
+  String get backToTop => 'Back to top';
+
+  @override
+  String get dataListLoadError =>
+      'This list could not be loaded. Please try again later.';
+
+  @override
+  String get sortNewest => 'Newest first';
+
+  @override
+  String get sortByTitle => 'A–Z';
 }

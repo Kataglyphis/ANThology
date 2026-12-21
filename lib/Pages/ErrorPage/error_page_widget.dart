@@ -9,12 +9,26 @@ class ErrorPageWidget extends StatelessWidget {
   static const String imageAsset =
       'packages/anthology/assets/images/Pages/Error/error404.webp';
 
+  /// What the dark theme multiplies the picture by: its white ground would glare on a dark page.
+  static const Color darkDim = Color(0xFFCCCCCC);
+
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: const BoxConstraints(maxWidth: 520),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: SizedAssetImage(imageAsset, excludeFromSemantics: true),
-    ),
-  );
+  Widget build(BuildContext context) {
+    const Widget image = SizedAssetImage(
+      imageAsset,
+      excludeFromSemantics: true,
+    );
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 520),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Theme.of(context).brightness == Brightness.dark
+            ? const ColorFiltered(
+                colorFilter: ColorFilter.mode(darkDim, BlendMode.modulate),
+                child: image,
+              )
+            : image,
+      ),
+    );
+  }
 }

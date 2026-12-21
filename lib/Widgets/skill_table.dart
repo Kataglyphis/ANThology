@@ -2,8 +2,10 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:anthology/user_settings.dart';
 
+/// The skills JSON as groups of chips under their headings, with a search field above that narrows them.
 class SkillTable extends StatefulWidget {
   const SkillTable({
     super.key,
@@ -24,6 +26,47 @@ class SkillTable extends StatefulWidget {
 
 class _SkillTableState extends State<SkillTable> {
   late Future<(List<String>, List<List<dynamic>>)> _skillTableJson;
+  String _query = '';
+
+  /// The groups the search leaves: a heading that matches keeps its whole group, otherwise only matching skills stay.
+  List<(String, List<dynamic>)> _shown(
+    List<String> keys,
+    List<List<dynamic>> values,
+  ) {
+    final String query = _query.trim().toLowerCase();
+    return <(String, List<dynamic>)>[
+      for (final (int i, String key) in keys.indexed)
+        if (query.isEmpty || key.toLowerCase().contains(query))
+          (key, values[i])
+        else if (values[i]
+                .where((dynamic s) => '$s'.toLowerCase().contains(query))
+                .toList()
+            case final List<dynamic> hits when hits.isNotEmpty)
+          (key, hits),
+    ];
+  }
+
+  Widget _search(BuildContext context) {
+    final AnthologyLocalizations? l10n = AnthologyLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: TextField(
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search),
+            hintText: l10n?.searchSkills ?? 'Search the skills',
+            filled: true,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide.none,
+            ),
+          ),
+          onChanged: (String value) => setState(() => _query = value),
+        ),
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -115,6 +158,7 @@ class _SkillTableState extends State<SkillTable> {
         return const Center(child: CircularProgressIndicator());
       }
       final (List<String> keys, List<List<dynamic>> values) = data.requireData;
+      final List<(String, List<dynamic>)> shown = _shown(keys, values);
       return LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
           // Side by side a phone leaves ~160 px per title, which breaks "Programmiersprachen" mid-word.
@@ -122,7 +166,23 @@ class _SkillTableState extends State<SkillTable> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              for (final (int i, String key) in keys.indexed) ...<Widget>[
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: _search(context),
+              ),
+              if (shown.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  child: Text(
+                    AnthologyLocalizations.of(context)?.searchNothing ??
+                        'Nothing matches.',
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              for (final (String key, List<dynamic> skills)
+                  in shown) ...<Widget>[
                 const Divider(height: 1),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -132,10 +192,7 @@ class _SkillTableState extends State<SkillTable> {
                           children: <Widget>[
                             Expanded(flex: 2, child: _heading(context, key)),
                             const SizedBox(width: 24),
-                            Expanded(
-                              flex: 3,
-                              child: _skills(context, values[i]),
-                            ),
+                            Expanded(flex: 3, child: _skills(context, skills)),
                           ],
                         )
                       : Column(
@@ -143,7 +200,7 @@ class _SkillTableState extends State<SkillTable> {
                           children: <Widget>[
                             _heading(context, key),
                             const SizedBox(height: 10),
-                            _skills(context, values[i]),
+                            _skills(context, skills),
                           ],
                         ),
                 ),

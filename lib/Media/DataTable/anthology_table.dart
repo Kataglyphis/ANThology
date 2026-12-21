@@ -8,6 +8,8 @@ import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 
 /// A sortable, paged table under a [PageHeader]; on a phone each row is a short entry instead, so nothing is cut off.
+///
+/// A list longer than one page gets a search field: a row stays when every word typed appears in one of its cells.
 class AnthologyTable<T extends TableData> extends StatefulWidget {
   const AnthologyTable({
     super.key,
@@ -44,9 +46,26 @@ class AnthologyTableState<T extends TableData>
   /// Rows keep the order they came in until sorted on load or by a header tap.
   late bool _sorted = widget.sortOnLoaded;
 
-  /// The rows in the order shown; the caller's list is never reordered.
+  String _query = '';
+
+  /// Whether every word of [_query] appears, case ignored, in some cell of [row]; a link's route does not count.
+  bool _matches(T row) {
+    final List<String> words = _query
+        .toLowerCase()
+        .split(RegExp(r'\s+'))
+        .where((String w) => w.isNotEmpty)
+        .toList();
+    if (words.isEmpty) return true;
+    final String text = <String>[
+      for (final (int column, String entry) in row.getCells().indexed)
+        if (!_isLink(column, entry)) entry.toLowerCase(),
+    ].join('\n');
+    return words.every(text.contains);
+  }
+
+  /// The rows in the order shown, narrowed by the search; the caller's list is never reordered.
   List<T> sortedRows() {
-    final rows = List<T>.from(widget.data);
+    final rows = widget.data.where(_matches).toList();
     if (_sorted) {
       rows.sort((data1, data2) {
         final order = data1.getCells()[sortColumnIndex].compareTo(
@@ -211,6 +230,31 @@ class AnthologyTableState<T extends TableData>
     );
   }
 
+  Widget _search(BuildContext context) {
+    final AnthologyLocalizations? l10n = AnthologyLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: TextField(
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search),
+            hintText: l10n?.searchList ?? 'Search the list',
+            filled: true,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide.none,
+            ),
+          ),
+          onChanged: (String value) => setState(() {
+            _query = value;
+            _page = 0;
+          }),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<T> all = sortedRows();
@@ -221,12 +265,25 @@ class AnthologyTableState<T extends TableData>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         PageHeader(title: widget.title, intro: widget.description),
-        LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints constraints) =>
-              constraints.maxWidth < _tableFrom
-              ? _list(context, rows)
-              : _table(context, rows, constraints.maxWidth),
-        ),
+        if (widget.data.length > _rowsPerPage) _search(context),
+        if (all.isEmpty && _query.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Text(
+              AnthologyLocalizations.of(context)?.searchNothing ??
+                  'Nothing matches.',
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          )
+        else
+          LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) =>
+                constraints.maxWidth < _tableFrom
+                ? _list(context, rows)
+                : _table(context, rows, constraints.maxWidth),
+          ),
         if (all.length > _rowsPerPage) _pager(context, first, end, all.length),
       ],
     );

@@ -54,6 +54,14 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get lastModified => 'Zuletzt geändert';
 
   @override
+  String readingTime(int minutes) {
+    return '$minutes Min. Lesezeit';
+  }
+
+  @override
+  String get copyLink => 'Link zu dieser Seite kopieren';
+
+  @override
   String get openSourceLicenses => 'Open-Source-Lizenzen';
 
   @override
@@ -124,6 +132,15 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
 
   @override
   String get mailMe => 'Schreib mir';
+
+  @override
+  String get copyEmail => 'Adresse kopieren';
+
+  @override
+  String get copyCode => 'Code kopieren';
+
+  @override
+  String get copied => 'Kopiert';
 
   @override
   String get spendCoffe => 'Spendiere mir einen Kaffee';
@@ -254,6 +271,23 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get toStartPage => 'Zur Startseite';
 
   @override
+  String get searchSite => 'Seite durchsuchen';
+
+  @override
+  String get searchList => 'Liste durchsuchen';
+
+  @override
+  String get searchNothing => 'Nichts passt.';
+
+  @override
+  String get searchSkills => 'Fähigkeiten durchsuchen';
+
+  @override
+  String didYouMean(String route) {
+    return 'Meintest du $route?';
+  }
+
+  @override
   String get columnTitle => 'Titel';
 
   @override
@@ -266,4 +300,17 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String hoursShort(int hours) {
     return '$hours Std.';
   }
+
+  @override
+  String get backToTop => 'Nach oben';
+
+  @override
+  String get dataListLoadError =>
+      'Diese Liste ließ sich nicht laden. Bitte versuche es später noch einmal.';
+
+  @override
+  String get sortNewest => 'Neueste zuerst';
+
+  @override
+  String get sortByTitle => 'A–Z';
 }

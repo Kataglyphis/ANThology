@@ -188,6 +188,18 @@ abstract class AnthologyLocalizations {
   /// **'Last modified'**
   String get lastModified;
 
+  /// Estimated reading time of a post, beside its date.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min read'**
+  String readingTime(int minutes);
+
+  /// Button beside a post's date that copies its address.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the link to this page'**
+  String get copyLink;
+
   /// Title of OpenSourceLicensesPage.
   ///
   /// In en, this message translates to:
@@ -319,6 +331,24 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'Mail Me'**
   String get mailMe;
+
+  /// Tooltip of the button beside the e-mail address that copies it.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the address'**
+  String get copyEmail;
+
+  /// Tooltip of the button on a code block that copies its code.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get copyCode;
+
+  /// Said once something is on the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
 
   /// Caption under the donation images. Key spelling kept from the apps' original catalogues so the hoist is a pure move.
   ///
@@ -536,6 +566,36 @@ abstract class AnthologyLocalizations {
   /// **'Go to the start page'**
   String get toStartPage;
 
+  /// Button of the 404 page that opens the command palette.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the site'**
+  String get searchSite;
+
+  /// Hint of the search field above a long table.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the list'**
+  String get searchList;
+
+  /// Shown instead of a table when the search matches no row.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches.'**
+  String get searchNothing;
+
+  /// Hint of the search field above the skills on the about-me page.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the skills'**
+  String get searchSkills;
+
+  /// Button of the 404 page that leads to the page a mistyped address probably meant.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you mean {route}?'**
+  String didYouMean(String route);
+
   /// Column of the blog-post overview: the post.
   ///
   /// In en, this message translates to:
@@ -559,6 +619,30 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'{hours} h'**
   String hoursShort(int hours);
+
+  /// The button that scrolls a long page back to its start.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to top'**
+  String get backToTop;
+
+  /// Shown instead of a data table whose file could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'This list could not be loaded. Please try again later.'**
+  String get dataListLoadError;
+
+  /// An order for the blog overview's posts.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get sortNewest;
+
+  /// An order for the blog overview's posts.
+  ///
+  /// In en, this message translates to:
+  /// **'A–Z'**
+  String get sortByTitle;
 }
 
 class _AnthologyLocalizationsDelegate

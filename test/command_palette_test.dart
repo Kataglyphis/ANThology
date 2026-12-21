@@ -87,6 +87,68 @@ void main() {
       expect(find.text('page'), findsOneWidget);
     });
 
+    testWidgets('typing filters where apps put it: above the navigator', (
+      WidgetTester tester,
+    ) async {
+      // MaterialApp.builder sits above the navigator's overlay, which the field's selection handles need.
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (BuildContext context, Widget? child) => CommandPalette(
+            commands: (_) => all,
+            texts: (_) =>
+                PaletteTexts(hint: 'Go to', noMatch: (q) => 'none: $q'),
+            child: child!,
+          ),
+          home: const Text('page'),
+        ),
+      );
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(TextField));
+      await tester.pump();
+      await tester.enterText(find.byType(TextField), 'cv');
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Dokumente'), findsOneWidget);
+      expect(find.text('Bücher'), findsNothing);
+    });
+
+    testWidgets('a button below the palette can tell it is there and open it', (
+      WidgetTester tester,
+    ) async {
+      final List<bool> available = <bool>[];
+      Widget probe() => Builder(
+        builder: (BuildContext context) {
+          available.add(CommandPalette.isAvailable(context));
+          return TextButton(
+            onPressed: () => CommandPalette.open(context),
+            child: const Text('search'),
+          );
+        },
+      );
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: probe())));
+      expect(available.last, isFalse);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: CommandPalette(
+              commands: (_) => all,
+              texts: (_) =>
+                  PaletteTexts(hint: 'Go to', noMatch: (q) => 'none: $q'),
+              child: probe(),
+            ),
+          ),
+        ),
+      );
+      expect(available.last, isTrue);
+      await tester.tap(find.text('search'));
+      await tester.pumpAndSettle();
+      expect(find.text('Go to'), findsOneWidget);
+    });
+
     testWidgets('arrow keys move the selection that Enter runs', (
       WidgetTester tester,
     ) async {

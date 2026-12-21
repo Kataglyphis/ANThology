@@ -4,6 +4,30 @@
 
 ### Added
 
+- `SkillTable` gets a search field: a group whose heading matches stays whole, otherwise only its matching skills stay, and a group without one goes.
+- `AnthologyTable` gets a search field when its list is longer than one page: a row stays when every word typed appears in one of its cells, and "Nothing matches." stands in for an empty result. The quotes, books, films and games lists become searchable.
+- A blog post opens with `PostMeta`: its date and reading time in one line and, in a browser, a button that copies the post's address. `readingMinutes` and `loadReadingMinutes` move here from jotrockenmitlocken, so its home page cards show the same line.
+- The 404 page suggests the page a mistyped address probably meant ("Did you mean /colony?", `closestRoute`): the router passes the missed path on as `?from=`, and a page within a third of its letters, at most four, is offered first.
+- Every code block on a markdown page has a copy button in its top right corner (`copyableCode`), with the tooltip "Copy the code" in German, English and French.
+- `FileTile` starts with an icon for the file's type (PDF, picture or other document) in rows 480 px wide and up, so a phone or a narrow card keeps the width for the label; `fileTypeIcon` picks it.
+- `FileActions.saveBytes` offers bytes made at run time for saving: a Blob download on the web, the system's save dialog elsewhere.
+- The about-me table's e-mail address can be selected and has a copy button beside it, for visitors whose browser
+  has no mail program behind the mailto button. `CopyTextButton` (`lib/Media/copy_text_button.dart`) shows a tick
+  for two seconds and tells screen readers.
+- The 404 page offers "Search the site" beside "Go to the start page" when the app has a command palette; a moved
+  page is often one search away. `CommandPalette.isAvailable` tells a button whether a palette sits above it.
+- `OnScreenTickers` (`lib/Widgets/Scroll/on_screen_tickers.dart`) runs its child's animations only while some of it
+  shows in the enclosing scrollable. A list builds items a little beyond the screen, and an animated GIF or WebP
+  there kept the page drawing frames nobody saw. The blog overview's thumbnails use it; `onChanged` tells a ticker
+  above it, such as a page's own, when to stop.
+- The blog overview (`BlockOverviewPage`) shows each post as a card with its picture, title and date that opens it,
+  newest first or A–Z by a switch, instead of a table; on a phone the picture sits above the text.
+- `BackToTop` (`lib/Widgets/Scroll/`): a small button in the corner of a long page once the reader is more than a
+  screen down; it glides back to the start, or jumps under reduced motion. Hidden, it takes no focus. Every
+  `ContentPage` has it. Its label is in English, German and French (`backToTop`).
+- `ReadingProgress` (`lib/Widgets/Scroll/`): a thin bar along the top of a long page that fills as the reader goes
+  down; only its scale changes, so the page is not repainted. `ContentPage(showProgress: true)` adds it, and
+  `MarkdownContentPage` does so for every article.
 - `editorialTheme` (`lib/Theme/editorial_theme.dart`) for `KataglyphisAppShell.themeBuilder`: flat surfaces with
   hairline outlines, tighter headings, one corner radius, 44 px buttons, slim scrollbars and fading route changes,
   still seeded by the colour chosen in the shell.
@@ -17,6 +41,9 @@
 
 ### Changed
 
+- `SizedAssetImage` holds an animated GIF or WebP on its first frame when the system asks for reduced motion (`MediaQuery.disableAnimations`): the home cards, the blog overview and the 404 page stop moving for those visitors.
+- The 404 page's picture is dimmed to 80 % in the dark theme, so its white ground no longer glares on the dark page.
+- Roboto's Italic and Bold Italic faces go (144 KB): Flutter web fetches every declared face before the first frame, and the engine's slanted Roboto looks nearly the same in the few italic captions and notes.
 - `AGENTS.md` sets `core.hooksPath` by absolute path, `"$(git rev-parse --show-toplevel)/…"`: the hub's lint gates warn that a relative one runs no hook in a linked worktree.
 - CI runs in the family's three tiers. A pull request or a `develop` push runs the lint gates and the VM Dart gate.
   The Chrome pass, the site build and its publish move to the new `nightly.yml`, and still run on every release.
@@ -25,6 +52,18 @@
 
 ### Fixed
 
+- The footer's "external links" heading wraps instead of overflowing a phone at large text, and `registerAppLayoutTests` now scrolls each page to its end, so the footer and everything else below the fold are laid out at every size it checks.
+- `KataglyphisAppShell` builds its themes again only when the builder, seed colour or font changes. A theme with
+  closures in it (as `editorialTheme` has) never equals a fresh copy of itself, so each crossing of a layout
+  breakpoint made `MaterialApp` animate between two equal themes and rebuild every page on each frame of it.
+- `SizedAssetImage` no longer decodes its picture again at every step of a window resize, nor blanks it meanwhile. The
+  decode width is rounded up to one of a few `steps` (128 to 4096 px), and the old picture stays up until the new one
+  is ready.
+- Typing in the command palette works where apps put it, in `MaterialApp.builder` above the navigator. Each
+  keystroke used to throw "No Overlay widget found" from the field's selection handles, so the list never
+  filtered. The palette now brings its own overlay.
+- A data table whose file cannot be read (`CsvDataList`) says so in a sentence on an error notice, in English, German
+  or French, with the technical error under it, instead of only the raw error text.
 - The wide footer's links keep their 32 px look but take 48 px taps, as the tap-target guideline asks. Its rule sits
   16 px below the page, so a text line the page cuts at the footer no longer fails the contrast guideline on the
   rule's colour.

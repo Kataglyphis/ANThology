@@ -416,14 +416,44 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
     );
   }
 
+  /// The last theme built per brightness, with what it was built from.
+  final Map<Brightness, (AppShellThemeBuilder?, Color, String, ThemeData)>
+  _themes = <Brightness, (AppShellThemeBuilder?, Color, String, ThemeData)>{};
+
+  /// The theme for [brightness], built again only when its builder, seed or font changes.
+  ///
+  /// A theme holding closures (a `WidgetStateProperty.resolveWith`, say) never equals a fresh copy of itself, so a
+  /// rebuild at a layout breakpoint made [MaterialApp] animate from the old theme to an equal one, rebuilding every
+  /// page on each frame of it.
   ThemeData _theme(Brightness brightness) {
     final AppShellThemeBuilder? builder = widget.themeBuilder;
+    final Color seed = colorSelected.color;
+    final String font = widget.fontFamily;
+    final (AppShellThemeBuilder?, Color, String, ThemeData)? last =
+        _themes[brightness];
+    if (last != null &&
+        last.$1 == builder &&
+        last.$2 == seed &&
+        last.$3 == font) {
+      return last.$4;
+    }
+    final ThemeData theme = _buildTheme(builder, brightness, seed, font);
+    _themes[brightness] = (builder, seed, font, theme);
+    return theme;
+  }
+
+  ThemeData _buildTheme(
+    AppShellThemeBuilder? builder,
+    Brightness brightness,
+    Color seed,
+    String font,
+  ) {
     if (builder != null) {
-      return builder(brightness, colorSelected.color, widget.fontFamily);
+      return builder(brightness, seed, font);
     }
     return ThemeData(
-      fontFamily: widget.fontFamily,
-      colorSchemeSeed: colorSelected.color,
+      fontFamily: font,
+      colorSchemeSeed: seed,
       useMaterial3: true,
       brightness: brightness,
     );
