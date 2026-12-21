@@ -144,6 +144,14 @@
   "@mailMe": {
     "description": "Label of the mailto button on the about-me table."
   },
+  "copyEmail": "Copy the address",
+  "@copyEmail": {
+    "description": "Tooltip of the button beside the e-mail address that copies it."
+  },
+  "copied": "Copied",
+  "@copied": {
+    "description": "Said once something is on the clipboard."
+  },
   "spendCoffe": "You can get me some coffee",
   "@spendCoffe": {
     "description": "Caption under the donation images. Key spelling kept from the apps' original catalogues so the hoist is a pure move."

@@ -126,6 +126,12 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get mailMe => 'Schreib mir';
 
   @override
+  String get copyEmail => 'Adresse kopieren';
+
+  @override
+  String get copied => 'Kopiert';
+
+  @override
   String get spendCoffe => 'Spendiere mir einen Kaffee';
 
   @override

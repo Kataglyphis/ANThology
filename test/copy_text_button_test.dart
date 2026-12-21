@@ -1,0 +1,51 @@
+import 'package:anthology/Media/copy_text_button.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('copies the text, ticks, then offers to copy again', (
+    WidgetTester tester,
+  ) async {
+    final List<String?> copied = <String?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (MethodCall call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied.add(
+            (call.arguments as Map<dynamic, dynamic>)['text'] as String?,
+          );
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: CopyTextButton(
+            text: 'hello@example.org',
+            tooltip: 'Copy the address',
+            copiedTooltip: 'Copied',
+          ),
+        ),
+      ),
+    );
+    expect(find.byIcon(Icons.content_copy), findsOneWidget);
+    await tester.tap(find.byType(IconButton));
+    await tester.pumpAndSettle();
+    expect(copied, <String>['hello@example.org']);
+    expect(find.byIcon(Icons.check), findsOneWidget);
+    expect(find.byTooltip('Copied'), findsOneWidget);
+
+    await tester.pump(CopyTextButton.confirmation);
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.content_copy), findsOneWidget);
+    expect(find.byTooltip('Copy the address'), findsOneWidget);
+  });
+}

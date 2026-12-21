@@ -1,5 +1,6 @@
 import 'package:anthology/Media/Image/sized_asset_image.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:anthology/Media/copy_text_button.dart';
 import 'package:anthology/Media/email_button.dart';
 import 'package:anthology/Pages/AboutMePage/Widgets/donation.dart';
 import 'package:anthology/SocialMedia/social_media_widgets.dart';
@@ -46,11 +47,23 @@ class AboutMeTable extends StatelessWidget {
           firstName: userSettings.firstName!,
         ),
         const SizedBox(height: 8),
-        Text(
-          userSettings.businessEmail!,
-          style: text.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Flexible(
+              child: SelectableText(
+                userSettings.businessEmail!,
+                style: text.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+            CopyTextButton(
+              text: userSettings.businessEmail!,
+              tooltip: l10n.copyEmail,
+              copiedTooltip: l10n.copied,
+            ),
+          ],
         ),
         const SizedBox(height: 12),
         Transform.translate(

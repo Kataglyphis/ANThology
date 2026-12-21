@@ -4,6 +4,9 @@
 
 ### Added
 
+- The about-me table's e-mail address can be selected and has a copy button beside it, for visitors whose browser
+  has no mail program behind the mailto button. `CopyTextButton` (`lib/Media/copy_text_button.dart`) shows a tick
+  for two seconds and tells screen readers.
 - The 404 page offers "Search the site" beside "Go to the start page" when the app has a command palette; a moved
   page is often one search away. `CommandPalette.isAvailable` tells a button whether a palette sits above it.
 - `OnScreenTickers` (`lib/Widgets/Scroll/on_screen_tickers.dart`) runs its child's animations only while some of it

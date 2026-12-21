@@ -320,6 +320,18 @@ abstract class AnthologyLocalizations {
   /// **'Mail Me'**
   String get mailMe;
 
+  /// Tooltip of the button beside the e-mail address that copies it.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the address'**
+  String get copyEmail;
+
+  /// Said once something is on the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
   /// Caption under the donation images. Key spelling kept from the apps' original catalogues so the hoist is a pure move.
   ///
   /// In en, this message translates to:
