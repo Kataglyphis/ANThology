@@ -45,18 +45,22 @@ class SizedAssetImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double ratio = MediaQuery.devicePixelRatioOf(context);
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) =>
-          Image.asset(
-            path,
-            fit: fit,
-            width: width,
-            height: height,
-            semanticLabel: semanticLabel,
-            excludeFromSemantics: excludeFromSemantics,
-            cacheWidth: decodeWidth(constraints, ratio),
-            gaplessPlayback: true,
-          ),
+    // A visitor who asks for less motion sees an animated GIF or WebP's first frame, held.
+    return TickerMode(
+      enabled: !MediaQuery.disableAnimationsOf(context),
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) =>
+            Image.asset(
+              path,
+              fit: fit,
+              width: width,
+              height: height,
+              semanticLabel: semanticLabel,
+              excludeFromSemantics: excludeFromSemantics,
+              cacheWidth: decodeWidth(constraints, ratio),
+              gaplessPlayback: true,
+            ),
+      ),
     );
   }
 }

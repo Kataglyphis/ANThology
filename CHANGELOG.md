@@ -39,6 +39,7 @@
 
 ### Changed
 
+- `SizedAssetImage` holds an animated GIF or WebP on its first frame when the system asks for reduced motion (`MediaQuery.disableAnimations`): the home cards, the blog overview and the 404 page stop moving for those visitors.
 - The 404 page's picture is dimmed to 80 % in the dark theme, so its white ground no longer glares on the dark page.
 - Roboto's Italic and Bold Italic faces go (144 KB): Flutter web fetches every declared face before the first frame, and the engine's slanted Roboto looks nearly the same in the few italic captions and notes.
 - `AGENTS.md` sets `core.hooksPath` by absolute path, `"$(git rev-parse --show-toplevel)/…"`: the hub's lint gates warn that a relative one runs no hook in a linked worktree.
