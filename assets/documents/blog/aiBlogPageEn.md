@@ -7,16 +7,15 @@
 *image_caption*d
 
 
-This is inline latex: $f(x) = \sum_{i=0}^{n} \frac{a_i}{1+x}$
-This is block level latex:
+A formula in the text: f(x) = ∑ a(i) / (1 + x), summed over i = 0 … n
 
-This is inline latex with displayMode: $$f(x) = \sum_{i=0}^{n} \frac{a_i}{1+x}$$ 
+A displayed formula:
+
+> f(x) = ∑ a(i) / (1 + x), summed over i = 0 … n
 
 **The Cauchy-Schwarz Inequality**
 
-```math
-  \left( \sum_{k=1}^n a_k b_k \right)^2 \leq \left( \sum_{k=1}^n a_k^2 \right) \left( \sum_{k=1}^n b_k^2 \right)
-```
+> (∑ a(k) · b(k))² ≤ (∑ a(k)²) · (∑ b(k)²), each sum over k = 1 … n
 
 
 ```c
