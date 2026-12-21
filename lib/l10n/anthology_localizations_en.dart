@@ -271,6 +271,12 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String get searchSite => 'Search the site';
 
   @override
+  String get searchList => 'Search the list';
+
+  @override
+  String get searchNothing => 'Nothing matches.';
+
+  @override
   String didYouMean(String route) {
     return 'Did you mean $route?';
   }

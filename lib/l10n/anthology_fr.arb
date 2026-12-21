@@ -78,6 +78,8 @@
   "pageNotFoundHint": "Le lien est peut-être périmé, ou l’adresse contient une faute de frappe.",
   "toStartPage": "Aller à la page d’accueil",
   "searchSite": "Chercher sur le site",
+  "searchList": "Rechercher dans la liste",
+  "searchNothing": "Aucun résultat.",
   "didYouMean": "Vouliez-vous dire {route} ?",
   "columnTitle": "Titre",
   "columnDate": "Date",

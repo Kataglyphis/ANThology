@@ -78,6 +78,8 @@
   "pageNotFoundHint": "Vielleicht ist der Link veraltet oder die Adresse enthält einen Tippfehler.",
   "toStartPage": "Zur Startseite",
   "searchSite": "Seite durchsuchen",
+  "searchList": "Liste durchsuchen",
+  "searchNothing": "Nichts passt.",
   "didYouMean": "Meintest du {route}?",
   "columnTitle": "Titel",
   "columnDate": "Datum",

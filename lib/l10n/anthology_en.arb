@@ -370,6 +370,14 @@
   "@searchSite": {
     "description": "Button of the 404 page that opens the command palette."
   },
+  "searchList": "Search the list",
+  "@searchList": {
+    "description": "Hint of the search field above a long table."
+  },
+  "searchNothing": "Nothing matches.",
+  "@searchNothing": {
+    "description": "Shown instead of a table when the search matches no row."
+  },
   "didYouMean": "Did you mean {route}?",
   "@didYouMean": {
     "description": "Button of the 404 page that leads to the page a mistyped address probably meant.",

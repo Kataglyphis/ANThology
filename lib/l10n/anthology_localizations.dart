@@ -572,6 +572,18 @@ abstract class AnthologyLocalizations {
   /// **'Search the site'**
   String get searchSite;
 
+  /// Hint of the search field above a long table.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the list'**
+  String get searchList;
+
+  /// Shown instead of a table when the search matches no row.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches.'**
+  String get searchNothing;
+
   /// Button of the 404 page that leads to the page a mistyped address probably meant.
   ///
   /// In en, this message translates to:

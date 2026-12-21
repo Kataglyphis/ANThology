@@ -84,6 +84,36 @@ List<_Row> _books() => [
 ];
 
 void main() {
+  testWidgets('a long list narrows to the rows holding every word typed', (
+    tester,
+  ) async {
+    final List<_Row> rows = [
+      ..._books(),
+      for (var i = 0; i < 10; i++) _Row(['Filler $i', '2000']),
+    ];
+    await _pump(tester, _table(rows));
+    expect(find.byType(TextField), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'ANA 2008');
+    await tester.pumpAndSettle();
+    expect(_firstColumn(tester), ['Anathem']);
+
+    await tester.enterText(find.byType(TextField), 'filler 2000');
+    await tester.pumpAndSettle();
+    expect(_firstColumn(tester), hasLength(10));
+    expect(find.byTooltip('Next page'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'nowhere');
+    await tester.pumpAndSettle();
+    expect(find.byType(DataTable), findsNothing);
+    expect(find.text('Nothing matches.'), findsOneWidget);
+  });
+
+  testWidgets('a list of one page has no search field', (tester) async {
+    await _pump(tester, _table(_books()));
+    expect(find.byType(TextField), findsNothing);
+  });
+
   testWidgets('rows keep the order they came in until sorted', (tester) async {
     await _pump(tester, _table(_books()));
     expect(_firstColumn(tester), ['Dune', 'Anathem', 'Hyperion']);

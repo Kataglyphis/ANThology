@@ -273,6 +273,12 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
   String get searchSite => 'Chercher sur le site';
 
   @override
+  String get searchList => 'Rechercher dans la liste';
+
+  @override
+  String get searchNothing => 'Aucun résultat.';
+
+  @override
   String didYouMean(String route) {
     return 'Vouliez-vous dire $route ?';
   }
