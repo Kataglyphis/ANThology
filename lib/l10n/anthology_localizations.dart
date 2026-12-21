@@ -571,6 +571,18 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'This list could not be loaded. Please try again later.'**
   String get dataListLoadError;
+
+  /// An order for the blog overview's posts.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get sortNewest;
+
+  /// An order for the blog overview's posts.
+  ///
+  /// In en, this message translates to:
+  /// **'A–Z'**
+  String get sortByTitle;
 }
 
 class _AnthologyLocalizationsDelegate

@@ -273,4 +273,10 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   @override
   String get dataListLoadError =>
       'Diese Liste ließ sich nicht laden. Bitte versuche es später noch einmal.';
+
+  @override
+  String get sortNewest => 'Neueste zuerst';
+
+  @override
+  String get sortByTitle => 'A–Z';
 }

@@ -4,6 +4,8 @@
 
 ### Added
 
+- The blog overview (`BlockOverviewPage`) shows each post as a card with its picture, title and date that opens it,
+  newest first or A–Z by a switch, instead of a table; on a phone the picture sits above the text.
 - `BackToTop` (`lib/Widgets/Scroll/`): a small button in the corner of a long page once the reader is more than a
   screen down; it glides back to the start, or jumps under reduced motion. Hidden, it takes no focus. Every
   `ContentPage` has it. Its label is in English, German and French (`backToTop`).

@@ -369,5 +369,13 @@
   "dataListLoadError": "This list could not be loaded. Please try again later.",
   "@dataListLoadError": {
     "description": "Shown instead of a data table whose file could not be read."
+  },
+  "sortNewest": "Newest first",
+  "@sortNewest": {
+    "description": "An order for the blog overview's posts."
+  },
+  "sortByTitle": "A–Z",
+  "@sortByTitle": {
+    "description": "An order for the blog overview's posts."
   }
 }

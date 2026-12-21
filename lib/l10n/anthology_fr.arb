@@ -77,5 +77,7 @@
   "columnArticle": "Article",
   "hoursShort": "{hours} h",
   "backToTop": "Retour en haut",
-  "dataListLoadError": "Impossible de charger cette liste. Réessaie plus tard."
+  "dataListLoadError": "Impossible de charger cette liste. Réessaie plus tard.",
+  "sortNewest": "Les plus récents",
+  "sortByTitle": "A–Z"
 }
