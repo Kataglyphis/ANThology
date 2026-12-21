@@ -42,6 +42,9 @@
 
 ### Fixed
 
+- `SizedAssetImage` no longer decodes its picture again at every step of a window resize, nor blanks it meanwhile. The
+  decode width is rounded up to one of a few `steps` (128 to 4096 px), and the old picture stays up until the new one
+  is ready.
 - Typing in the command palette works where apps put it, in `MaterialApp.builder` above the navigator. Each
   keystroke used to throw "No Overlay widget found" from the field's selection handles, so the list never
   filtered. The palette now brings its own overlay.

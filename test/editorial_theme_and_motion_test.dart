@@ -304,10 +304,22 @@ void main() {
   });
 
   group('SizedAssetImage.decodeWidth', () {
-    test('a bounded width alone decodes at that width', () {
+    test('a bounded width alone decodes at the step that covers it', () {
       expect(
         SizedAssetImage.decodeWidth(const BoxConstraints(maxWidth: 300), 2),
-        600,
+        768,
+      );
+    });
+
+    test('a window resized within a step decodes nothing new', () {
+      final Set<int?> widths = <int?>{
+        for (double w = 520; w <= 760; w += 7)
+          SizedAssetImage.decodeWidth(BoxConstraints(maxWidth: w), 1),
+      };
+      expect(widths, <int>{768});
+      expect(
+        SizedAssetImage.decodeWidth(const BoxConstraints(maxWidth: 3000), 2),
+        6144,
       );
     });
 
@@ -317,14 +329,14 @@ void main() {
           const BoxConstraints(maxWidth: 320, maxHeight: 200),
           1,
         ),
-        400,
+        512,
       );
       expect(
         SizedAssetImage.decodeWidth(
           const BoxConstraints(maxWidth: 500, maxHeight: 100),
           1,
         ),
-        500,
+        512,
       );
     });
 
