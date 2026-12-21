@@ -382,6 +382,18 @@
   "@searchSkills": {
     "description": "Hint of the search field above the skills on the about-me page."
   },
+  "quoteOfTheDay": "Quote of the day",
+  "@quoteOfTheDay": {
+    "description": "Heading of the card with the day's quote."
+  },
+  "anotherQuote": "Another quote",
+  "@anotherQuote": {
+    "description": "Button and heading for a further quote."
+  },
+  "copyQuote": "Copy the quote",
+  "@copyQuote": {
+    "description": "Button that copies the shown quote and its author."
+  },
   "didYouMean": "Did you mean {route}?",
   "@didYouMean": {
     "description": "Button of the 404 page that leads to the page a mistyped address probably meant.",

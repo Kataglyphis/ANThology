@@ -4,6 +4,7 @@
 
 ### Added
 
+- `FeaturedQuote` (`lib/Media/featured_quote.dart`): a card with one quote for the day, the same for every visitor, with buttons for another one and to copy it. `AnthologyTable` takes a `header` between its heading and search, and a `CsvDataList` builds one from its rows with `buildHeader`.
 - `SkillTable` gets a search field: a group whose heading matches stays whole, otherwise only its matching skills stay, and a group without one goes.
 - `AnthologyTable` gets a search field when its list is longer than one page: a row stays when every word typed appears in one of its cells, and "Nothing matches." stands in for an empty result. The quotes, books, films and games lists become searchable.
 - A blog post opens with `PostMeta`: its date and reading time in one line and, in a browser, a button that copies the post's address. `readingMinutes` and `loadReadingMinutes` move here from jotrockenmitlocken, so its home page cards show the same line.

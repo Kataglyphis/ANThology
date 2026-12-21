@@ -283,6 +283,15 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get searchSkills => 'Fähigkeiten durchsuchen';
 
   @override
+  String get quoteOfTheDay => 'Zitat des Tages';
+
+  @override
+  String get anotherQuote => 'Ein anderes Zitat';
+
+  @override
+  String get copyQuote => 'Zitat kopieren';
+
+  @override
   String didYouMean(String route) {
     return 'Meintest du $route?';
   }

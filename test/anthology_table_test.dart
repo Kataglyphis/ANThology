@@ -29,6 +29,7 @@ AnthologyTable<_Row> _table(
   int sortColumnIndex = 0,
   bool sortOnLoaded = false,
   bool isAscending = false,
+  Widget? header,
 }) => AnthologyTable<_Row>(
   dataCategories: [for (var i = 0; i < kinds.length; i++) 'Column $i'],
   title: 'Books',
@@ -40,6 +41,7 @@ AnthologyTable<_Row> _table(
   sortColumnIndex: sortColumnIndex,
   sortOnLoaded: sortOnLoaded,
   isAscending: isAscending,
+  header: header,
 );
 
 /// Hosts [child] on a desktop-sized page under a router, so a link cell can navigate.
@@ -249,6 +251,18 @@ void main() {
         expect(find.textContaining('books.csv'), findsOneWidget);
       },
     );
+  });
+
+  testWidgets('shows a header between the heading and the search', (
+    tester,
+  ) async {
+    final List<_Row> many = [
+      for (var i = 0; i < 12; i++) _Row(['r$i', 'x']),
+    ];
+    await _pump(tester, _table(many, header: const Text('the header')));
+    final double header = tester.getTopLeft(find.text('the header')).dy;
+    expect(header, greaterThan(tester.getTopLeft(find.text('Books')).dy));
+    expect(header, lessThan(tester.getTopLeft(find.byType(TextField)).dy));
   });
 }
 

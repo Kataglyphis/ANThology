@@ -590,6 +590,24 @@ abstract class AnthologyLocalizations {
   /// **'Search the skills'**
   String get searchSkills;
 
+  /// Heading of the card with the day's quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote of the day'**
+  String get quoteOfTheDay;
+
+  /// Button and heading for a further quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Another quote'**
+  String get anotherQuote;
+
+  /// Button that copies the shown quote and its author.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the quote'**
+  String get copyQuote;
+
   /// Button of the 404 page that leads to the page a mistyped address probably meant.
   ///
   /// In en, this message translates to:
