@@ -42,6 +42,9 @@
 
 ### Fixed
 
+- `KataglyphisAppShell` builds its themes again only when the builder, seed colour or font changes. A theme with
+  closures in it (as `editorialTheme` has) never equals a fresh copy of itself, so each crossing of a layout
+  breakpoint made `MaterialApp` animate between two equal themes and rebuild every page on each frame of it.
 - `SizedAssetImage` no longer decodes its picture again at every step of a window resize, nor blanks it meanwhile. The
   decode width is rounded up to one of a few `steps` (128 to 4096 px), and the old picture stays up until the new one
   is ready.
