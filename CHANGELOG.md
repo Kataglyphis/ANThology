@@ -4,6 +4,9 @@
 
 ### Added
 
+- `OnScreenTickers` (`lib/Widgets/Scroll/on_screen_tickers.dart`) runs its child's animations only while some of it
+  shows in the enclosing scrollable. A list builds items a little beyond the screen, and an animated GIF or WebP
+  there kept the page drawing frames nobody saw. The blog overview's thumbnails use it.
 - The blog overview (`BlockOverviewPage`) shows each post as a card with its picture, title and date that opens it,
   newest first or A–Z by a switch, instead of a table; on a phone the picture sits above the text.
 - `BackToTop` (`lib/Widgets/Scroll/`): a small button in the corner of a long page once the reader is more than a

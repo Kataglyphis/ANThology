@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:anthology/Widgets/Scroll/on_screen_tickers.dart';
 import 'package:anthology/Decoration/hover_card.dart';
 import 'package:anthology/Media/Image/sized_asset_image.dart';
 import 'package:anthology/Pages/content_page.dart';
@@ -149,10 +150,13 @@ class _PostCard extends StatelessWidget {
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final Widget picture = ClipRRect(
       borderRadius: BorderRadius.circular(12),
-      child: SizedAssetImage(
-        post.landingPageEntryImagePath,
-        fit: BoxFit.cover,
-        excludeFromSemantics: true,
+      // Several thumbnails are animated: one built below the screen would keep the page drawing.
+      child: OnScreenTickers(
+        child: SizedAssetImage(
+          post.landingPageEntryImagePath,
+          fit: BoxFit.cover,
+          excludeFromSemantics: true,
+        ),
       ),
     );
     final Widget details = Column(
