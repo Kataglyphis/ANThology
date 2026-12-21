@@ -9,6 +9,9 @@ abstract interface class FileActions {
 
   Future<void> save(String asset);
 
+  /// Offers [bytes] made at run time, such as a picture the page drew, for saving as [filename] of type [mimeType].
+  Future<void> saveBytes(Uint8List bytes, String filename, String mimeType);
+
   /// One file from the platform's open dialog, filtered by [extensions] (no dots; all Windows reads) and [mimeTypes]; `null` if cancelled.
   Future<PickedFile?> pickFile({
     String label = '',

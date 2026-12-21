@@ -4,6 +4,7 @@
 
 ### Added
 
+- `FileActions.saveBytes` offers bytes made at run time for saving: a Blob download on the web, the system's save dialog elsewhere.
 - The about-me table's e-mail address can be selected and has a copy button beside it, for visitors whose browser
   has no mail program behind the mailto button. `CopyTextButton` (`lib/Media/copy_text_button.dart`) shows a tick
   for two seconds and tells screen readers.

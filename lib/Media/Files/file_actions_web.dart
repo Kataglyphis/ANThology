@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:js_interop';
+import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
 
@@ -22,6 +23,23 @@ class WebFileActions implements FileActions {
       ..href = 'assets/$asset'
       ..download = asset.split('/').last
       ..click();
+  }
+
+  @override
+  Future<void> saveBytes(
+    Uint8List bytes,
+    String filename,
+    String mimeType,
+  ) async {
+    final String url = web.URL.createObjectURL(
+      web.Blob(<JSAny>[bytes.toJS].toJS, web.BlobPropertyBag(type: mimeType)),
+    );
+    web.HTMLAnchorElement()
+      ..href = url
+      ..download = filename
+      ..click();
+    // The download has taken the bytes by then; the address would keep them in memory until the page closes.
+    Timer(const Duration(seconds: 10), () => web.URL.revokeObjectURL(url));
   }
 
   @override

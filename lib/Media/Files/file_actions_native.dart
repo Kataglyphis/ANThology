@@ -77,6 +77,10 @@ class NativeFileActions implements FileActions {
     );
   }
 
+  @override
+  Future<void> saveBytes(Uint8List bytes, String filename, String mimeType) =>
+      _saveFile(bytes, filename, mimeType);
+
   static Future<void> _saveWithSystem(
     Uint8List bytes,
     String filename,

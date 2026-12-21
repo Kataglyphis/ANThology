@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:anthology/Media/Files/file_actions.dart';
 
 /// A [FileActions] that opens no dialog: it records each call and [pickFile] answers [picked].
@@ -17,6 +19,18 @@ class FakeFileActions implements FileActions {
 
   @override
   Future<void> save(String asset) async => saved.add(asset);
+
+  /// Each [saveBytes] call: the bytes, the file name and the MIME type.
+  final List<({Uint8List bytes, String filename, String mimeType})> savedBytes =
+      <({Uint8List bytes, String filename, String mimeType})>[];
+
+  @override
+  Future<void> saveBytes(
+    Uint8List bytes,
+    String filename,
+    String mimeType,
+  ) async =>
+      savedBytes.add((bytes: bytes, filename: filename, mimeType: mimeType));
 
   @override
   Future<PickedFile?> pickFile({
