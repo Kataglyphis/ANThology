@@ -33,6 +33,9 @@
 
 ### Fixed
 
+- Typing in the command palette works where apps put it, in `MaterialApp.builder` above the navigator. Each
+  keystroke used to throw "No Overlay widget found" from the field's selection handles, so the list never
+  filtered. The palette now brings its own overlay.
 - A data table whose file cannot be read (`CsvDataList`) says so in a sentence on an error notice, in English, German
   or French, with the technical error under it, instead of only the raw error text.
 - The wide footer's links keep their 32 px look but take 48 px taps, as the tap-target guideline asks. Its rule sits

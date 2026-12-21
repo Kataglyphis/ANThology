@@ -137,7 +137,14 @@ class _CommandPaletteState extends State<CommandPalette> {
       fit: StackFit.expand,
       children: <Widget>[
         widget.child,
-        if (_isOpen) Positioned.fill(child: _buildPalette(context)),
+        // Its own overlay: apps put the palette above the navigator, and the field's selection handles need one.
+        if (_isOpen)
+          Positioned.fill(
+            child: Overlay.wrap(
+              clipBehavior: Clip.none,
+              child: Builder(builder: _buildPalette),
+            ),
+          ),
       ],
     );
   }
