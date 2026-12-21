@@ -72,6 +72,7 @@
   "pageNotFound": "Diese Seite gibt es nicht",
   "pageNotFoundHint": "Vielleicht ist der Link veraltet oder die Adresse enthält einen Tippfehler.",
   "toStartPage": "Zur Startseite",
+  "searchSite": "Seite durchsuchen",
   "columnTitle": "Titel",
   "columnDate": "Datum",
   "columnArticle": "Beitrag",

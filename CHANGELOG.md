@@ -4,6 +4,8 @@
 
 ### Added
 
+- The 404 page offers "Search the site" beside "Go to the start page" when the app has a command palette; a moved
+  page is often one search away. `CommandPalette.isAvailable` tells a button whether a palette sits above it.
 - `OnScreenTickers` (`lib/Widgets/Scroll/on_screen_tickers.dart`) runs its child's animations only while some of it
   shows in the enclosing scrollable. A list builds items a little beyond the screen, and an animated GIF or WebP
   there kept the page drawing frames nobody saw. The blog overview's thumbnails use it; `onChanged` tells a ticker

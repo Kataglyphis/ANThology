@@ -73,6 +73,10 @@ class CommandPalette extends StatefulWidget {
   static void open(BuildContext context) =>
       context.findAncestorStateOfType<_CommandPaletteState>()?._open();
 
+  /// Whether a palette sits above [context], so a button that offers it has somewhere to go.
+  static bool isAvailable(BuildContext context) =>
+      context.findAncestorStateOfType<_CommandPaletteState>() != null;
+
   @override
   State<CommandPalette> createState() => _CommandPaletteState();
 }

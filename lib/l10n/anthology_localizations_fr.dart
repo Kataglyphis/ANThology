@@ -253,6 +253,9 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
   String get toStartPage => 'Aller à la page d’accueil';
 
   @override
+  String get searchSite => 'Chercher sur le site';
+
+  @override
   String get columnTitle => 'Titre';
 
   @override

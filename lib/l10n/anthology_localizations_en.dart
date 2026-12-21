@@ -251,6 +251,9 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String get toStartPage => 'Go to the start page';
 
   @override
+  String get searchSite => 'Search the site';
+
+  @override
   String get columnTitle => 'Title';
 
   @override

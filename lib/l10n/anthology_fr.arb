@@ -72,6 +72,7 @@
   "pageNotFound": "Cette page n’existe pas",
   "pageNotFoundHint": "Le lien est peut-être périmé, ou l’adresse contient une faute de frappe.",
   "toStartPage": "Aller à la page d’accueil",
+  "searchSite": "Chercher sur le site",
   "columnTitle": "Titre",
   "columnDate": "Date",
   "columnArticle": "Article",

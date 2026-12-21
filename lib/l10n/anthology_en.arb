@@ -341,6 +341,10 @@
   "@toStartPage": {
     "description": "Button of the 404 page."
   },
+  "searchSite": "Search the site",
+  "@searchSite": {
+    "description": "Button of the 404 page that opens the command palette."
+  },
   "columnTitle": "Title",
   "@columnTitle": {
     "description": "Column of the blog-post overview: the post."

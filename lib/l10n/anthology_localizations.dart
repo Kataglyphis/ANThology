@@ -536,6 +536,12 @@ abstract class AnthologyLocalizations {
   /// **'Go to the start page'**
   String get toStartPage;
 
+  /// Button of the 404 page that opens the command palette.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the site'**
+  String get searchSite;
+
   /// Column of the blog-post overview: the post.
   ///
   /// In en, this message translates to:

@@ -254,6 +254,9 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get toStartPage => 'Zur Startseite';
 
   @override
+  String get searchSite => 'Seite durchsuchen';
+
+  @override
   String get columnTitle => 'Titel';
 
   @override
