@@ -6,6 +6,7 @@ import 'package:anthology/Widgets/Motion/grow_in.dart';
 import 'package:anthology/Widgets/Motion/hover_zoom.dart';
 import 'package:anthology/Widgets/Motion/page_entrance.dart';
 import 'package:anthology/Widgets/Motion/reveal.dart';
+import 'package:anthology/Widgets/Status/status_widgets.dart';
 import 'package:anthology/app_shell.dart';
 import 'package:anthology/material_compatibility.dart';
 import 'package:flutter/gestures.dart';
@@ -44,6 +45,35 @@ void main() {
         );
         expect(theme.brightness, brightness);
         expect(theme.colorScheme.primary, seeded.primary);
+      });
+
+      testWidgets('an error notice is a tint that reads, ${brightness.name}', (
+        WidgetTester tester,
+      ) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: editorialTheme(
+              brightness,
+              Colors.greenAccent,
+              kAppShellFontFamily,
+            ),
+            builder: anthologyMaterialBuilder,
+            home: Scaffold(
+              body: Center(
+                child: StatusNotice.error(
+                  'camera failed',
+                  icon: Icons.error_outline,
+                  detail: 'ENODEV',
+                ),
+              ),
+            ),
+          ),
+        );
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        final ColorScheme scheme = Theme.of(
+          tester.element(find.text('camera failed')),
+        ).colorScheme;
+        expect(scheme.onErrorContainer, scheme.onSurface);
       });
     }
 

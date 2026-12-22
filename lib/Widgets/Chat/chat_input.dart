@@ -10,6 +10,7 @@ class ChatInput extends StatefulWidget {
     required this.onSend,
     this.onStop,
     this.busy = false,
+    this.closed,
   });
 
   /// Receives the trimmed text; never an empty one.
@@ -18,6 +19,9 @@ class ChatInput extends StatefulWidget {
 
   /// An answer is being generated: sending waits and the button stops it.
   final bool busy;
+
+  /// Why nothing can be sent yet, shown in the closed field; a field that swallowed the text would say nothing.
+  final String? closed;
 
   @override
   State<ChatInput> createState() => _ChatInputState();
@@ -65,10 +69,12 @@ class _ChatInputState extends State<ChatInput> {
           )
         : ValueListenableBuilder<TextEditingValue>(
             valueListenable: _text,
-            builder: (context, value, _) => IconButton(
+            builder: (context, value, _) => IconButton.filled(
               tooltip: l10n.chatSend,
-              icon: const Icon(Icons.send),
-              onPressed: value.text.trim().isEmpty ? null : _send,
+              icon: const Icon(Icons.arrow_upward),
+              onPressed: widget.closed != null || value.text.trim().isEmpty
+                  ? null
+                  : _send,
             ),
           );
     return Padding(
@@ -80,12 +86,12 @@ class _ChatInputState extends State<ChatInput> {
             child: TextField(
               controller: _text,
               focusNode: _focus,
+              enabled: widget.closed == null,
               minLines: 1,
               maxLines: 6,
               keyboardType: TextInputType.multiline,
               decoration: InputDecoration(
-                hintText: l10n.chatInputHint,
-                border: const OutlineInputBorder(),
+                hintText: widget.closed ?? l10n.chatInputHint,
               ),
             ),
           ),

@@ -58,8 +58,8 @@ final Map<String, String Function(AnthologyLocalizations)> _catalogue =
       'blogEntriesOverviewLink': (AnthologyLocalizations l) =>
           l.blogEntriesOverviewLink,
       'visitBlogEntry': (AnthologyLocalizations l) => l.visitBlogEntry,
-      'playgroundDescription': (AnthologyLocalizations l) =>
-          l.playgroundDescription,
+      'blogEntriesHeading': (AnthologyLocalizations l) => l.blogEntriesHeading,
+      'sourceCode': (AnthologyLocalizations l) => l.sourceCode,
       'copyright': (AnthologyLocalizations l) => l.copyright('2024'),
       'disclaimer': (AnthologyLocalizations l) => l.disclaimer,
     };
@@ -77,7 +77,7 @@ void main() {
       // Tripwire: one getter per .arb key, so an unlisted new key fails here; bump it with the reader.
       expect(
         _catalogue,
-        hasLength(41),
+        hasLength(42),
         reason:
             'anthology_en.arb has a key this map does not read (or vice versa)',
       );
@@ -144,7 +144,8 @@ void main() {
           'entryRedirectText',
           'blogEntriesOverviewLink',
           'visitBlogEntry',
-          'playgroundDescription',
+          'blogEntriesHeading',
+          'sourceCode',
           'disclaimer',
         ]) {
           final String Function(AnthologyLocalizations) read = _catalogue[key]!;

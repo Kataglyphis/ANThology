@@ -51,10 +51,13 @@ class AboutMeTable extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Flexible(
-              child: SelectableText(
-                userSettings.businessEmail!,
-                style: text.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+              // Not a SelectableText: that is one more target for a finger, too low to hit, beside the copy button.
+              child: SelectionArea(
+                child: Text(
+                  userSettings.businessEmail!,
+                  style: text.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ),

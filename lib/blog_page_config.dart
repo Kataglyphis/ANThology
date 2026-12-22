@@ -2,9 +2,6 @@ import 'package:anthology/Pages/markdown_content_page.dart';
 import 'package:anthology/Pages/stateful_branch_info_provider.dart';
 import 'package:anthology/json_helpers.dart';
 
-/// Alignment options for landing page entries.
-enum LandingPageAlignment { left, right }
-
 /// A blog page's metadata and content paths from JSON, usable with [MarkdownContentPage].
 class BlogPageConfig extends StatefulBranchInfoProvider
     implements MarkdownContentConfig {
@@ -16,10 +13,6 @@ class BlogPageConfig extends StatefulBranchInfoProvider
       filePath = requireStringField(jsonFile, 'filePath'),
       imageDir = requireStringField(jsonFile, 'imageDir'),
       githubRepo = requireStringField(jsonFile, 'githubRepo'),
-      landingPageAlignment = requireStringField(
-        jsonFile,
-        'landingPageAlignment',
-      ),
       landingPageEntryImagePath = requireStringField(
         jsonFile,
         'landingPageEntryImagePath',
@@ -51,9 +44,6 @@ class BlogPageConfig extends StatefulBranchInfoProvider
 
   /// GitHub repository URL for the project.
   final String githubRepo;
-
-  /// Alignment of the entry on the landing page ('left' or 'right').
-  final String landingPageAlignment;
 
   /// Path to the image displayed on the landing page.
   final String landingPageEntryImagePath;

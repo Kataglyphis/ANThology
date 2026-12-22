@@ -18,12 +18,11 @@ class ExpandedTrailingActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final trailingActionsBody = Container(
+    return Container(
       constraints: const BoxConstraints.tightFor(width: 250),
       padding: const EdgeInsets.symmetric(horizontal: 30),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (buttonNames.language != null &&
@@ -32,8 +31,7 @@ class ExpandedTrailingActions extends StatelessWidget {
                 (appAttributes.appSettings.supportedLocales?.length ?? 0) >= 2)
               Row(
                 children: [
-                  Text(buttonNames.language!),
-                  Expanded(child: Container()),
+                  Expanded(child: Text(buttonNames.language!)),
                   LanguageButton(
                     supportedLocales:
                         appAttributes.appSettings.supportedLocales!,
@@ -48,8 +46,7 @@ class ExpandedTrailingActions extends StatelessWidget {
           if (buttonNames.brightness != null)
             Row(
               children: [
-                Text(buttonNames.brightness!),
-                Expanded(child: Container()),
+                Expanded(child: Text(buttonNames.brightness!)),
                 if (appAttributes.handleBrightnessChange != null)
                   Switch(
                     value: appAttributes.useLightMode,
@@ -69,8 +66,5 @@ class ExpandedTrailingActions extends StatelessWidget {
         ],
       ),
     );
-    return screenHeight > 740
-        ? trailingActionsBody
-        : SingleChildScrollView(child: trailingActionsBody);
   }
 }

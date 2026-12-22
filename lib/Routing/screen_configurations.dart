@@ -20,11 +20,8 @@ abstract class ScreenConfigurations {
     var result = getAppBarDestinations(context)
         .map(
           (destination) => NavigationRailDestination(
-            icon: Tooltip(message: destination.label, child: destination.icon),
-            selectedIcon: Tooltip(
-              message: destination.label,
-              child: destination.selectedIcon,
-            ),
+            icon: destination.icon,
+            selectedIcon: destination.selectedIcon,
             label: Text(destination.label),
           ),
         )

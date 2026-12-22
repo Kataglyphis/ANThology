@@ -4,9 +4,17 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Flat surfaces with hairline outlines, tighter display type, one corner radius throughout and touch-sized buttons.
 ThemeData editorialTheme(Brightness brightness, Color seed, String fontFamily) {
-  final ColorScheme scheme = ColorScheme.fromSeed(
+  final ColorScheme seeded = ColorScheme.fromSeed(
     seedColor: seed,
     brightness: brightness,
+  );
+  // A tint instead of Material's solid red: an error says what to do next, it does not shout.
+  final ColorScheme scheme = seeded.copyWith(
+    errorContainer: Color.alphaBlend(
+      seeded.error.withValues(alpha: 0.14),
+      seeded.surface,
+    ),
+    onErrorContainer: seeded.onSurface,
   );
   final ThemeData base = ThemeData(
     useMaterial3: true,
@@ -150,6 +158,8 @@ ThemeData editorialTheme(Brightness brightness, Color seed, String fontFamily) {
       thickness: 1,
       space: 1,
     ),
+    // Material rules a line above and below an open tile, darker than every other line here.
+    expansionTileTheme: const ExpansionTileThemeData(shape: Border()),
     listTileTheme: ListTileThemeData(
       shape: rounded,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -243,8 +253,11 @@ TextTheme _textTheme(TextTheme base, ColorScheme scheme) {
     headlineSmall: heading(base.headlineSmall, -0.2, FontWeight.w600),
     titleLarge: base.titleLarge?.copyWith(fontWeight: FontWeight.w600),
     titleMedium: base.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-    bodyLarge: base.bodyLarge?.copyWith(height: 1.6),
-    bodyMedium: base.bodyMedium?.copyWith(height: 1.55),
-    bodySmall: base.bodySmall?.copyWith(height: 1.5),
+    // Material spaces body text out for small screens; at reading sizes it looks loose.
+    bodyLarge: base.bodyLarge?.copyWith(height: 1.6, letterSpacing: 0),
+    bodyMedium: base.bodyMedium?.copyWith(height: 1.55, letterSpacing: 0),
+    bodySmall: base.bodySmall?.copyWith(height: 1.5, letterSpacing: 0.1),
+    labelMedium: base.labelMedium?.copyWith(letterSpacing: 0.1),
+    labelSmall: base.labelSmall?.copyWith(letterSpacing: 0.2),
   );
 }

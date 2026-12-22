@@ -27,6 +27,9 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get toogleLanguage => 'Wechsel Sprache';
 
   @override
+  String get documentation => 'Dokumentation';
+
+  @override
   String get selectSeedColor => 'Wähle eine Startfarbe';
 
   @override
@@ -157,14 +160,16 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get entryRedirectText => 'Lese mehr darüber';
 
   @override
-  String get blogEntriesOverviewLink =>
-      'Gelange zur Übersicht aller Blogeinträge';
+  String get blogEntriesOverviewLink => 'Übersicht aller Beiträge';
 
   @override
-  String get visitBlogEntry => 'Besuche Blogeintrag';
+  String get visitBlogEntry => 'Beitrag lesen';
 
   @override
-  String get playgroundDescription => 'Besuchen Sie gerne auch mein Repo';
+  String get blogEntriesHeading => 'Aus dem Blog';
+
+  @override
+  String get sourceCode => 'Quellcode';
 
   @override
   String copyright(String years) {

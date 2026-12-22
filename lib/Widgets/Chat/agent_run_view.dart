@@ -23,9 +23,16 @@ String prettyJson(String source) {
 
 /// A run of an [AgentSession]: it folds the events and sends the user's approvals, denials and stop back.
 class AgentRunView extends StatefulWidget {
-  const AgentRunView({super.key, required this.session});
+  const AgentRunView({
+    super.key,
+    required this.session,
+    this.stopInList = true,
+  });
 
   final AgentSession session;
+
+  /// Whether the steps end in a Stop button while the run lasts; in a chat's frame the field has one already.
+  final bool stopInList;
 
   @override
   State<AgentRunView> createState() => _AgentRunViewState();
@@ -74,11 +81,11 @@ class _AgentRunViewState extends State<AgentRunView> {
       setState(() => _transcript.deny(callId));
       widget.session.deny(callId);
     },
-    onStop: widget.session.stop,
+    onStop: widget.stopInList ? widget.session.stop : null,
   );
 }
 
-/// The steps of a run with their text and tool calls, a Stop button while it runs and how it ended.
+/// The steps of a run with their text and tool calls, a Stop button while it runs if [onStop] is set, and how it ended.
 class AgentStepList extends StatelessWidget {
   const AgentStepList({
     super.key,
@@ -103,7 +110,7 @@ class AgentStepList extends StatelessWidget {
       children: [
         for (final step in transcript.steps)
           AgentStepTile(step: step, onApprove: onApprove, onDeny: onDeny),
-        if (transcript.running)
+        if (transcript.running && onStop != null)
           Align(
             alignment: Alignment.centerLeft,
             child: OutlinedButton.icon(

@@ -1,4 +1,5 @@
 import 'package:anthology/Pages/ErrorPage/error_page.dart';
+import 'package:anthology/Pages/Home/Widgets/brightness_button.dart';
 import 'package:anthology/Testing/real_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -87,21 +88,15 @@ final List<AccessibilityGuideline> appGuidelines = <AccessibilityGuideline>[
   textContrastGuideline,
 ];
 
+/// The shell's own button, as a visitor would switch; an app may start in either scheme.
+Future<void> _switchBrightness(WidgetTester tester) async {
+  await tester.tap(find.byType(BrightnessButton).hitTestable().first);
+  await _waitForAssets(tester);
+}
+
 Future<void> _useTheme(WidgetTester tester, Brightness brightness) async {
   final current = Theme.of(tester.element(find.byType(Scaffold).first));
-  if (current.brightness == brightness) return;
-  // The shell's own button, as a visitor would switch.
-  await tester.tap(
-    find
-        .byIcon(
-          brightness == Brightness.light
-              ? Icons.light_mode_outlined
-              : Icons.dark_mode_outlined,
-        )
-        .hitTestable()
-        .first,
-  );
-  await _waitForAssets(tester);
+  if (current.brightness != brightness) await _switchBrightness(tester);
 }
 
 /// Registers the same route, width and text-scale contract for each consumer; with [guidelines], every route also
@@ -201,10 +196,7 @@ void registerAppNavigationContract({
       final beforeTheme = tester
           .widget<MaterialApp>(find.byType(MaterialApp))
           .themeMode;
-      await tester.tap(
-        find.byIcon(Icons.light_mode_outlined).hitTestable().first,
-      );
-      await _waitForAssets(tester);
+      await _switchBrightness(tester);
       expect(identical(_router(tester), router), isTrue);
       expect(router.routerDelegate.currentConfiguration.uri.path, route);
       expect(

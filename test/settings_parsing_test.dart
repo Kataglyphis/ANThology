@@ -12,7 +12,6 @@ Map<String, dynamic> _blogEntry() => <String, dynamic>{
   'filePath': 'packages/anthology/assets/documents/blog/aiBlogPageEn.md',
   'imageDir': 'packages/anthology/assets/images/',
   'githubRepo': 'https://github.com/Kataglyphis',
-  'landingPageAlignment': 'left',
   'landingPageEntryImagePath': 'a.webp',
   'lastModified': '2026-10-15',
   'fileTitle': 'AI',

@@ -43,7 +43,6 @@ List<Map<String, dynamic>> _validBlogSettingsList() => [
     'filePath': 'assets/documents/blog/myBlog.md',
     'imageDir': 'assets/images/myBlog',
     'githubRepo': 'myRepo',
-    'landingPageAlignment': 'left',
     'landingPageEntryImagePath': 'assets/images/myBlog/entry.jpg',
     'landingPageEntryImageCaptioning': 'Image caption',
     'lastModified': '01.01.2024',

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:anthology/Boot/boot_overlay.dart';
 import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:anthology/Pages/Footer/footer_config.dart';
 import 'package:anthology/Pages/Home/home_config.dart';
@@ -220,8 +221,7 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
   bool get useLightMode {
     switch (themeMode) {
       case ThemeMode.system:
-        return View.of(context).platformDispatcher.platformBrightness ==
-            Brightness.light;
+        return MediaQuery.platformBrightnessOf(context) == Brightness.light;
       case ThemeMode.light:
         return true;
       case ThemeMode.dark:
@@ -250,6 +250,14 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
       curve: const Interval(0.5, 1.0),
     );
     _bootstrapData = widget.loadBootstrapData();
+    // The page's own start screen stays until the app, or its failure screen, is drawn behind it.
+    _bootstrapData
+        .whenComplete(
+          () => WidgetsBinding.instance.addPostFrameCallback(
+            (_) => dismissBootOverlay(),
+          ),
+        )
+        .ignore();
   }
 
   @override

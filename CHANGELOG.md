@@ -5,12 +5,33 @@
 ### Changed
 
 - The landing page's animation is re-encoded to 635 KB (from 934 KB): same size, 151 frames and timing. It loads on a first visit.
+- The navigation rail names each page under its icon on tablets and small windows, where a tooltip was the only name. A page
+  that is not on the rail keeps the entry it was opened from; it used to mark the first one. In a low window the pages
+  scroll and the language and theme buttons stay in reach.
+- `editorialTheme` shows errors on a tint of the surface instead of Material's solid red, and a `StatusNotice` carries its
+  tone in the icon. The notice takes a small `detail` for the technical side of a message.
+- `NavigationBars` takes `onSelected` instead of the navigation shell, so the frame opens a page in one place, once.
+- On `ThemeMode.system` the light and dark button follows a system that switches while the app runs. It kept the scheme the app started in.
+- `LandingPage` shows an app's posts as `BlogEntries`, the cards of jotrockenmitlocken's start page, which now come from here.
+  The two scrolling columns of uneven cards are gone, and `landingPageAlignment` with them: a settings file may drop it.
+- `editorialTheme` sets body text and small labels without Material's wide letter spacing.
+- `KataglyphisAppShell` removes the web shell's start screen itself, once it has drawn a page behind it. Apps called
+  `dismissBootOverlay()` before `runApp`, which showed an empty white page in between; they drop that call.
+- Messages in a `ChatMessageList` stand apart, and the visitor's own are in the calmer tone of the chosen buttons.
 
 ### Added
 
 - `SkillTable` links skills to projects: with `projectsOf`, a skill that has some becomes a button for a small card
   (`SkillChip`, `SkillProject`) with a picture, name and description of each. The card opens under a resting mouse, on
   a tap and from the keyboard, and one click opens the project. Without `projectsOf` the table is unchanged.
+- `ChatPanel(start: …)` fills an empty conversation, with a model to load or questions to try, and `closed` shuts the field
+  with the reason in it: before, a message typed too early was gone without a word.
+- `AppSettings.docsUrl` puts a "Documentation" button into the app bar, the way back from an app to its docs site.
+- `AboutMeLayout`: the portrait and the contact beside an app's facts, so both apps lay out their about-me page once.
+- `DetailsTile`: an `ExpansionTile` that scrolls the page to what it opened. It can also start open, and open it
+  is outlined like a card. `editorialTheme` drops the dark lines that Material rules around any other open tile.
+- A page off the rail can say where it belongs (`SimplePageConfig('/images', railRoute: '/ai')`): the rail and the bottom bar
+  mark that entry while it is open, also when it is the first page.
 - `SinglePage` offers `BackToTop` on a long page, as `ContentPage` does.
 - `FeaturedQuote` (`lib/Media/featured_quote.dart`): a card with one quote for the day, the same for every visitor, with buttons for another one and to copy it. `AnthologyTable` takes a `header` between its heading and search, and a `CsvDataList` builds one from its rows with `buildHeader`.
 - `SkillTable` gets a search field: a group whose heading matches stays whole, otherwise only its matching skills stay, and a group without one goes.

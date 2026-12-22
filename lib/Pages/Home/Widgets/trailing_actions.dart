@@ -17,41 +17,35 @@ class TrailingActionsState extends State<TrailingActions> {
   Widget build(BuildContext context) {
     var buttonNames = widget.appAttributes.homeConfig.getButtonNames(context);
     return Column(
-      mainAxisAlignment: MainAxisAlignment.end,
+      mainAxisSize: MainAxisSize.min,
       children: [
         if (buttonNames.language != null &&
             widget.appAttributes.handleLanguageSelect != null &&
             widget.appAttributes.currentLanguageIndex != null &&
             (widget.appAttributes.appSettings.supportedLocales?.length ?? 0) >=
                 2)
-          Flexible(
-            child: LanguageButton(
-              supportedLocales:
-                  widget.appAttributes.appSettings.supportedLocales!,
-              currentLanguageIndex: widget.appAttributes.currentLanguageIndex!,
-              handleLanguageSelect: widget.appAttributes.handleLanguageSelect!,
-              showTooltipBelow: false,
-              title: buttonNames.language!,
-            ),
+          LanguageButton(
+            supportedLocales:
+                widget.appAttributes.appSettings.supportedLocales!,
+            currentLanguageIndex: widget.appAttributes.currentLanguageIndex!,
+            handleLanguageSelect: widget.appAttributes.handleLanguageSelect!,
+            showTooltipBelow: false,
+            title: buttonNames.language!,
           ),
         if (buttonNames.brightness != null &&
             widget.appAttributes.handleBrightnessChange != null)
-          Flexible(
-            child: BrightnessButton(
-              handleBrightnessChange:
-                  widget.appAttributes.handleBrightnessChange!,
-              showTooltipBelow: false,
-              message: buttonNames.brightness!,
-            ),
+          BrightnessButton(
+            handleBrightnessChange:
+                widget.appAttributes.handleBrightnessChange!,
+            showTooltipBelow: false,
+            message: buttonNames.brightness!,
           ),
         if (buttonNames.color != null &&
             widget.appAttributes.handleColorSelect != null)
-          Flexible(
-            child: ColorSeedButton(
-              handleColorSelect: widget.appAttributes.handleColorSelect!,
-              colorSelected: widget.appAttributes.colorSelected,
-              title: buttonNames.color!,
-            ),
+          ColorSeedButton(
+            handleColorSelect: widget.appAttributes.handleColorSelect!,
+            colorSelected: widget.appAttributes.colorSelected,
+            title: buttonNames.color!,
           ),
       ],
     );
