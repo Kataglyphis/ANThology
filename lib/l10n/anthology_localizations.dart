@@ -584,6 +584,18 @@ abstract class AnthologyLocalizations {
   /// **'Nothing matches.'**
   String get searchNothing;
 
+  /// Heading of the card that opens at a skill on the about-me page, above the projects that use it.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects with {skill}'**
+  String skillProjectsWith(String skill);
+
+  /// Read out by a screen reader after a skill that opens such a card.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 project} other{{count} projects}}'**
+  String skillProjects(int count);
+
   /// Hint of the search field above the skills on the about-me page.
   ///
   /// In en, this message translates to:

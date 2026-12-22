@@ -378,6 +378,24 @@
   "@searchNothing": {
     "description": "Shown instead of a table when the search matches no row."
   },
+  "skillProjectsWith": "Projects with {skill}",
+  "@skillProjectsWith": {
+    "description": "Heading of the card that opens at a skill on the about-me page, above the projects that use it.",
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "skillProjects": "{count, plural, =1{1 project} other{{count} projects}}",
+  "@skillProjects": {
+    "description": "Read out by a screen reader after a skill that opens such a card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "searchSkills": "Search the skills",
   "@searchSkills": {
     "description": "Hint of the search field above the skills on the about-me page."

@@ -279,6 +279,22 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
   String get searchNothing => 'Aucun résultat.';
 
   @override
+  String skillProjectsWith(String skill) {
+    return 'Projets avec $skill';
+  }
+
+  @override
+  String skillProjects(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projets',
+      one: '1 projet',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get searchSkills => 'Rechercher une compétence';
 
   @override

@@ -8,6 +8,9 @@
 
 ### Added
 
+- `SkillTable` links skills to projects: with `projectsOf`, a skill that has some becomes a button for a small card
+  (`SkillChip`, `SkillProject`) with a picture, name and description of each. The card opens under a resting mouse, on
+  a tap and from the keyboard, and one click opens the project. Without `projectsOf` the table is unchanged.
 - `SinglePage` offers `BackToTop` on a long page, as `ContentPage` does.
 - `FeaturedQuote` (`lib/Media/featured_quote.dart`): a card with one quote for the day, the same for every visitor, with buttons for another one and to copy it. `AnthologyTable` takes a `header` between its heading and search, and a `CsvDataList` builds one from its rows with `buildHeader`.
 - `SkillTable` gets a search field: a group whose heading matches stays whole, otherwise only its matching skills stay, and a group without one goes.

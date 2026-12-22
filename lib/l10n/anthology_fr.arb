@@ -80,6 +80,8 @@
   "searchSite": "Chercher sur le site",
   "searchList": "Rechercher dans la liste",
   "searchNothing": "Aucun résultat.",
+  "skillProjectsWith": "Projets avec {skill}",
+  "skillProjects": "{count, plural, =1{1 projet} other{{count} projets}}",
   "searchSkills": "Rechercher une compétence",
   "quoteOfTheDay": "Citation du jour",
   "anotherQuote": "Une autre citation",
