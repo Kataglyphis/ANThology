@@ -383,20 +383,26 @@ abstract class AnthologyLocalizations {
   /// Landing-page link to the blog-post overview. Replaces a hard-coded de/en ternary that silently served English to a third locale.
   ///
   /// In en, this message translates to:
-  /// **'Go to the overview of all blog entries'**
+  /// **'Overview of all posts'**
   String get blogEntriesOverviewLink;
 
   /// Headline of a landing-page entry.
   ///
   /// In en, this message translates to:
-  /// **'Visit blog entry'**
+  /// **'Read the post'**
   String get visitBlogEntry;
 
-  /// Description under a landing-page entry's source-repository link.
+  /// The heading over the blog's entries.
   ///
   /// In en, this message translates to:
-  /// **'Visit my code repo'**
-  String get playgroundDescription;
+  /// **'From the blog'**
+  String get blogEntriesHeading;
+
+  /// A post's button to its repository.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get sourceCode;
 
   /// Copyright line rendered in the footer liability block.
   ///

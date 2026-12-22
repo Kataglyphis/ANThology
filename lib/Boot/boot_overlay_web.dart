@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:web/web.dart' as web;
 
-/// The overlay's hooks in the shared shell's `web/index.html` and `css/loading_animation.css`.
+/// The overlay's hooks in the shared `web/index.html` and `css/brand.css`.
 const String _loadingSelector = '.loading';
 const String _backgroundId = 'background-animation';
 const String _fadeOutClass = 'fade-out';
@@ -15,6 +15,7 @@ void dismissBootOverlayImpl() {
     ?web.document.querySelector(_loadingSelector),
     ?web.document.getElementById(_backgroundId),
   ];
+  if (overlay.isEmpty) return;
   for (final web.Element element in overlay) {
     element.classList.add(_fadeOutClass);
   }

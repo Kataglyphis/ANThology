@@ -22,7 +22,6 @@ Map<String, dynamic> _blogJson() => <String, dynamic>{
   'filePath': 'assets/documents/blog/myBlog.md',
   'imageDir': 'assets/images/myBlog',
   'githubRepo': '/myRepo',
-  'landingPageAlignment': 'left',
   'landingPageEntryImagePath': 'assets/images/myBlog/entry.jpg',
   'lastModified': '01.01.2024',
   'fileTitle': 'MyBlog.pdf',

@@ -46,11 +46,12 @@ class _ChatMessageListState extends State<ChatMessageList> {
     final shown = widget.messages
         .where((m) => m.role != ChatRole.system)
         .toList(growable: false);
-    return ListView.builder(
+    return ListView.separated(
       controller: _controller,
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(16),
       itemCount: shown.length,
       itemBuilder: (context, index) => ChatBubble(entry: shown[index]),
+      separatorBuilder: (context, index) => const SizedBox(height: 12),
     );
   }
 }
@@ -75,7 +76,7 @@ class ChatBubble extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 720),
         child: Card(
-          color: mine ? scheme.primaryContainer : scheme.surfaceContainerHigh,
+          color: mine ? scheme.secondaryContainer : scheme.surfaceContainerHigh,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             child: Column(

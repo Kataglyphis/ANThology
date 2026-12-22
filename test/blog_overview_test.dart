@@ -2,28 +2,14 @@ import 'package:anthology/Pages/DataPage/BlockOverviewPage/block_overview_page.d
 import 'package:anthology/blog_page_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-BlogPageConfig _post(String route, String title, String date) =>
-    BlogPageConfig.fromJsonFile(<String, dynamic>{
-      'routingName': route,
-      'shortDescriptionEN': title,
-      'shortDescriptionDE': title,
-      'filePath': 'assets/documents/blog$route.md',
-      'imageDir': 'assets/images$route',
-      'githubRepo': '/repo',
-      'landingPageAlignment': 'left',
-      'landingPageEntryImagePath': 'assets/images$route/entry.jpg',
-      'lastModified': date,
-      'fileTitle': 'post.pdf',
-      'fileAdditionalInfo': 'PDF',
-      'fileBaseDir': 'assets/documents/blog/',
-    });
+import 'support/blog_post.dart';
 
 void main() {
   final List<BlogPageConfig> posts = <BlogPageConfig>[
-    _post('/b', 'Beta', '03.04.2024'),
-    _post('/a', 'alpha', '01.12.2025'),
-    _post('/c', 'Gamma', 'soon'),
-    _post('/d', 'Delta', '03.04.2024'),
+    blogPost('/b', 'Beta', '03.04.2024'),
+    blogPost('/a', 'alpha', '01.12.2025'),
+    blogPost('/c', 'Gamma', 'soon'),
+    blogPost('/d', 'Delta', '03.04.2024'),
   ];
   List<String> routes(BlogOrder order) => BlockOverviewPage.sorted(
     posts,

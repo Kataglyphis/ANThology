@@ -12,6 +12,7 @@ import 'package:anthology/Pages/Home/Widgets/language_button.dart';
 import 'package:anthology/Pages/Home/Widgets/trailing_actions.dart';
 
 import 'package:anthology/Routing/navigation_bars.dart';
+import 'package:anthology/Routing/screen_configurations.dart';
 import 'package:anthology/app_attributes.dart';
 
 class Home extends StatefulWidget {
@@ -39,8 +40,28 @@ class Home extends StatefulWidget {
 }
 
 class HomeState extends State<Home> {
-  /// The entry shown as chosen: a page off the rail keeps the one it was opened from, and none before the first.
+  /// The entry shown as chosen: a page off the rail marks its own one, or keeps the one it was opened from.
   int? _chosen;
+
+  /// The open page's entry, or the one it says it belongs to; null for neither.
+  int? _railEntry() {
+    final ScreenConfigurations screens =
+        widget.appAttributes.screenConfigurations;
+    final List<String> rail = <String>[
+      for (final page in screens.getNavRailPagesConfig()) page.getRoutingName(),
+    ];
+    final int branch = widget.navigationShell.currentIndex;
+    if (branch < rail.length) return branch;
+    final RouteBase open =
+        widget.navigationShell.route.branches[branch].routes.first;
+    for (final page in screens.getAllPagesConfigs()) {
+      if (open is GoRoute && page.getRoutingName() == open.path) {
+        final int entry = rail.indexOf(page.railRoute ?? '');
+        return entry < 0 ? null : entry;
+      }
+    }
+    return null;
+  }
 
   void _open(int index) {
     widget.handleChangedPageIndex(index);
@@ -135,13 +156,7 @@ class HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     final Locale currentLocale = Localizations.localeOf(context);
-    final int branch = widget.navigationShell.currentIndex;
-    if (branch <
-        widget.appAttributes.screenConfigurations
-            .getNavRailPagesConfig()
-            .length) {
-      _chosen = branch;
-    }
+    _chosen = _railEntry() ?? _chosen;
     final bool extended = widget.appAttributes.showLargeSizeLayout;
     return Localizations.override(
       context: context,

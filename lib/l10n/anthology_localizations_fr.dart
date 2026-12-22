@@ -159,14 +159,16 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
   String get entryRedirectText => 'Lire la suite';
 
   @override
-  String get blogEntriesOverviewLink =>
-      'Accéder à l\'aperçu de tous les articles de blog';
+  String get blogEntriesOverviewLink => 'Aperçu de tous les articles';
 
   @override
-  String get visitBlogEntry => 'Visiter l\'article de blog';
+  String get visitBlogEntry => 'Lire l\'article';
 
   @override
-  String get playgroundDescription => 'Visitez mon dépôt de code';
+  String get blogEntriesHeading => 'Extraits du blog';
+
+  @override
+  String get sourceCode => 'Code source';
 
   @override
   String copyright(String years) {

@@ -22,25 +22,15 @@ IconData fileTypeIcon(String path) {
 
 /// One file's row: its type's icon (in a row 480 px wide and up), its label and details, and buttons to open and download it.
 class FileTile extends StatelessWidget {
-  const FileTile({
-    super.key,
-    required this.currentDocument,
-    this.typeIcon = true,
-  });
+  const FileTile({super.key, required this.currentDocument});
   final File currentDocument;
 
-  /// Off, the row has no icon and can be measured: the width check behind the icon has no intrinsic size.
-  final bool typeIcon;
-
   @override
-  Widget build(BuildContext context) {
-    if (!typeIcon) return _row(context, withIcon: false);
-    return LayoutBuilder(
-      // A narrow row, a phone's or a card's, keeps the width for the label.
-      builder: (BuildContext context, BoxConstraints constraints) =>
-          _row(context, withIcon: constraints.maxWidth >= 480),
-    );
-  }
+  Widget build(BuildContext context) => LayoutBuilder(
+    // A narrow row, a phone's or a card's, keeps the width for the label.
+    builder: (BuildContext context, BoxConstraints constraints) =>
+        _row(context, withIcon: constraints.maxWidth >= 480),
+  );
 
   Widget _row(BuildContext context, {required bool withIcon}) {
     final ThemeData theme = Theme.of(context);

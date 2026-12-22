@@ -1,3 +1,7 @@
+// A browser test serves no asset to rootBundle, so the real Roboto in setUpAll loads on the VM only.
+@TestOn('vm')
+library;
+
 import 'package:anthology/Pages/Footer/footer_page_config.dart';
 import 'package:anthology/Pages/Home/default_home_config.dart';
 import 'package:anthology/Pages/navbar_page_config.dart';
@@ -35,12 +39,13 @@ class _RailPage extends NavBarPageConfig {
       );
 }
 
-/// Two pages on the rail and one that only a page links to.
+/// Two pages on the rail and two that only a page links to, one of which says where it belongs.
 class _Screens extends ScreenConfigurations {
   @override
   List<StatefulBranchInfoProvider> getAllPagesConfigs() => [
     ...getNavRailPagesConfig(),
     const SimplePageConfig('/detail'),
+    const SimplePageConfig('/images', railRoute: '/ai'),
   ];
   @override
   List<StatefulBranchInfoProvider> getErrorPagesConfig() => [
@@ -153,6 +158,24 @@ void main() {
     await _pumpFrame(tester, first: 2);
     expect(find.text('page /detail'), findsOneWidget);
     expect(_rail(tester).selectedIndex, isNull);
+  });
+
+  testWidgets('a page that names its rail page marks that entry', (
+    tester,
+  ) async {
+    final router = await _pumpFrame(tester);
+    expect(_rail(tester).selectedIndex, 0);
+    router.go('/images');
+    await tester.pumpAndSettle();
+    expect(_rail(tester).selectedIndex, 1);
+
+    // Opened first on a phone, whose bar has to mark one.
+    await _pumpFrame(tester, size: const Size(400, 800), first: 3);
+    expect(find.text('page /images'), findsOneWidget);
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      1,
+    );
   });
 
   testWidgets('the rail fits a low window, its actions in reach', (

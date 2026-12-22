@@ -189,17 +189,21 @@
   "@entryRedirectText": {
     "description": "Text of the cell button that opens a blog post."
   },
-  "blogEntriesOverviewLink": "Go to the overview of all blog entries",
+  "blogEntriesOverviewLink": "Overview of all posts",
   "@blogEntriesOverviewLink": {
     "description": "Landing-page link to the blog-post overview. Replaces a hard-coded de/en ternary that silently served English to a third locale."
   },
-  "visitBlogEntry": "Visit blog entry",
+  "visitBlogEntry": "Read the post",
   "@visitBlogEntry": {
     "description": "Headline of a landing-page entry."
   },
-  "playgroundDescription": "Visit my code repo",
-  "@playgroundDescription": {
-    "description": "Description under a landing-page entry's source-repository link."
+  "blogEntriesHeading": "From the blog",
+  "@blogEntriesHeading": {
+    "description": "The heading over the blog's entries."
+  },
+  "sourceCode": "Source code",
+  "@sourceCode": {
+    "description": "A post's button to its repository."
   },
   "copyright": "Copyright © {years} Jonas Heinle. \nAll rights reserved.",
   "@copyright": {
