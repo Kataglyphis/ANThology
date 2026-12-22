@@ -57,6 +57,8 @@ class _BackToTopState extends State<BackToTop> {
     final String label =
         AnthologyLocalizations.of(context)?.backToTop ?? 'Back to top';
     return Stack(
+      // The child keeps the constraints it was given: a short or narrow page does not shrink to its content.
+      fit: StackFit.passthrough,
       children: <Widget>[
         NotificationListener<ScrollNotification>(
           onNotification: _onScroll,
