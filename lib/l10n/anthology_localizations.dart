@@ -134,6 +134,12 @@ abstract class AnthologyLocalizations {
   /// **'Toggle language'**
   String get toogleLanguage;
 
+  /// Label of the app bar's link to the app's documentation site.
+  ///
+  /// In en, this message translates to:
+  /// **'Documentation'**
+  String get documentation;
+
   /// Label of the Material 3 seed-colour picker.
   ///
   /// In en, this message translates to:

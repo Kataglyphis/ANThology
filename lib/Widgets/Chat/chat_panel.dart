@@ -16,6 +16,8 @@ class ChatPanel extends StatelessWidget {
     required this.onSend,
     this.onStop,
     this.busy = false,
+    this.start,
+    this.closed,
   });
 
   final List<ChatEntry> messages;
@@ -23,12 +25,81 @@ class ChatPanel extends StatelessWidget {
   final VoidCallback? onStop;
   final bool busy;
 
+  /// What stands in the conversation's place until its first message: a model to load, questions to try.
+  final Widget? start;
+
+  /// Why nobody can answer yet; the field is then closed and shows it.
+  final String? closed;
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget? first =
+        messages.every((ChatEntry entry) => entry.role == ChatRole.system)
+        ? start
+        : null;
+    return ChatFrame(
+      onSend: onSend,
+      onStop: onStop,
+      busy: busy,
+      closed: closed,
+      child: first == null
+          ? ChatMessageList(messages: messages)
+          : ChatStart(child: first),
+    );
+  }
+}
+
+/// The message field with [child] above it: a conversation, an agent's run or a [ChatStart].
+class ChatFrame extends StatelessWidget {
+  const ChatFrame({
+    super.key,
+    required this.child,
+    required this.onSend,
+    this.onStop,
+    this.busy = false,
+    this.closed,
+  });
+
+  final Widget child;
+  final ValueChanged<String> onSend;
+  final VoidCallback? onStop;
+  final bool busy;
+
+  /// Why nobody can answer yet; the field is then closed and shows it.
+  final String? closed;
+
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      Expanded(child: ChatMessageList(messages: messages)),
+      Expanded(child: child),
       const Divider(height: 1),
-      ChatInput(onSend: onSend, onStop: onStop, busy: busy),
+      ChatInput(onSend: onSend, onStop: onStop, busy: busy, closed: closed),
     ],
+  );
+}
+
+/// [child] in the middle of a [ChatFrame] before its first message, no wider than reads well and scrolling when it is
+/// taller.
+class ChatStart extends StatelessWidget {
+  const ChatStart({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => SingleChildScrollView(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: constraints.maxHeight),
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: child,
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 }

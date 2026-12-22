@@ -27,6 +27,9 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
   String get toogleLanguage => 'Wechsel Sprache';
 
   @override
+  String get documentation => 'Dokumentation';
+
+  @override
   String get selectSeedColor => 'Wähle eine Startfarbe';
 
   @override

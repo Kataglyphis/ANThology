@@ -20,6 +20,10 @@
   "@toogleLanguage": {
     "description": "Tooltip on the locale picker."
   },
+  "documentation": "Documentation",
+  "@documentation": {
+    "description": "Label of the app bar's link to the app's documentation site."
+  },
   "selectSeedColor": "Select a seed color",
   "@selectSeedColor": {
     "description": "Label of the Material 3 seed-colour picker."

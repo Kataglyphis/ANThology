@@ -223,4 +223,43 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('the start fills an empty conversation until its first message', (
+    tester,
+  ) async {
+    Widget panel(List<ChatEntry> messages) => _app(
+      ChatPanel(
+        messages: messages,
+        onSend: (_) {},
+        start: const Text('Load a model'),
+      ),
+    );
+    const system = ChatEntry(role: ChatRole.system, text: 'prompt');
+    await tester.pumpWidget(panel(const [system]));
+    expect(find.text('Load a model'), findsOneWidget);
+    await tester.pumpWidget(
+      panel(const [system, ChatEntry(role: ChatRole.user, text: 'Hello')]),
+    );
+    expect(find.text('Load a model'), findsNothing);
+    expect(find.text('Hello'), findsOneWidget);
+  });
+
+  testWidgets('a closed field says why and takes no text', (tester) async {
+    final List<String> sent = [];
+    await tester.pumpWidget(
+      _app(
+        ChatPanel(
+          messages: const [],
+          onSend: sent.add,
+          closed: 'Load a model first.',
+        ),
+      ),
+    );
+    expect(find.text('Load a model first.'), findsOneWidget);
+    expect(find.text('Message'), findsNothing);
+    expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pump();
+    expect(sent, isEmpty);
+  });
 }

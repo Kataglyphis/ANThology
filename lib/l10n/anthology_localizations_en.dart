@@ -26,6 +26,9 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String get toogleLanguage => 'Toggle language';
 
   @override
+  String get documentation => 'Documentation';
+
+  @override
   String get selectSeedColor => 'Select a seed color';
 
   @override

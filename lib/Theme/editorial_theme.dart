@@ -4,9 +4,17 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Flat surfaces with hairline outlines, tighter display type, one corner radius throughout and touch-sized buttons.
 ThemeData editorialTheme(Brightness brightness, Color seed, String fontFamily) {
-  final ColorScheme scheme = ColorScheme.fromSeed(
+  final ColorScheme seeded = ColorScheme.fromSeed(
     seedColor: seed,
     brightness: brightness,
+  );
+  // A tint instead of Material's solid red: an error says what to do next, it does not shout.
+  final ColorScheme scheme = seeded.copyWith(
+    errorContainer: Color.alphaBlend(
+      seeded.error.withValues(alpha: 0.14),
+      seeded.surface,
+    ),
+    onErrorContainer: seeded.onSurface,
   );
   final ThemeData base = ThemeData(
     useMaterial3: true,

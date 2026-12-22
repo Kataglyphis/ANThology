@@ -142,4 +142,21 @@ void main() {
     expect(find.text('child'), findsOneWidget);
     expect(find.byType(Icon), findsNothing);
   });
+
+  testWidgets('a notice keeps the technical detail small, below the message', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(
+        StatusNotice.error('No camera answers.', detail: 'ENODEV /dev/video0'),
+      ),
+    );
+    final Finder message = find.text('No camera answers.');
+    final Finder detail = find.text('ENODEV /dev/video0');
+    expect(
+      tester.getTopLeft(detail).dy,
+      greaterThan(tester.getTopLeft(message).dy),
+    );
+    expect(tester.widget<Text>(detail).style?.fontSize, 12);
+  });
 }

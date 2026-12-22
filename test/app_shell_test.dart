@@ -127,9 +127,11 @@ KataglyphisAppShell<(AppSettings, UserSettings)> _shell(
   List<Locale> preferredLocales = const <Locale>[],
   AppShellThemeBuilder? themeBuilder,
   AppShellOverlayBuilder? overlayBuilder,
+  ThemeMode initialThemeMode = ThemeMode.dark,
 }) {
   return KataglyphisAppShell<(AppSettings, UserSettings)>(
     loadBootstrapData: load,
+    initialThemeMode: initialThemeMode,
     themeBuilder: themeBuilder,
     overlayBuilder: overlayBuilder,
     fallbackLocales: fallbackLocales,
@@ -289,6 +291,29 @@ void main() {
     expect(calls.first.$3, kAppShellFontFamily);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets(
+    'on ThemeMode.system the shell answers for a system that switches',
+    (WidgetTester tester) async {
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      late KataglyphisAppShellRuntime runtime;
+      await tester.pumpWidget(
+        _shell(
+          () async =>
+              (_appSettings(supportedLocales: <String>['en']), _userSettings()),
+          onRuntime: (KataglyphisAppShellRuntime next) => runtime = next,
+          initialThemeMode: ThemeMode.system,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(runtime.useLightMode, isFalse);
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+      await tester.pumpAndSettle();
+      expect(runtime.useLightMode, isTrue);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 
   testWidgets('an overlayBuilder wraps every page and gets the router', (
     WidgetTester tester,

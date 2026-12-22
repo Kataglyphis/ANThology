@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:anthology/Widgets/Chat/agent_run_view.dart';
+import 'package:anthology/Widgets/Chat/chat_panel.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:anthology/material_compatibility.dart';
 import 'package:anthology_test_support/fake_agent_session.dart';
@@ -198,6 +199,28 @@ void main() {
     expect(find.text('Abgelehnt'), findsOne, reason: 'an unanswered call');
     expect(find.text('Erlauben'), findsNothing);
     expect(find.text('Stopp'), findsNothing);
+  });
+
+  testWidgets('in a chat\'s frame the field stops the run, once', (
+    tester,
+  ) async {
+    final session = FakeAgentSession(script: sampleAgentTurn());
+    await tester.pumpWidget(
+      _app(
+        ChatFrame(
+          onSend: (_) {},
+          onStop: session.stop,
+          busy: true,
+          child: AgentRunView(session: session, stopInList: false),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Stop'), findsNothing, reason: 'one Stop is enough');
+    await tester.tap(find.byTooltip('Stop'));
+    await tester.pump();
+    expect(session.stops, 1);
+    expect(find.text('Stopped'), findsOne);
   });
 
   testWidgets('a pending approval reads German', (tester) async {

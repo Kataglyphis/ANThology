@@ -154,38 +154,52 @@ class StatusLine extends StatelessWidget {
   }
 }
 
-/// A boxed status: [lines] on [tone]'s container with an optional [icon]; an error is announced as it appears.
+/// A boxed status: [lines] on [tone]'s container with an optional [icon], and a small [detail] for whoever looks into
+/// it; an error is announced as it appears.
 class StatusNotice extends StatelessWidget {
   const StatusNotice({
     super.key,
     required this.tone,
     required this.lines,
     this.icon,
+    this.detail,
   });
 
   /// One line on the error container, the commonest notice.
-  StatusNotice.error(String message, {Key? key, IconData? icon})
+  StatusNotice.error(String message, {Key? key, IconData? icon, String? detail})
     : this(
         key: key,
         tone: StatusTone.error,
         lines: <String>[message],
         icon: icon,
+        detail: detail,
       );
 
   final StatusTone tone;
   final List<String> lines;
   final IconData? icon;
 
+  /// The technical side of it, such as an exception's own words.
+  final String? detail;
+
   @override
   Widget build(BuildContext context) {
     final StatusToneColors colors = statusColors(context, tone);
     final TextStyle style = TextStyle(color: colors.onContainer);
+    final String? small = detail;
     final Widget text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       spacing: 4,
       children: <Widget>[
         for (final String line in lines) Text(line, style: style),
+        if (small != null)
+          Text(
+            small,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: colors.onContainer),
+          ),
       ],
     );
     final IconData? glyph = icon;
@@ -198,14 +212,14 @@ class StatusNotice extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(12),
           child: glyph == null
               ? text
               : Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 8,
                   children: <Widget>[
-                    Icon(glyph, size: 20, color: colors.onContainer),
+                    Icon(glyph, size: 20, color: colors.foreground),
                     Expanded(child: text),
                   ],
                 ),
