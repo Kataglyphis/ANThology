@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The landing page's animation is re-encoded to 635 KB (from 934 KB): same size, 151 frames and timing. It loads on a first visit.
+
 ### Added
 
 - `SinglePage` offers `BackToTop` on a long page, as `ContentPage` does.
