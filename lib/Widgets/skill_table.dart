@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:anthology/Widgets/skill_chip.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:anthology/user_settings.dart';
 
@@ -12,6 +13,7 @@ class SkillTable extends StatefulWidget {
     required this.userSettings,
     required this.aboutMeFile,
     this.assetBundle,
+    this.projectsOf,
   });
 
   final UserSettings userSettings;
@@ -20,6 +22,9 @@ class SkillTable extends StatefulWidget {
   /// Bundle the skills JSON is read from; defaults to [rootBundle], injectable for test fixtures.
   final AssetBundle? assetBundle;
 
+  /// The projects behind a skill, by its text in the JSON; their skills open a card with links to them.
+  final List<SkillProject> Function(String skill)? projectsOf;
+
   @override
   State<SkillTable> createState() => _SkillTableState();
 }
@@ -27,6 +32,13 @@ class SkillTable extends StatefulWidget {
 class _SkillTableState extends State<SkillTable> {
   late Future<(List<String>, List<List<dynamic>>)> _skillTableJson;
   String _query = '';
+  MenuController? _openCard;
+
+  // The mouse can reach the next skill before the last card's closing delay is over.
+  void _closeOthers(MenuController card) {
+    if (_openCard != card) _openCard?.close();
+    _openCard = card;
+  }
 
   /// The groups the search leaves: a heading that matches keeps its whole group, otherwise only matching skills stay.
   List<(String, List<dynamic>)> _shown(
@@ -129,21 +141,31 @@ class _SkillTableState extends State<SkillTable> {
   }
 
   Widget _skills(BuildContext context, List<dynamic> skills) {
-    final ThemeData theme = Theme.of(context);
+    final List<(String, List<SkillProject>)> chips =
+        <(String, List<SkillProject>)>[
+          for (final dynamic skill in skills)
+            (
+              '$skill',
+              widget.projectsOf?.call('$skill') ?? const <SkillProject>[],
+            ),
+        ];
+    // Where fingers tap, a group with links gives every skill a finger's height, so its rows stay even.
+    final bool tall =
+        Theme.of(context).materialTapTargetSize ==
+            MaterialTapTargetSize.padded &&
+        chips.any(((String, List<SkillProject>) chip) => chip.$2.isNotEmpty);
     return Wrap(
+      // Typing starts the tags afresh: one replaced under the mouse would never hear that it left.
+      key: ValueKey<String>(_query),
       spacing: 8,
-      runSpacing: 8,
+      runSpacing: tall ? 0 : 8,
       children: <Widget>[
-        for (final dynamic skill in skills)
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              child: Text('$skill', style: theme.textTheme.bodyMedium),
-            ),
+        for (final (String skill, List<SkillProject> projects) in chips)
+          SkillChip(
+            skill,
+            projects: projects,
+            minHeight: tall ? kMinInteractiveDimension : 0,
+            onOpened: _closeOthers,
           ),
       ],
     );

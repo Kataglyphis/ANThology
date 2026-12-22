@@ -277,6 +277,22 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   String get searchNothing => 'Nothing matches.';
 
   @override
+  String skillProjectsWith(String skill) {
+    return 'Projects with $skill';
+  }
+
+  @override
+  String skillProjects(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projects',
+      one: '1 project',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get searchSkills => 'Search the skills';
 
   @override
