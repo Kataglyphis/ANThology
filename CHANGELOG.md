@@ -55,6 +55,9 @@
 
 ### Fixed
 
+- `LandingPageEntry` lays out again: its file row is measured for its width, which the row's new type icon made
+  impossible; `FileTile(typeIcon: false)` is the measurable row. The copy buttons take 48 px taps, as the tap-target
+  guideline asks.
 - `BackToTop` hands its child the constraints it was given, so a page whose content is narrow no longer shrinks to it.
 - The footer's "external links" heading wraps instead of overflowing a phone at large text, and `registerAppLayoutTests` now scrolls each page to its end, so the footer and everything else below the fold are laid out at every size it checks.
 - `KataglyphisAppShell` builds its themes again only when the builder, seed colour or font changes. A theme with

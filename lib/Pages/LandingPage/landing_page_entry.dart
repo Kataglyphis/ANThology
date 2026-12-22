@@ -95,6 +95,7 @@ class LandingPageEntryState extends State<LandingPageEntry> {
       rowDivider,
       IntrinsicWidth(
         child: FileTile(
+          typeIcon: false,
           currentDocument: File(
             title: widget.fileTitle,
             additionalInfo: widget.fileAdditionalInfo,

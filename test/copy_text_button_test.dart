@@ -48,4 +48,23 @@ void main() {
     expect(find.byIcon(Icons.content_copy), findsOneWidget);
     expect(find.byTooltip('Copy the address'), findsOneWidget);
   });
+
+  testWidgets('is large enough to tap', (WidgetTester tester) async {
+    final SemanticsHandle handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: CopyTextButton(
+              text: 'hello@example.org',
+              tooltip: 'Copy the address',
+              copiedTooltip: 'Copied',
+            ),
+          ),
+        ),
+      ),
+    );
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    handle.dispose();
+  });
 }

@@ -56,7 +56,6 @@ class _CopyTextButtonState extends State<CopyTextButton> {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    visualDensity: VisualDensity.compact,
     iconSize: 18,
     tooltip: _copied ? widget.copiedTooltip : widget.tooltip,
     onPressed: _copy,
