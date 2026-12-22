@@ -4,6 +4,7 @@
 
 ### Added
 
+- `SinglePage` offers `BackToTop` on a long page, as `ContentPage` does.
 - `FeaturedQuote` (`lib/Media/featured_quote.dart`): a card with one quote for the day, the same for every visitor, with buttons for another one and to copy it. `AnthologyTable` takes a `header` between its heading and search, and a `CsvDataList` builds one from its rows with `buildHeader`.
 - `SkillTable` gets a search field: a group whose heading matches stays whole, otherwise only its matching skills stay, and a group without one goes.
 - `AnthologyTable` gets a search field when its list is longer than one page: a row stays when every word typed appears in one of its cells, and "Nothing matches." stands in for an empty result. The quotes, books, films and games lists become searchable.
@@ -55,6 +56,10 @@
 
 ### Fixed
 
+- `LandingPageEntry` lays out again: its file row is measured for its width, which the row's new type icon made
+  impossible; `FileTile(typeIcon: false)` is the measurable row. The copy buttons take 48 px taps, as the tap-target
+  guideline asks.
+- `BackToTop` hands its child the constraints it was given, so a page whose content is narrow no longer shrinks to it.
 - The footer's "external links" heading wraps instead of overflowing a phone at large text, and `registerAppLayoutTests` now scrolls each page to its end, so the footer and everything else below the fold are laid out at every size it checks.
 - `KataglyphisAppShell` builds its themes again only when the builder, seed colour or font changes. A theme with
   closures in it (as `editorialTheme` has) never equals a fresh copy of itself, so each crossing of a layout

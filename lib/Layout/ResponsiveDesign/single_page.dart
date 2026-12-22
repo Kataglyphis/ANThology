@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Decoration/col_divider.dart';
 import 'package:anthology/Layout/Widgets/Scrolling/first_component_list.dart';
 import 'package:anthology/Pages/Footer/footer.dart';
+import 'package:anthology/Widgets/Scroll/back_to_top.dart';
 import 'package:anthology/app_attributes.dart';
 
 class SinglePage extends StatefulWidget {
@@ -30,19 +31,21 @@ class SinglePageState extends State<SinglePage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          child: FirstComponentList(
-            showSecondList: false,
-            childWidgetsLeftPage:
-                [...widget.children] +
-                [
-                  colDivider,
-                  if (!widget.showMediumSizeLayout &&
-                      !widget.showLargeSizeLayout &&
-                      !widget.appAttributes.appSettings.disableFooter) ...[
-                    widget.footer,
+          child: BackToTop(
+            child: FirstComponentList(
+              showSecondList: false,
+              childWidgetsLeftPage:
+                  [...widget.children] +
+                  [
+                    colDivider,
+                    if (!widget.showMediumSizeLayout &&
+                        !widget.showLargeSizeLayout &&
+                        !widget.appAttributes.appSettings.disableFooter) ...[
+                      widget.footer,
+                    ],
                   ],
-                ],
-            childWidgetsRightPage: const [],
+              childWidgetsRightPage: const [],
+            ),
           ),
         ),
       ],
