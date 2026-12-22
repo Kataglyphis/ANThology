@@ -1,12 +1,6 @@
+# The family's Dart analyzer config, read from the hub pin: third_party/ANTfrastructure/shared/config/README.md
+include: third_party/ANTfrastructure/shared/config/analysis_options.yaml
+
 analyzer:
   exclude:
-    - build/**
-    - android/**
-    - ios/**
-    - web/**
-    - windows/**
-    - macos/**
-    - linux/**
-include: package:flutter_lints/flutter.yaml
-
-# See https://dart.dev/guides/language/analysis-options
+    - "third_party/**"

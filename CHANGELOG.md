@@ -42,6 +42,7 @@
 
 ### Changed
 
+- `analysis_options.yaml` includes the hub's shared Dart analyzer config instead of spelling the same rules out.
 - The AI and rendering blog posts write their demo formulas in plain characters (∑, ±, √, ², ≤) instead of LaTeX, which showed as raw text: no math package to download.
 - `SizedAssetImage` holds an animated GIF or WebP on its first frame when the system asks for reduced motion (`MediaQuery.disableAnimations`): the home cards, the blog overview and the 404 page stop moving for those visitors.
 - The 404 page's picture is dimmed to 80 % in the dark theme, so its white ground no longer glares on the dark page.
