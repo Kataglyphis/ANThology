@@ -4,6 +4,9 @@
 
 ### Changed
 
+- The generated localizations are the ones Flutter 3.50.2 writes: `localizationsDelegates` holds `material_ui`'s
+  `GlobalMaterialLocalizations.delegates`. Before, `flutter pub get` on the next CI image changed the tracked file, and the
+  image's acceptance refuses a consumer that changes its own sources.
 - The landing page's animation is re-encoded to 635 KB (from 934 KB): same size, 151 frames and timing. It loads on a first visit.
 - The navigation rail names each page under its icon on tablets and small windows, where a tooltip was the only name. A page
   that is not on the rail keeps the entry it was opened from; it used to mark the first one. In a low window the pages
