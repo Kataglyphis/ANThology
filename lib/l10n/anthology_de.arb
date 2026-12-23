@@ -102,5 +102,6 @@
   "paletteOpenProfile": "{name} öffnen",
   "paletteLightMode": "Zum hellen Design wechseln",
   "paletteDarkMode": "Zum dunklen Design wechseln",
-  "paletteLanguage": "Sprache"
+  "paletteLanguage": "Sprache",
+  "playFilm": "Film abspielen: {title}"
 }

@@ -25,6 +25,8 @@
 
 ### Added
 
+- A Markdown page plays films: a still picture inside a link to a bundled `.mp4` or `.webm` gets a play button. On the web the film plays in the page, in the browser's own player and silent at first, and nothing
+  of it loads before the press; elsewhere it opens in the system's player (`FilmPlayer`).
 - `SkillTable` links skills to projects: with `projectsOf`, a skill that has some becomes a button for a small card
   (`SkillChip`, `SkillProject`) with a picture, name and description of each. The card opens under a resting mouse, on
   a tap and from the keyboard, and one click opens the project. Without `projectsOf` the table is unchanged.

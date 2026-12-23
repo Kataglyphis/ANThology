@@ -718,6 +718,12 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get paletteLanguage;
+
+  /// Screen reader label of the button on a film's still picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Play film: {title}'**
+  String playFilm(String title);
 }
 
 class _AnthologyLocalizationsDelegate

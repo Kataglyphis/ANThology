@@ -20,6 +20,11 @@ final RegExp _fence = RegExp(
 
 final RegExp _imageDestination = RegExp(r'(!\[[^\]]*\]\()([^)\s]+)');
 
+// A still that links to a film: any other Markdown reader shows the picture and opens the film.
+final RegExp _linkedFilm = RegExp(
+  r'\[(!\[[^\]]*\]\([^)\s]+)\)\]\(([^)\s]+\.(?:mp4|webm))\)',
+);
+
 /// [markdown] without its HTML comments; fenced code keeps them.
 String withoutHtmlComments(String markdown) =>
     markdown.replaceAllMapped(_fenceOrComment, (Match m) => m[1] ?? '');
@@ -52,15 +57,22 @@ String? resolveMarkdownImage(
   return null;
 }
 
-/// [markdown] with each image destination [resolve] maps replaced by its result; fenced code is kept as written.
+/// [markdown] with each image destination [resolve] maps replaced by its result, and each linked film as its still's title; fenced code is kept as written.
 String withResolvedImages(
   String markdown,
   String? Function(String src) resolve,
 ) {
-  String rewrite(String text) => text.replaceAllMapped(
-    _imageDestination,
-    (Match m) => '${m[1]}${resolve(m[2]!) ?? m[2]}',
-  );
+  String rewrite(String text) => text
+      .replaceAllMapped(_linkedFilm, (Match m) {
+        if (m[2]!.contains('://')) return m[0]!;
+        final String? film = resolve(m[2]!);
+        // A film the bundle lacks leaves its still, not a button that fails.
+        return film == null ? '${m[1]})' : '${m[1]} "$filmTitlePrefix$film")';
+      })
+      .replaceAllMapped(
+        _imageDestination,
+        (Match m) => '${m[1]}${resolve(m[2]!) ?? m[2]}',
+      );
   final StringBuffer out = StringBuffer();
   int last = 0;
   for (final Match fence in _fence.allMatches(markdown)) {
