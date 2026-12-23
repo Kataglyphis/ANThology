@@ -20,6 +20,7 @@
 - `editorialTheme` sets body text and small labels without Material's wide letter spacing.
 - `KataglyphisAppShell` removes the web shell's start screen itself, once it has drawn a page behind it. Apps called
   `dismissBootOverlay()` before `runApp`, which showed an empty white page in between; they drop that call.
+- Escape closes the command palette without an error where it sits above the navigator, as in both apps.
 - Messages in a `ChatMessageList` stand apart, and the visitor's own are in the calmer tone of the chosen buttons.
 
 ### Added
@@ -29,6 +30,8 @@
   a tap and from the keyboard, and one click opens the project. Without `projectsOf` the table is unchanged.
 - `ChatPanel(start: …)` fills an empty conversation, with a model to load or questions to try, and `closed` shuts the field
   with the reason in it: before, a message typed too early was gone without a word.
+- `shared_commands.dart`: the palette commands and texts every app has (footer pages, posts, theme, languages, profiles), from
+  jotrockenmitlocken. `AppSettings.paletteButton` puts a search button into the app bar.
 - `AppSettings.docsUrl` puts a "Documentation" button into the app bar, the way back from an app to its docs site.
 - `AboutMeLayout`: the portrait and the contact beside an app's facts, so both apps lay out their about-me page once.
 - `DetailsTile`: an `ExpansionTile` that scrolls the page to what it opened. It can also start open, and open it

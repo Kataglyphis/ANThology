@@ -343,4 +343,26 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
 
   @override
   String get sortByTitle => 'A–Z';
+
+  @override
+  String get paletteHint => 'Zu einer Seite springen oder ein Profil öffnen';
+
+  @override
+  String paletteNoMatch(String query) {
+    return 'Nichts passt zu „$query“.';
+  }
+
+  @override
+  String paletteOpenProfile(String name) {
+    return '$name öffnen';
+  }
+
+  @override
+  String get paletteLightMode => 'Zum hellen Design wechseln';
+
+  @override
+  String get paletteDarkMode => 'Zum dunklen Design wechseln';
+
+  @override
+  String get paletteLanguage => 'Sprache';
 }

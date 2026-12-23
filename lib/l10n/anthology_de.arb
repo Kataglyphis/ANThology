@@ -96,5 +96,11 @@
   "backToTop": "Nach oben",
   "dataListLoadError": "Diese Liste ließ sich nicht laden. Bitte versuche es später noch einmal.",
   "sortNewest": "Neueste zuerst",
-  "sortByTitle": "A–Z"
+  "sortByTitle": "A–Z",
+  "paletteHint": "Zu einer Seite springen oder ein Profil öffnen",
+  "paletteNoMatch": "Nichts passt zu „{query}“.",
+  "paletteOpenProfile": "{name} öffnen",
+  "paletteLightMode": "Zum hellen Design wechseln",
+  "paletteDarkMode": "Zum dunklen Design wechseln",
+  "paletteLanguage": "Sprache"
 }

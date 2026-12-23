@@ -465,5 +465,37 @@
   "sortByTitle": "A–Z",
   "@sortByTitle": {
     "description": "An order for the blog overview's posts."
+  },
+  "paletteHint": "Go to a page or open a profile",
+  "@paletteHint": {
+    "description": "Hint of the command palette's search field, and the tooltip of the button that opens it."
+  },
+  "paletteNoMatch": "Nothing matches “{query}”.",
+  "@paletteNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "paletteOpenProfile": "Open {name}",
+  "@paletteOpenProfile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paletteLightMode": "Switch to light mode",
+  "@paletteLightMode": {
+    "description": "Palette command that turns the light theme on."
+  },
+  "paletteDarkMode": "Switch to dark mode",
+  "@paletteDarkMode": {
+    "description": "Palette command that turns the dark theme on."
+  },
+  "paletteLanguage": "Language",
+  "@paletteLanguage": {
+    "description": "Second line under a palette command that switches to the named language."
   }
 }
