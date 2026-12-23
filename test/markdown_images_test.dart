@@ -66,6 +66,24 @@ void main() {
       );
     });
 
+    test('a still that links to a bundled film carries the film', () {
+      String? films(String src) =>
+          <String, String>{'a.png': 'A.png', 'a.mp4': 'A.mp4'}[src];
+      expect(
+        withResolvedImages('[![x](a.png)](a.mp4)', films),
+        '![x](A.png "film:A.mp4")',
+      );
+      expect(withResolvedImages('[![x](a.png)](b.mp4)', films), '![x](A.png)');
+      expect(
+        withResolvedImages('[![x](a.png)](https://example.org/a.mp4)', films),
+        '[![x](A.png)](https://example.org/a.mp4)',
+      );
+      expect(
+        withResolvedImages('```\n[![x](a.png)](a.mp4)\n```', films),
+        '```\n[![x](a.png)](a.mp4)\n```',
+      );
+    });
+
     test('leaves links and fenced code as written', () {
       const String fenced = '```md\n![x](a.png)\n```';
       expect(

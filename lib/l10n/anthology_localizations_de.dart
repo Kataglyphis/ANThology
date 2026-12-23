@@ -365,4 +365,9 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
 
   @override
   String get paletteLanguage => 'Sprache';
+
+  @override
+  String playFilm(String title) {
+    return 'Film abspielen: $title';
+  }
 }

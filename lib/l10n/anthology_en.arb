@@ -497,5 +497,14 @@
   "paletteLanguage": "Language",
   "@paletteLanguage": {
     "description": "Second line under a palette command that switches to the named language."
+  },
+  "playFilm": "Play film: {title}",
+  "@playFilm": {
+    "description": "Screen reader label of the button on a film's still picture.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   }
 }

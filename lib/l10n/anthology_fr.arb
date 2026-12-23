@@ -102,5 +102,6 @@
   "paletteOpenProfile": "Ouvrir {name}",
   "paletteLightMode": "Passer au thème clair",
   "paletteDarkMode": "Passer au thème sombre",
-  "paletteLanguage": "Langue"
+  "paletteLanguage": "Langue",
+  "playFilm": "Lire le film : {title}"
 }

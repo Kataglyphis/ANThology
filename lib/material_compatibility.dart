@@ -1,3 +1,4 @@
+import 'package:anthology/Media/Film/film_player.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +26,18 @@ MarkdownConfig anthologyMarkdownConfig({
   ],
 );
 
+/// Marks an image title that holds the asset key of the film behind the image.
+const String filmTitlePrefix = 'film:';
+
 Widget _markdownImage(String url, Map<String, String> attributes) {
+  final title = attributes['title'] ?? '';
+  if (title.startsWith(filmTitlePrefix)) {
+    return FilmPlayer(
+      film: title.substring(filmTitlePrefix.length),
+      still: url,
+      title: attributes['alt'] ?? '',
+    );
+  }
   final width = double.tryParse(attributes['width'] ?? '');
   final height = double.tryParse(attributes['height'] ?? '');
   final image = url.startsWith('http')
