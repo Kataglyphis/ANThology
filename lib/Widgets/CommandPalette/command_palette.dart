@@ -146,7 +146,18 @@ class _CommandPaletteState extends State<CommandPalette> {
           Positioned.fill(
             child: Overlay.wrap(
               clipBehavior: Clip.none,
-              child: Builder(builder: _buildPalette),
+              // Above the navigator no route answers the field's own Escape, and an unanswered one throws.
+              child: Actions(
+                actions: <Type, Action<Intent>>{
+                  DismissIntent: CallbackAction<DismissIntent>(
+                    onInvoke: (_) {
+                      if (_isOpen) _close();
+                      return null;
+                    },
+                  ),
+                },
+                child: Builder(builder: _buildPalette),
+              ),
             ),
           ),
       ],

@@ -40,6 +40,28 @@ void main() {
       expect(filterCommands(cmds, 'bü').first.title, 'Bücher');
     });
 
+    testWidgets('Escape closes it above the navigator, where apps put it', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (_, Widget? child) => CommandPalette(
+            commands: (_) => all,
+            texts: (_) => PaletteTexts(hint: 'Go to', noMatch: (q) => q),
+            child: child!,
+          ),
+          home: const Text('page'),
+        ),
+      );
+      CommandPalette.open(tester.element(find.text('page')));
+      await tester.pumpAndSettle();
+      expect(find.text('Go to'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Go to'), findsNothing);
+    });
+
     testWidgets('Ctrl+K opens it, typing filters, Enter runs, Escape closes', (
       WidgetTester tester,
     ) async {

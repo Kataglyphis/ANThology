@@ -682,6 +682,42 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'A–Z'**
   String get sortByTitle;
+
+  /// Hint of the command palette's search field, and the tooltip of the button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a page or open a profile'**
+  String get paletteHint;
+
+  /// No description provided for @paletteNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches “{query}”.'**
+  String paletteNoMatch(String query);
+
+  /// No description provided for @paletteOpenProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String paletteOpenProfile(String name);
+
+  /// Palette command that turns the light theme on.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to light mode'**
+  String get paletteLightMode;
+
+  /// Palette command that turns the dark theme on.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to dark mode'**
+  String get paletteDarkMode;
+
+  /// Second line under a palette command that switches to the named language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get paletteLanguage;
 }
 
 class _AnthologyLocalizationsDelegate

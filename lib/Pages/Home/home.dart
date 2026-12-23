@@ -9,10 +9,12 @@ import 'package:anthology/Pages/Home/Widgets/brightness_button.dart';
 import 'package:anthology/Pages/Home/Widgets/color_seed_button.dart';
 import 'package:anthology/Pages/Home/Widgets/docs_button.dart';
 import 'package:anthology/Pages/Home/Widgets/language_button.dart';
+import 'package:anthology/Pages/Home/Widgets/palette_button.dart';
 import 'package:anthology/Pages/Home/Widgets/trailing_actions.dart';
 
 import 'package:anthology/Routing/navigation_bars.dart';
 import 'package:anthology/Routing/screen_configurations.dart';
+import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:anthology/app_attributes.dart';
 
 class Home extends StatefulWidget {
@@ -74,13 +76,19 @@ class HomeState extends State<Home> {
         !widget.appAttributes.showMediumSizeLayout &&
         !widget.appAttributes.showLargeSizeLayout;
     final String? docsUrl = widget.appAttributes.appSettings.docsUrl;
+    final bool palette =
+        widget.appAttributes.appSettings.paletteButton &&
+        CommandPalette.isAvailable(context);
     return AppBar(
       title: (currentLocale == const Locale('de'))
           ? Text(widget.appAttributes.appSettings.appNameDe)
           : Text(widget.appAttributes.appSettings.appNameEn),
       actionsPadding: const EdgeInsets.only(right: 8),
       actions: [
-        if (docsUrl != null) DocsButton(url: docsUrl, compact: phone),
+        if (palette) const PaletteButton(),
+        // A phone's bar has no room for both beside the app's name; the palette lists the documentation.
+        if (docsUrl != null && !(phone && palette))
+          DocsButton(url: docsUrl, compact: phone),
         // The rail has these beside the pages.
         if (phone) ...[
           if (buttonNames.language != null &&
