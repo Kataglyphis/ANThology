@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:material_ui/material_ui.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
@@ -70,7 +71,7 @@ class _SkillTableState extends State<SkillTable> {
             hintText: l10n?.searchSkills ?? 'Search the skills',
             filled: true,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: kataglyphisCorners,
               borderSide: BorderSide.none,
             ),
           ),

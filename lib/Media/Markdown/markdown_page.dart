@@ -1,4 +1,5 @@
 import 'dart:developer' as developer;
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:anthology/material_compatibility.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
@@ -197,7 +198,7 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
             ? PreConfig.darkConfig.copy(
                 decoration: const BoxDecoration(
                   color: Color(0xff2b2b2b),
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
+                  borderRadius: kataglyphisCorners,
                 ),
                 wrapper: wrapper,
               )

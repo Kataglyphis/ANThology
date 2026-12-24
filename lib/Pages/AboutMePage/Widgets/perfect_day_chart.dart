@@ -52,7 +52,7 @@ class PerfectDay extends StatelessWidget {
                           color: theme.colorScheme.primary,
                           borderRadius:
                               const BorderRadiusDirectional.horizontal(
-                                end: Radius.circular(4),
+                                end: Radius.zero,
                               ),
                         ),
                       ),

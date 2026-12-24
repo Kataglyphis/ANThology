@@ -1,4 +1,5 @@
 import 'package:anthology/Media/Image/sized_asset_image.dart';
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -31,14 +32,14 @@ class DataPageEntry extends StatelessWidget {
     final ColorScheme scheme = theme.colorScheme;
     return MergeSemantics(
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: kataglyphisCorners,
         onTap: () => context.go(routerPath),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Row(
             children: <Widget>[
               ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: kataglyphisCorners,
                 child: SizedBox(
                   width: 96,
                   height: 128,

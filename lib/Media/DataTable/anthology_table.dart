@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:anthology/Media/DataTable/datacell_content_strategies.dart';
@@ -246,7 +247,7 @@ class AnthologyTableState<T extends TableData>
             hintText: l10n?.searchList ?? 'Search the list',
             filled: true,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: kataglyphisCorners,
               borderSide: BorderSide.none,
             ),
           ),

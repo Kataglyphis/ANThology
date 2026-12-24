@@ -1,3 +1,4 @@
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Media/Download/download_button.dart';
 import 'package:anthology/Media/Files/file.dart';
@@ -38,10 +39,18 @@ class FileTile extends StatelessWidget {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(vertical: 8),
       leading: withIcon
-          ? CircleAvatar(
-              backgroundColor: theme.colorScheme.secondaryContainer,
-              foregroundColor: theme.colorScheme.onSecondaryContainer,
-              child: Icon(fileTypeIcon(path), size: 22),
+          ? Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: theme.colorScheme.secondaryContainer,
+                borderRadius: kataglyphisCorners,
+              ),
+              child: Icon(
+                fileTypeIcon(path),
+                size: 22,
+                color: theme.colorScheme.onSecondaryContainer,
+              ),
             )
           : null,
       title: Text(

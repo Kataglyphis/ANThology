@@ -4,6 +4,9 @@
 
 ### Changed
 
+- `kataglyphisTheme` replaces `editorialTheme`: the brand's own colours, square flat parts and large titles, as on the
+  slides. A test holds the colours to the hub's `brand.css`. Another colour from the shell's menu keeps the shapes. The old
+  name and import still work. `HoverCard` takes a tint under the mouse; it no longer lifts or throws a shadow.
 - The generated localizations are the ones Flutter 3.50.2 writes: `localizationsDelegates` holds `material_ui`'s
   `GlobalMaterialLocalizations.delegates`. Before, `flutter pub get` on the next CI image changed the tracked file, and the
   image's acceptance refuses a consumer that changes its own sources.
