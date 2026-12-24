@@ -63,7 +63,7 @@ abstract class CsvDataListState<T extends TableData, U extends CsvDataList>
     final rawData = await (widget.assetBundle ?? rootBundle).loadString(
       widget.dataFilePath,
     );
-    // csv ^7 uses CsvDecoder/CsvCodec; delimiter auto-detection is built in.
+    // csv uses CsvDecoder/CsvCodec; delimiter auto-detection is built in.
     final List<List<dynamic>> csvListData = const CsvDecoder().convert(rawData);
     Future<(List<T>, List<String>)> finalData = convertRawCSVDataToFinalLayout(
       csvListData,
