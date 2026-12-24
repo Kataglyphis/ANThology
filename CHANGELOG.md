@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `csv` 9: a number that would lose digits stays text. The table's own reader does not convert, so nothing else changes.
 - `kataglyphisTheme` replaces `editorialTheme`: the brand's own colours, square flat parts and large titles, as on the
   slides. A test holds the colours to the hub's `brand.css`. Another colour from the shell's menu keeps the shapes. The old
   name and import still work. `HoverCard` takes a tint under the mouse; it no longer lifts or throws a shadow. The
