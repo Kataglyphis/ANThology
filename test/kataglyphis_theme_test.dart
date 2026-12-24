@@ -3,11 +3,17 @@ library;
 
 import 'dart:io';
 
+import 'package:anthology/Decoration/hover_card.dart';
+import 'package:anthology/Media/Markdown/markdown_page.dart';
+import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:anthology/Theme/kataglyphis_theme.dart';
 import 'package:anthology/Widgets/Status/status_widgets.dart';
 import 'package:anthology/app_shell.dart';
 import 'package:anthology/constants.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,6 +47,15 @@ Map<String, Color> _roles(KataglyphisColors c) => <String, Color>{
 };
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  // The real Roboto: the test font's square glyphs make every title too wide.
+  setUpAll(() async {
+    final FontLoader roboto = FontLoader(kAppShellFontFamily)
+      ..addFont(rootBundle.load('assets/fonts/Roboto/Roboto-Bold.ttf'));
+    await roboto.load();
+  });
+
   test('the colours are the ones in the hub\'s brand.css', () {
     final String css = File(_brandCss).readAsStringSync();
     Color hex(String value) => Color(0xff000000 | int.parse(value, radix: 16));
@@ -142,7 +157,37 @@ void main() {
           expect(fill, isNot(s.surface));
           expect(fill, isNot(s.surfaceContainerLow));
         }
-        expect(s.secondaryContainer, isNot(s.surfaceContainerHighest));
+        expect(
+          <Color>{s.primary, s.secondary, s.tertiary, s.error},
+          hasLength(4),
+          reason: 'a colour that tells two things apart',
+        );
+        expect(
+          <Color>{
+            s.surfaceContainerHigh,
+            s.primaryContainer,
+            s.secondaryContainer,
+            s.tertiaryContainer,
+            s.errorContainer,
+          },
+          hasLength(5),
+          reason: 'a ground that tells two things apart',
+        );
+        for (final Color? track in <Color?>[
+          theme.sliderTheme.inactiveTrackColor,
+          theme.progressIndicatorTheme.linearTrackColor,
+        ]) {
+          for (final Color ground in <Color>[
+            s.surface,
+            s.surfaceContainerLow,
+            s.surfaceContainerHigh,
+          ]) {
+            expect(
+              _contrast(Color.alphaBlend(track!, ground), ground),
+              greaterThan(1.5),
+            );
+          }
+        }
         final InputBorder field = theme.inputDecorationTheme.enabledBorder!;
         final BorderSide button = theme.outlinedButtonTheme.style!.side!
             .resolve(<WidgetState>{})!;
@@ -157,37 +202,178 @@ void main() {
         }
       });
 
-      test('every part is square and lies flat', () {
-        final ThemeData theme = _theme(brightness);
-        final Set<WidgetState> idle = <WidgetState>{};
-        final List<ShapeBorder?> shapes = <ShapeBorder?>[
-          theme.cardTheme.shape,
-          theme.chipTheme.shape,
-          theme.dialogTheme.shape,
-          theme.listTileTheme.shape,
-          theme.popupMenuTheme.shape,
-          theme.snackBarTheme.shape,
-          theme.navigationBarTheme.indicatorShape,
-          theme.navigationRailTheme.indicatorShape,
-          theme.elevatedButtonTheme.style?.shape?.resolve(idle),
-          theme.filledButtonTheme.style?.shape?.resolve(idle),
-          theme.iconButtonTheme.style?.shape?.resolve(idle),
-          theme.outlinedButtonTheme.style?.shape?.resolve(idle),
-          theme.textButtonTheme.style?.shape?.resolve(idle),
-        ];
-        for (final ShapeBorder? shape in shapes) {
+      for (final Color? seed in <Color?>[null, Colors.indigo]) {
+        test('every part is square and lies flat, ${seed ?? 'the brand'}', () {
+          final ThemeData theme = _theme(brightness, seed);
+          final Set<WidgetState> idle = <WidgetState>{};
+          final InputDecorationThemeData field = theme.inputDecorationTheme;
+          final List<ShapeBorder?> shapes = <ShapeBorder?>[
+            theme.cardTheme.shape,
+            theme.chipTheme.shape,
+            theme.dialogTheme.shape,
+            theme.floatingActionButtonTheme.shape,
+            theme.listTileTheme.shape,
+            theme.menuTheme.style?.shape?.resolve(idle),
+            theme.popupMenuTheme.shape,
+            theme.snackBarTheme.shape,
+            theme.navigationBarTheme.indicatorShape,
+            theme.navigationRailTheme.indicatorShape,
+            theme.elevatedButtonTheme.style?.shape?.resolve(idle),
+            theme.filledButtonTheme.style?.shape?.resolve(idle),
+            theme.iconButtonTheme.style?.shape?.resolve(idle),
+            theme.outlinedButtonTheme.style?.shape?.resolve(idle),
+            theme.segmentedButtonTheme.style?.shape?.resolve(idle),
+            theme.textButtonTheme.style?.shape?.resolve(idle),
+          ];
+          for (final ShapeBorder? shape in shapes) {
+            expect(
+              shape,
+              isA<RoundedRectangleBorder>().having(
+                (RoundedRectangleBorder s) => s.borderRadius,
+                'corners',
+                BorderRadius.zero,
+              ),
+            );
+          }
+          for (final InputBorder? border in <InputBorder?>[
+            field.border,
+            field.enabledBorder,
+            field.disabledBorder,
+            field.errorBorder,
+            field.focusedErrorBorder,
+            field.focusedBorder,
+          ]) {
+            expect(
+              border,
+              isA<OutlineInputBorder>().having(
+                (OutlineInputBorder b) => b.borderRadius,
+                'corners',
+                BorderRadius.zero,
+              ),
+            );
+            expect(border!.borderSide.style, BorderStyle.solid);
+          }
           expect(
-            shape,
-            isA<RoundedRectangleBorder>().having(
-              (RoundedRectangleBorder s) => s.borderRadius,
-              'corners',
-              BorderRadius.zero,
-            ),
+            (theme.tooltipTheme.decoration! as BoxDecoration).borderRadius,
+            BorderRadius.zero,
           );
-        }
-        expect(theme.cardTheme.elevation, 0);
-        expect(theme.appBarTheme.elevation, 0);
+          expect(theme.scrollbarTheme.radius, Radius.zero);
+          expect(theme.cardTheme.elevation, 0);
+          expect(theme.appBarTheme.elevation, 0);
+          expect(theme.floatingActionButtonTheme.elevation, 0);
+        });
+      }
+
+      testWidgets('a hovered card takes the tint and stays where it is', (
+        WidgetTester tester,
+      ) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: _theme(brightness),
+            home: const Center(
+              child: HoverCard(child: SizedBox(width: 120, height: 60)),
+            ),
+          ),
+        );
+        AnimatedContainer card() =>
+            tester.widget<AnimatedContainer>(find.byType(AnimatedContainer));
+        BoxDecoration box() => card().decoration! as BoxDecoration;
+        final ColorScheme s = _theme(brightness).colorScheme;
+        expect(box().color, s.surfaceContainerLow);
+        final TestGesture mouse = await tester.createGesture(
+          kind: PointerDeviceKind.mouse,
+        );
+        await mouse.addPointer(location: Offset.zero);
+        addTearDown(mouse.removePointer);
+        await mouse.moveTo(tester.getCenter(find.byType(HoverCard)));
+        await tester.pumpAndSettle();
+        expect(box().color, s.surfaceContainerHighest);
+        expect(box().borderRadius, BorderRadius.zero);
+        expect(box().boxShadow, isNull);
+        expect(card().transform, isNull);
       });
+
+      testWidgets(
+        'a disabled outlined button steps back, a focused one stands out',
+        (WidgetTester tester) async {
+          final ThemeData theme = _theme(brightness);
+          BorderSide side(Set<WidgetState> states) =>
+              theme.outlinedButtonTheme.style!.side!.resolve(states)!;
+          expect(
+            side(<WidgetState>{WidgetState.disabled}).color,
+            theme.colorScheme.outlineVariant,
+          );
+          expect(
+            side(<WidgetState>{WidgetState.focused}).color,
+            theme.colorScheme.primary,
+          );
+        },
+      );
     });
   }
+
+  test('titles are larger than Material\'s, and bold', () {
+    final TextTheme own = _theme(Brightness.light).textTheme;
+    final TextTheme material = Typography.englishLike2021;
+    for (final (TextStyle? mine, TextStyle? theirs)
+        in <(TextStyle?, TextStyle?)>[
+          (own.displayLarge, material.displayLarge),
+          (own.displayMedium, material.displayMedium),
+          (own.displaySmall, material.displaySmall),
+          (own.headlineLarge, material.headlineLarge),
+          (own.headlineMedium, material.headlineMedium),
+          (own.headlineSmall, material.headlineSmall),
+        ]) {
+      expect(mine!.fontSize, greaterThan(theirs!.fontSize!));
+      expect(mine.fontWeight, FontWeight.w700);
+    }
+  });
+
+  testWidgets('a long German title stays on one line on a phone', (
+    WidgetTester tester,
+  ) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(360, 780);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: _theme(Brightness.light),
+        home: const Material(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24),
+            child: PageHeader(title: 'Datenschutzerklärung'),
+          ),
+        ),
+      ),
+    );
+    const String title = 'Datenschutzerklärung';
+    final RenderParagraph paragraph = tester.renderObject<RenderParagraph>(
+      find.text(title),
+    );
+    expect(
+      paragraph.getBoxesForSelection(
+        const TextSelection(baseOffset: 0, extentOffset: title.length),
+      ),
+      hasLength(1),
+    );
+  });
+
+  test('a code block is square on a light page and on a dark one', () {
+    for (final bool dark in <bool>[false, true]) {
+      final BoxDecoration box =
+          codeBlocks(dark: dark).decoration as BoxDecoration;
+      expect(box.borderRadius, BorderRadius.zero);
+    }
+  });
+
+  test('the old name gives the same theme', () {
+    final ThemeData old = editorialTheme(
+      Brightness.light,
+      ColorSeed.baseColor.color,
+      kAppShellFontFamily,
+    );
+    expect(old.colorScheme, _theme(Brightness.light).colorScheme);
+    expect(old.textTheme, _theme(Brightness.light).textTheme);
+  });
 }

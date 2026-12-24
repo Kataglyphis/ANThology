@@ -85,6 +85,10 @@ class ContentPage extends StatelessWidget {
   }
 }
 
+/// Whether a page's title takes the smaller size: a long German word in a display size is wider than a phone.
+bool isNarrowForTitles(BuildContext context) =>
+    MediaQuery.sizeOf(context).width < 600;
+
 /// What every page opens with: its title, a short introduction and a quieter note, then room for the content.
 class PageHeader extends StatelessWidget {
   const PageHeader({super.key, required this.title, this.intro, this.note});
@@ -97,8 +101,7 @@ class PageHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final TextTheme text = theme.textTheme;
-    // A long German word in the display size is wider than a phone.
-    final bool narrow = MediaQuery.sizeOf(context).width < 600;
+    final bool narrow = isNarrowForTitles(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -108,7 +111,7 @@ class PageHeader extends StatelessWidget {
           header: true,
           child: Text(
             title,
-            style: narrow ? text.displaySmall : text.displayMedium,
+            style: narrow ? text.headlineMedium : text.displayMedium,
           ),
         ),
         if (intro case final String intro) ...<Widget>[

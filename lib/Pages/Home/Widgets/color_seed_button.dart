@@ -1,4 +1,3 @@
-import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:anthology/constants.dart';
 
@@ -22,7 +21,6 @@ class ColorSeedButton extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
       tooltip: title,
-      shape: RoundedRectangleBorder(borderRadius: kataglyphisCorners),
       itemBuilder: (context) {
         return List.generate(ColorSeed.values.length, (index) {
           ColorSeed currentColor = ColorSeed.values[index];
