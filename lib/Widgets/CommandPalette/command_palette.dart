@@ -1,3 +1,4 @@
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -190,9 +191,9 @@ class _CommandPaletteState extends State<CommandPalette> {
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Material(
-                  color: scheme.surfaceContainerHigh,
+                  color: scheme.surfaceContainer,
                   elevation: 12,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: kataglyphisCorners,
                   clipBehavior: Clip.antiAlias,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

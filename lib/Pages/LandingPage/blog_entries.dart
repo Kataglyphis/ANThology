@@ -1,3 +1,4 @@
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -70,7 +71,7 @@ class _BlogEntry extends StatelessWidget {
         ? entry.shortDescriptionDE
         : entry.shortDescriptionEN;
     final Widget image = ClipRRect(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: kataglyphisCorners,
       child: AspectRatio(
         aspectRatio: 16 / 10,
         // An animated entry just below a laptop's screen kept the page drawing 13 frames a second.
@@ -93,7 +94,7 @@ class _BlogEntry extends StatelessWidget {
       children: <Widget>[
         InkWell(
           onTap: () => context.go(entry.getRoutingName()),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: kataglyphisCorners,
           // With the text 48 px and more: the smallest target a finger hits.
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 9),

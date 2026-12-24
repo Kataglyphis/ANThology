@@ -1,3 +1,4 @@
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 
@@ -10,7 +11,7 @@ class Donation extends StatelessWidget {
       'packages/anthology/assets/images/Pages/AboutMe';
 
   Widget _picture(String name, String? label) => ClipRRect(
-    borderRadius: BorderRadius.circular(8),
+    borderRadius: kataglyphisCorners,
     child: Image.asset(
       '$_images/$name',
       width: 120,

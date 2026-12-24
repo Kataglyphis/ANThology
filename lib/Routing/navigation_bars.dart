@@ -18,10 +18,20 @@ class NavigationBars extends StatelessWidget {
     // App NavigationBar should get first focus.
     return Focus(
       autofocus: true,
-      child: NavigationBar(
-        selectedIndex: currentNavBarIndex,
-        onDestinationSelected: onSelected,
-        destinations: screenConfigurations.getAppBarDestinations(context),
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
+          ),
+        ),
+        child: NavigationBar(
+          selectedIndex: currentNavBarIndex,
+          onDestinationSelected: onSelected,
+          destinations: screenConfigurations.getAppBarDestinations(context),
+        ),
       ),
     );
   }

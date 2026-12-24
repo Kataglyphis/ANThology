@@ -48,13 +48,7 @@ class PerfectDay extends StatelessWidget {
                       widthFactor: hours / day.first.$2,
                       child: Container(
                         height: 12,
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primary,
-                          borderRadius:
-                              const BorderRadiusDirectional.horizontal(
-                                end: Radius.circular(4),
-                              ),
-                        ),
+                        color: theme.colorScheme.primary,
                       ),
                     ),
                   ),

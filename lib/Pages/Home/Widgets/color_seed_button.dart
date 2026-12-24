@@ -21,7 +21,6 @@ class ColorSeedButton extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
       tooltip: title,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       itemBuilder: (context) {
         return List.generate(ColorSeed.values.length, (index) {
           ColorSeed currentColor = ColorSeed.values[index];

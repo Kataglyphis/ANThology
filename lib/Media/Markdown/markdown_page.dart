@@ -1,4 +1,6 @@
 import 'dart:developer' as developer;
+import 'package:anthology/Pages/content_page.dart';
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:anthology/material_compatibility.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
@@ -191,17 +193,8 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
     final config = anthologyMarkdownConfig(
       dark: isDark,
       configs: [
-        ..._themed(Theme.of(context)),
-        isDark
-            // a11y-dark's own background: on markdown_widget's #555 its colours fall below 4.5:1.
-            ? PreConfig.darkConfig.copy(
-                decoration: const BoxDecoration(
-                  color: Color(0xff2b2b2b),
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                ),
-                wrapper: wrapper,
-              )
-            : PreConfig().copy(wrapper: wrapper),
+        ..._themed(Theme.of(context), narrow: isNarrowForTitles(context)),
+        codeBlocks(dark: isDark, wrapper: wrapper),
       ],
     );
     return FutureBuilder<String>(
@@ -224,6 +217,19 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
   }
 }
 
+/// A square code block with readable colours at either brightness.
+PreConfig codeBlocks({
+  required bool dark,
+  CodeWrapper? wrapper,
+}) => (dark ? PreConfig.darkConfig : const PreConfig()).copy(
+  decoration: BoxDecoration(
+    // a11y-dark's own background: on markdown_widget's #555 its colours fall below 4.5:1.
+    color: dark ? const Color(0xff2b2b2b) : const Color(0xffeff1f3),
+    borderRadius: kataglyphisCorners,
+  ),
+  wrapper: wrapper,
+);
+
 /// Wraps a code block with a [CopyTextButton] in its top right corner that copies the block's code as written, without the newline markdown leaves at its end.
 CodeWrapper copyableCode(String tooltip, String copiedTooltip) =>
     (Widget child, String code, String language) => Stack(
@@ -242,7 +248,7 @@ CodeWrapper copyableCode(String tooltip, String copiedTooltip) =>
     );
 
 /// Headings, text and links in the app's theme: markdown_widget's own link blue is unreadable on a dark page.
-List<WidgetConfig> _themed(ThemeData theme) {
+List<WidgetConfig> _themed(ThemeData theme, {required bool narrow}) {
   final TextTheme text = theme.textTheme;
   final ColorScheme scheme = theme.colorScheme;
   return <WidgetConfig>[
@@ -256,7 +262,11 @@ List<WidgetConfig> _themed(ThemeData theme) {
         decorationColor: scheme.primary,
       ),
     ),
-    H1Config(style: text.displaySmall ?? const TextStyle()),
+    H1Config(
+      style:
+          (narrow ? text.headlineMedium : text.displaySmall) ??
+          const TextStyle(),
+    ),
     H2Config(style: text.headlineSmall ?? const TextStyle()),
     H3Config(style: text.titleLarge ?? const TextStyle()),
     HrConfig(height: 1, color: scheme.outlineVariant),

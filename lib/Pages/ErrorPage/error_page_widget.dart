@@ -1,4 +1,5 @@
 import 'package:anthology/Media/Image/sized_asset_image.dart';
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The 404 page's animated picture.
@@ -21,7 +22,7 @@ class ErrorPageWidget extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 520),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: kataglyphisCorners,
         child: Theme.of(context).brightness == Brightness.dark
             ? const ColorFiltered(
                 colorFilter: ColorFilter.mode(darkDim, BlendMode.modulate),

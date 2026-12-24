@@ -1,3 +1,4 @@
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a status says; its colour comes from the theme, never a fixed one, so it reads in both brightnesses.
@@ -209,7 +210,7 @@ class StatusNotice extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: colors.container,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: kataglyphisCorners,
         ),
         child: Padding(
           padding: const EdgeInsets.all(12),

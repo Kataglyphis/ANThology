@@ -4,6 +4,12 @@
 
 ### Changed
 
+- `kataglyphisTheme` replaces `editorialTheme`: the brand's own colours, square flat parts and large titles, as on the
+  slides. A test holds the colours to the hub's `brand.css`. Another colour from the shell's menu keeps the shapes. The old
+  name and import still work. `HoverCard` takes a tint under the mouse; it no longer lifts or throws a shadow. The
+  package's own cards, notices, tags and tables are square under every theme.
+- On a screen narrower than 600 px a page's title is 30 px high, so that "Datenschutzerklärung" stays on one line.
+- A line parts the bottom navigation bar from the page.
 - The generated localizations are the ones Flutter 3.50.2 writes: `localizationsDelegates` holds `material_ui`'s
   `GlobalMaterialLocalizations.delegates`. Before, `flutter pub get` on the next CI image changed the tracked file, and the
   image's acceptance refuses a consumer that changes its own sources.
@@ -11,13 +17,13 @@
 - The navigation rail names each page under its icon on tablets and small windows, where a tooltip was the only name. A page
   that is not on the rail keeps the entry it was opened from; it used to mark the first one. In a low window the pages
   scroll and the language and theme buttons stay in reach.
-- `editorialTheme` shows errors on a tint of the surface instead of Material's solid red, and a `StatusNotice` carries its
+- `kataglyphisTheme` shows errors on a tint of the surface instead of Material's solid red, and a `StatusNotice` carries its
   tone in the icon. The notice takes a small `detail` for the technical side of a message.
 - `NavigationBars` takes `onSelected` instead of the navigation shell, so the frame opens a page in one place, once.
 - On `ThemeMode.system` the light and dark button follows a system that switches while the app runs. It kept the scheme the app started in.
 - `LandingPage` shows an app's posts as `BlogEntries`, the cards of jotrockenmitlocken's start page, which now come from here.
   The two scrolling columns of uneven cards are gone, and `landingPageAlignment` with them: a settings file may drop it.
-- `editorialTheme` sets body text and small labels without Material's wide letter spacing.
+- `kataglyphisTheme` sets body text and small labels without Material's wide letter spacing.
 - `KataglyphisAppShell` removes the web shell's start screen itself, once it has drawn a page behind it. Apps called
   `dismissBootOverlay()` before `runApp`, which showed an empty white page in between; they drop that call.
 - Escape closes the command palette without an error where it sits above the navigator, as in both apps.
@@ -66,9 +72,9 @@
 - `ReadingProgress` (`lib/Widgets/Scroll/`): a thin bar along the top of a long page that fills as the reader goes
   down; only its scale changes, so the page is not repainted. `ContentPage(showProgress: true)` adds it, and
   `MarkdownContentPage` does so for every article.
-- `editorialTheme` (`lib/Theme/editorial_theme.dart`) for `KataglyphisAppShell.themeBuilder`: flat surfaces with
-  hairline outlines, tighter headings, one corner radius, 44 px buttons, slim scrollbars and fading route changes,
-  still seeded by the colour chosen in the shell.
+- `kataglyphisTheme` (`lib/Theme/kataglyphis_theme.dart`) for `KataglyphisAppShell.themeBuilder`: the brand's colours,
+  square flat surfaces with hairline outlines, large headings, 44 px buttons, slim scrollbars and fading route changes.
+  `editorialTheme` is its old name.
 - Motion that paints its child once and stays still under the system's reduced-motion setting
   (`lib/Widgets/Motion/`): `Reveal` and `FadeRise` fade a child in as it rises, `PageEntrance` replays that whenever a
   shell branch is shown again and keeps its state, `GrowIn` runs a value from 0 to 1 once, `HoverZoom` grows a child

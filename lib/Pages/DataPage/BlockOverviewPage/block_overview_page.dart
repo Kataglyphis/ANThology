@@ -1,3 +1,4 @@
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -149,7 +150,7 @@ class _PostCard extends StatelessWidget {
     final TextTheme text = Theme.of(context).textTheme;
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final Widget picture = ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: kataglyphisCorners,
       // Several thumbnails are animated: one built below the screen would keep the page drawing.
       child: OnScreenTickers(
         child: SizedAssetImage(

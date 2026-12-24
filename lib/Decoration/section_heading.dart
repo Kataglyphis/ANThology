@@ -1,3 +1,4 @@
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A section's heading under a short bar in the theme's primary colour.
@@ -20,7 +21,7 @@ class SectionHeading extends StatelessWidget {
           height: 4,
           decoration: BoxDecoration(
             color: theme.colorScheme.primary,
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: kataglyphisCorners,
           ),
         ),
         const SizedBox(height: 14),

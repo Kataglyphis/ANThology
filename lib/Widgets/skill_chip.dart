@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Media/Image/sized_asset_image.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
@@ -164,7 +165,7 @@ class _SkillChipState extends State<SkillChip> {
           BorderSide(color: scheme.outlineVariant),
         ),
         shape: WidgetStatePropertyAll<OutlinedBorder>(
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          RoundedRectangleBorder(borderRadius: kataglyphisCorners),
         ),
         padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
           EdgeInsets.all(_cardPadding),
@@ -241,7 +242,7 @@ class _Tag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: lit ? scheme.secondaryContainer : scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: kataglyphisCorners,
         border: Border.all(
           color: !linked
               ? Colors.transparent
@@ -346,13 +347,13 @@ class _ProjectRow extends StatelessWidget {
         child: InkWell(
           focusNode: focusNode,
           onTap: onTap,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: kataglyphisCorners,
           child: Padding(
             padding: const EdgeInsets.all(10),
             child: Row(
               children: <Widget>[
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: kataglyphisCorners,
                   child: ColoredBox(
                     color: scheme.surfaceContainerHighest,
                     child: SizedBox.square(
