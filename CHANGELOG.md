@@ -35,6 +35,8 @@
 - Six Dart files that no app reached: `DataList`, `BlockEntryList` and the stubs behind the old download and open buttons
   (`download_stub.dart`, `download_web.dart`, `open_stub.dart`, `open_web.dart`).
 - The portrait of the about-me page (226 KB). Both apps show the same picture from the Kataglyphis repository.
+- `.github/actionlint.yaml` and `.github/FUNDING.yml`. The hub's lint gate brings the runner labels, and the account's `.github`
+  repository the sponsor link.
 
 ### Added
 
