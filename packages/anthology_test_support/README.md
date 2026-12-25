@@ -23,7 +23,7 @@ void main() {
 ```
 
 Layout checks cover the supplied routes at phone, tablet and desktop sizes, including enlarged
-text. Navigation checks tap the bottom bar and appearance controls and verify that the router
+text, once a page has loaded its files and pictures. Navigation checks tap the bottom bar and appearance controls and verify that the router
 and selected route survive language, theme and breakpoint changes. Run these contracts on the
 VM: they load the consumer's real bundled assets and ANThology's fonts.
 

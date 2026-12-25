@@ -1,6 +1,8 @@
+import 'package:anthology/Media/Markdown/markdown_page.dart' show bundledAssets;
 import 'package:anthology/Pages/ErrorPage/error_page.dart';
 import 'package:anthology/Pages/Home/Widgets/brightness_button.dart';
 import 'package:anthology/Testing/real_fonts.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -14,13 +16,13 @@ const List<(Size, double)> appLayoutCases = <(Size, double)>[
   (Size(1280, 900), 2),
 ];
 
+/// Frames and real time in turn: a file loads only in real time, and the frame that shows it asks for its pictures.
 Future<void> _waitForAssets(WidgetTester tester) async {
-  await tester.runAsync(
-    () => Future<void>.delayed(const Duration(milliseconds: 500)),
-  );
   for (int i = 0; i < 5; i++) {
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(_step);
+    await tester.runAsync(() => Future<void>.delayed(_step));
   }
+  await tester.pump();
 }
 
 /// Scrolls every vertical scrollable on screen to its end, so what lies below the fold, the footer too, is built and
@@ -50,7 +52,10 @@ Future<void> _scrollToEnd(WidgetTester tester) async {
 }
 
 Future<void> _mount(WidgetTester tester, Widget Function() app) async {
+  // A file read under an earlier test's clock never arrives in this one, and its page would stay a spinner.
+  rootBundle.clear();
   await tester.runAsync(() async {
+    await bundledAssets();
     await tester.pumpWidget(app());
     await Future<void>.delayed(const Duration(seconds: 1));
   });
