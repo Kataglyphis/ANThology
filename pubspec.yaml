@@ -56,6 +56,8 @@ flutter:
     - assets/images/Pages/Error/
     # Roboto's Apache-2.0 text; lib/Licenses/bundled_licenses.dart lists it beside the fonts.
     - assets/fonts/Roboto/LICENSE.txt
+    # The OFL text of the fallback fonts in an app's web build; lib/Licenses/bundled_licenses.dart registers it.
+    - assets/licenses/noto-fallback-fonts-OFL.txt
 
   # Nested under `flutter:` (top-level is silently ignored); use `packages/anthology/<family>` or `package: 'anthology'`.
   fonts:
