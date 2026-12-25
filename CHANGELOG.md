@@ -30,6 +30,12 @@
 - Escape closes the command palette without an error where it sits above the navigator, as in both apps.
 - Messages in a `ChatMessageList` stand apart, and the visitor's own are in the calmer tone of the chosen buttons.
 
+### Removed
+
+- Six Dart files that no app reached: `DataList`, `BlockEntryList` and the stubs behind the old download and open buttons
+  (`download_stub.dart`, `download_web.dart`, `open_stub.dart`, `open_web.dart`).
+- The portrait of the about-me page (226 KB). Both apps show the same picture from the Kataglyphis repository.
+
 ### Added
 
 - A Markdown page plays films: a still picture inside a link to a bundled `.mp4` or `.webm` gets a play button. On the web the film plays in the page, in the browser's own player and silent at first, and nothing

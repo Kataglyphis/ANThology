@@ -52,8 +52,6 @@ flutter:
     - assets/images/books/
     - assets/images/cats/
     - assets/images/Pages/AboutMe/
-    # One file, not the directory: it is the only portrait either app names.
-    - assets/images/Pages/AboutMe/Bewerbungsbilder/a95a64ca_runterskaliert.jpg
     - assets/images/Pages/Data/
     - assets/images/Pages/Error/
     # Roboto's Apache-2.0 text; lib/Licenses/bundled_licenses.dart lists it beside the fonts.
