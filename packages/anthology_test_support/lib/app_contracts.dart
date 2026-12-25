@@ -101,8 +101,10 @@ Future<void> _switchBrightness(WidgetTester tester) async {
 }
 
 Future<void> _useTheme(WidgetTester tester, Brightness brightness) async {
-  final current = Theme.of(tester.element(find.byType(Scaffold).first));
-  if (current.brightness != brightness) await _switchBrightness(tester);
+  Brightness shown() =>
+      Theme.of(tester.element(find.byType(Scaffold).first)).brightness;
+  if (shown() != brightness) await _switchBrightness(tester);
+  expect(shown(), brightness);
 }
 
 /// Registers the same route, width and text-scale contract for each consumer; with [guidelines], every route also

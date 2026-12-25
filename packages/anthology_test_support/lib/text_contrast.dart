@@ -13,7 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 ///
 /// On a picture or a gradient each pixel of a letter is compared with the ground right under it, and nine tenths of
 /// them must have the contrast. A shadow does not help a text. Left out are disabled controls, the page behind a
-/// dialog, covered text, icons, and text that a painter draws itself.
+/// dialog, covered text, icons, and text that a painter draws itself. Three rare cases pass unseen: the picture that a
+/// [SnapshotWidget] shows, a shader as a text's own ground, and a nested span without a colour that inherits nothing.
 class TextContrastGuideline extends AccessibilityGuideline {
   const TextContrastGuideline();
 
@@ -22,6 +23,8 @@ class TextContrastGuideline extends AccessibilityGuideline {
 
   @override
   Future<Evaluation> evaluate(WidgetTester tester) async {
+    // First what waits for the next frame, or it is built in the middle of a picture.
+    await tester.pump();
     Evaluation result = const Evaluation.pass();
     for (final RenderView view in tester.binding.renderViews) {
       result += await _judge(tester.binding, view);
@@ -37,9 +40,6 @@ class TextContrastGuideline extends AccessibilityGuideline {
       ..flushLayout()
       ..flushCompositingBits()
       ..flushPaint();
-    // First what waits for the next frame, or a lazy list builds it in the middle of a picture.
-    binding.buildOwner!.buildScope(binding.rootElement!);
-    draw();
     // Texts whose boxes overlap are drawn apart, or the letters of one would count for the other.
     final List<List<_Text>> layers = <List<_Text>>[];
     _collect(view, Offset.zero & view.size, (_Text text) {
@@ -135,17 +135,19 @@ class TextContrastGuideline extends AccessibilityGuideline {
   static String _hex(int rgba) =>
       '#${(rgba >> 8).toRadixString(16).padLeft(6, '0')}';
 
-  /// Finds the texts a visitor sees and may use, also where a screen reader is told something else.
+  /// Finds the texts a visitor sees and may use, also those that a screen reader does not hear: they are [unheard].
   static void _collect(
     RenderObject object,
     Rect screen,
-    void Function(_Text) add,
-  ) {
-    final SemanticsNode? node = object.debugSemantics;
+    void Function(_Text) add, {
+    bool unheard = false,
+  }) {
     // The page behind a dialog has left the semantics tree.
-    if (node != null &&
-        (!node.attached ||
-            node.flagsCollection.isEnabled == ui.Tristate.isFalse)) {
+    final SemanticsNode? node = object.debugSemantics;
+    if (!unheard && node != null && !node.attached) return;
+    // The control's own word: a card that merges its parts passes for disabled as a whole.
+    if (object is RenderSemanticsAnnotations &&
+        object.properties.enabled == false) {
       return;
     }
     final _Text? text = switch (object) {
@@ -168,7 +170,12 @@ class TextContrastGuideline extends AccessibilityGuideline {
       _ => null,
     };
     if (text != null && text.runs.isNotEmpty) add(text);
-    void visit(RenderObject child) => _collect(child, screen, add);
+    final bool silent =
+        unheard ||
+        (object is RenderExcludeSemantics && object.excluding) ||
+        (object is SemanticsAnnotationsMixin && object.excludeSemantics);
+    void visit(RenderObject child) =>
+        _collect(child, screen, add, unheard: silent);
     if (object is RenderExcludeSemantics ||
         object is SemanticsAnnotationsMixin) {
       object.visitChildren(visit);
@@ -310,14 +317,14 @@ class _Text {
   static Paint _paint(Color color) => Paint()..color = color;
 
   /// What the engine paints the letters with: white if nothing is set.
-  static Paint _own(TextStyle style) =>
-      style.foreground ??
-      _paint(
-        Color.alphaBlend(
-          style.color ?? const Color(0xFFFFFFFF),
-          style.background?.color ??
-              style.backgroundColor ??
-              const Color(0x00000000),
-        ),
-      );
+  static Paint _own(TextStyle style) => style.foreground?.shader != null
+      ? style.foreground!
+      : _paint(
+          Color.alphaBlend(
+            style.foreground?.color ?? style.color ?? const Color(0xFFFFFFFF),
+            style.background?.color ??
+                style.backgroundColor ??
+                const Color(0x00000000),
+          ),
+        );
 }

@@ -116,6 +116,20 @@ void main() {
           TextStyle(color: page.withValues(alpha: 0.7), backgroundColor: ink),
         ),
       ),
+      'its painted alpha on a ground of its own': (
+        _styled(
+          TextStyle(
+            foreground: _paint(page.withValues(alpha: 0.3)),
+            backgroundColor: ink,
+          ),
+        ),
+        _styled(
+          TextStyle(
+            foreground: _paint(page.withValues(alpha: 0.7)),
+            backgroundColor: ink,
+          ),
+        ),
+      ),
       'its alpha on a painted ground': (
         _styled(
           TextStyle(
@@ -188,7 +202,17 @@ void main() {
       );
       expect(result.passed, enough, reason: '$size px, $weight');
     }
-    expect((await _judge(tester, _words(_pale, size: 90))).passed, isFalse);
+    // 3.03:1 and 2.99:1 on white.
+    for (final (int grey, bool enough) in <(int, bool)>[
+      (0xFF949494, true),
+      (0xFF959595, false),
+    ]) {
+      final Evaluation result = await _judge(
+        tester,
+        _words(Color(grey), size: 24),
+      );
+      expect(result.passed, enough, reason: result.reason);
+    }
   });
 
   testWidgets('the size of a text is the one that is seen', (
@@ -317,6 +341,41 @@ void main() {
     }
   });
 
+  testWidgets('a disabled control excuses no other words of its card', (
+    WidgetTester tester,
+  ) async {
+    for (final Widget control in <Widget>[
+      const Checkbox(value: false, onChanged: null),
+      const Switch(value: false, onChanged: null),
+      const TextField(enabled: false),
+    ]) {
+      final Evaluation result = await _judge(
+        tester,
+        Card(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[control, _words(_pale)],
+          ),
+        ),
+      );
+      expect(result.passed, isFalse, reason: '${control.runtimeType}');
+    }
+  });
+
+  testWidgets('judges words that a screen reader no longer hears', (
+    WidgetTester tester,
+  ) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    for (final bool excluding in <bool>[false, true]) {
+      final Evaluation result = await _judge(
+        tester,
+        ExcludeSemantics(excluding: excluding, child: _words(_pale)),
+      );
+      expect(result.passed, isFalse, reason: 'excluding: $excluding');
+    }
+    semantics.dispose();
+  });
+
   testWidgets('a covered text does not answer for the letters above it', (
     WidgetTester tester,
   ) async {
@@ -396,6 +455,29 @@ void main() {
     expect(result.passed, isTrue, reason: result.reason);
     await tester.pump();
     expect(find.text('loaded'), findsOneWidget);
+  });
+
+  testWidgets('draws what waits for the next frame before it judges', (
+    WidgetTester tester,
+  ) async {
+    final ValueNotifier<String> words = ValueNotifier<String>('loading');
+    addTearDown(words.dispose);
+    await _judge(
+      tester,
+      LayoutBuilder(
+        builder: (_, _) => ValueListenableBuilder<String>(
+          valueListenable: words,
+          builder: (_, String text, _) =>
+              Text(text, style: const TextStyle(color: Colors.black)),
+        ),
+      ),
+    );
+    words.value = 'loaded';
+    final Evaluation result = await const TextContrastGuideline().evaluate(
+      tester,
+    );
+    expect(find.text('loaded'), findsOneWidget);
+    expect(result.passed, isTrue, reason: result.reason);
   });
 
   testWidgets('leaves the page as it was', (WidgetTester tester) async {

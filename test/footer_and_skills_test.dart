@@ -18,6 +18,7 @@ import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:anthology/SocialMedia/Settings/social_media_settings.dart';
 import 'package:anthology/Widgets/skill_table.dart';
 import 'package:anthology/user_settings.dart';
+import 'package:anthology_test_support/app_contracts.dart' show appGuidelines;
 
 /// Serves one skills JSON under any key, so SkillTable reads it without the real asset bundle.
 class _SkillsBundle extends CachingAssetBundle {
@@ -271,13 +272,7 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          for (final AccessibilityGuideline guideline
-              in <AccessibilityGuideline>[
-                androidTapTargetGuideline,
-                iOSTapTargetGuideline,
-                labeledTapTargetGuideline,
-                textContrastGuideline,
-              ]) {
+          for (final AccessibilityGuideline guideline in appGuidelines) {
             await expectLater(tester, meetsGuideline(guideline));
           }
           semantics.dispose();

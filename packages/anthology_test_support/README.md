@@ -33,7 +33,7 @@ VM: they load the consumer's real bundled assets and ANThology's fonts.
 colour a text really has, also under an opacity or a gradient. Flutter's `textContrastGuideline` takes thin
 letters for grey. It also overlooks a weak word among strong ones. On a picture, nine tenths of a text need the
 contrast. Disabled controls, icons and painted text are not judged. Call `tester.ensureSemantics()` first,
-as for Flutter's guidelines. It tells the check what is disabled or behind a dialog.
+as for Flutter's guidelines. It tells the check what is behind a dialog.
 
 `expectSharedSettings` of `settings_contract.dart` checks the settings an app ships. Each language needs its
 translations, and each page its own route. The files of every post and of the owner's profile must be bundled.
