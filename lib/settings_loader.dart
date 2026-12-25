@@ -1,4 +1,3 @@
-import 'dart:async' show FutureOr;
 import 'dart:convert' show json;
 import 'dart:developer' as developer;
 
@@ -47,31 +46,30 @@ class SettingsLoader {
       profilePath,
       parseKataglyphisProfile,
     );
-    final Future<Object?> sharedPosts = load(
-      sharedPostsPath,
-      (Object? json) => json,
-    );
-    final Future<List<BlogPageConfig>> posts = load(
-      blogSettingsPath,
-      (Object? json) async =>
-          parseBlogPageConfigs(json, sharedPosts: await sharedPosts),
-    );
+    final Future<Object?> entries = load(blogSettingsPath, (json) => json);
+    final Future<Object?> shared = load(sharedPostsPath, (json) => json);
     final Future<T> own = load(ownPath, parseOwn);
     await Future.wait<Object?>(<Future<Object?>>[
       app,
       profile,
-      sharedPosts,
-      posts,
+      entries,
+      shared,
       own,
     ]);
-    return (await app, await profile, await posts, await own);
+    final (Object? posts, Object? sharedPosts) = (await entries, await shared);
+    return (
+      await app,
+      await profile,
+      _parse(
+        blogSettingsPath,
+        () => parseBlogPageConfigs(posts, sharedPosts: sharedPosts),
+      ),
+      await own,
+    );
   }
 
   /// [path]'s JSON, decoded and handed to [parse].
-  Future<T> load<T>(
-    String path,
-    FutureOr<T> Function(Object? json) parse,
-  ) async {
+  Future<T> load<T>(String path, T Function(Object? json) parse) async {
     final String text;
     try {
       text = await _loadString(path);
@@ -83,8 +81,12 @@ class SettingsLoader {
       );
       rethrow;
     }
+    return _parse(path, () => parse(json.decode(text)));
+  }
+
+  T _parse<T>(String path, T Function() parse) {
     try {
-      return await parse(json.decode(text));
+      return parse();
     } catch (e) {
       developer.log(
         'Failed to parse $path: $e',

@@ -4,4 +4,5 @@ Open work for ANThology, in the format the agentic loop reads: `- [ ]` is a task
 ([the loop](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/windows-agentic-loop.md)). Done work
 leaves this file; `CHANGELOG.md` and git keep its history.
 
-No open work.
+- [b] Delete `build_silvers.dart`, `BlockEntry`, `csv_data_page.dart` and `UserSettings.fromJsonFile`. Only
+  jotrockenmitlocken still uses them, until its own move to this package is on `develop`.
