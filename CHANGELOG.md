@@ -29,6 +29,9 @@
   `dismissBootOverlay()` before `runApp`, which showed an empty white page in between; they drop that call.
 - Escape closes the command palette without an error where it sits above the navigator, as in both apps.
 - Messages in a `ChatMessageList` stand apart, and the visitor's own are in the calmer tone of the chosen buttons.
+- `SettingsLoader.loadShared` loads what both apps start from: the app and blog settings, the owner's profile and one file of
+  the app's own, as a typed record (`SharedSettings<T>`). It still read the old user settings file, so no app called it.
+  `parseUserSettings` is gone.
 
 ### Removed
 
@@ -43,6 +46,10 @@
 
 ### Added
 
+- `assets/documents/blog/shared_posts.json` describes the three posts of this package, which both apps described by hand, and
+  `WorleyNoiseTextures.zip` lies beside them. An app names a post with `"shared": true` in its `blog_settings.json` and can add
+  files of its own. The zip's text reads "Use it for your own projects.": the apps' entries had "you own".
+- `expectSharedSettings` in `anthology_test_support` checks the settings an app ships, with every file they name.
 - `anthology_test_support` holds the frame-time run, its driver and the test for square corners, which both apps kept for
   themselves: `registerPerformanceTests`, `performanceDriver` with the median over several drives, and
   `registerSquareCornersTest`. The package now depends on `integration_test`.

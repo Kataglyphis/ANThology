@@ -27,6 +27,9 @@ text. Navigation checks tap the bottom bar and appearance controls and verify th
 and selected route survive language, theme and breakpoint changes. Run these contracts on the
 VM: they load the consumer's real bundled assets and ANThology's fonts.
 
+`expectSharedSettings` of `settings_contract.dart` checks the settings an app ships. Each language needs its
+translations, and each page its own route. The files of every post and of the owner's profile must be bundled.
+
 `registerPerformanceTests` of `performance_contract.dart` is the frame-time run: the start, three rounds over the
 app's tabs, and resizes. An app calls it in `integration_test/performance_test.dart` and `performanceDriver()` in
 `test_driver/perf_driver.dart`. `flutter drive --profile` then writes `out/perf/frontend.json`. For the median of

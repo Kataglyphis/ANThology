@@ -54,7 +54,7 @@ real bottom navigation, brightness and language buttons. It also measures frame 
 corners. Consumers provide their app factory, route list and navigation target; see its
 [README](https://github.com/Kataglyphis/ANThology/blob/develop/packages/anthology_test_support/README.md).
 
-## Pages, commands and the owner's profile
+## Pages, commands, settings and the owner's profile
 
 - `ContentPage` lays out a page of an app's own content. Its `builder` learns whether the screen is wide.
 - `CsvCollectionPage` shows a CSV file as a searchable table. A `CsvCollection` describes it: the title, the
@@ -62,6 +62,11 @@ corners. Consumers provide their app factory, route list and navigation target; 
 - `CommandPalette` goes into `KataglyphisAppShell.overlayBuilder`. `shared_commands.dart` builds the
   commands both apps have: footer pages, posts, theme, languages and profiles. The app adds its own pages. Ctrl+K,
   Cmd+K or `CommandPalette.open` shows them, and `"paletteButton": true` in the app settings puts a button into the app bar.
+- `SettingsLoader.loadShared` reads what an app starts from: `app_settings.json` and `blog_settings.json` in its
+  `assets/settings/`, the owner's profile, and one file of its own.
+- `assets/documents/blog/shared_posts.json` describes the posts of this package. An app shows one with an entry in its
+  `blog_settings.json`: `{"routingName": "/aiBlog", "shared": true}`. Files in the entry's `docsDesc` come before the
+  shared ones. Any other field replaces the shared one.
 - `parseKataglyphisProfile` reads `profile.json` of the
   [Kataglyphis repository](https://github.com/Kataglyphis/Kataglyphis). The app mounts that repository as a submodule
   at `third_party/Kataglyphis` and lists `profile/` and `profile/skills/` in its assets.

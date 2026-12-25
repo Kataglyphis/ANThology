@@ -13,15 +13,15 @@ routing, decoration and media widgets, the l10n catalogue and the assets both ap
 | Path | What lives there |
 | --- | --- |
 | `lib/app_shell.dart`, `lib/app_settings.dart`, `lib/app_attributes.dart`, `lib/blog_page_config.dart` | The entry points an app wires its settings, attributes and blog config into |
-| `lib/settings_loader.dart`, `lib/kataglyphis_profile.dart` | The settings and owner profile apps boot from |
+| `lib/settings_loader.dart`, `lib/kataglyphis_profile.dart` | The settings, shared posts and owner profile apps boot from |
 | `lib/Boot/` | `dismissBootOverlay()` for the hub's shared web shell; a no-op off the web |
-| `lib/Licenses/` | `registerAnthologyLicenses()` and `registerAssetLicense()`: licence texts pub's NOTICES omits |
+| `lib/Licenses/` | `registerAnthologyLicenses()`, `registerFallbackFontLicenses()` and `registerAssetLicense()`: licence texts pub's NOTICES omits |
 | `lib/Decoration/`, `lib/Layout/`, `lib/Media/`, `lib/Pages/`, `lib/Routing/`, `lib/SocialMedia/`, `lib/Url/`, `lib/Widgets/` | Decoration, layout, media and file widgets, the pages, go_router, social icons, links, chat, agent and palette widgets, motion, back to top, reading progress |
 | `lib/Theme/` | `kataglyphisTheme`, the family's look, which an app passes to the shell's `themeBuilder`, and the brand's colours |
 | `lib/Sqlite/` | `loadSqlite3`: FFI natively, `sqlite3.wasm` over IndexedDB or in memory on the web |
 | `lib/Testing/` | `loadAnthologyFonts()` for widget tests that measure real text |
 | `lib/l10n/` | The en/de/fr `.arb` catalogues and the committed generated Dart |
-| `packages/anthology_test_support/` | Dev-only checks both apps run (layout, navigation, frame times, corners) and the fakes |
+| `packages/anthology_test_support/` | Dev-only checks both apps run (layout, navigation, settings, frame times, corners) and the fakes |
 | `assets/` | The shared corpus, referenced as `packages/anthology/assets/...` |
 | `scripts/` | Wrappers that run the hub's Dart gate and Renovate driver |
 | `test/` | Widget and localisation tests |
