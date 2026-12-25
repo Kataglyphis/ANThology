@@ -16,7 +16,7 @@ works: the hub's
 | `release.yml` | `version`, `docs`, `release` | On a push to `main`: the version check, `docs.yml`, then the tag `v<version>` and its notes | `gh workflow run release.yml --ref develop -f dry-run=true` |
 | `submodule-pins.yml` | `pins` | The hub's pin suite | none |
 | `code-quality-report.yml` | `report` | The hub's quality report | none |
-| `renovate-entrypoint.yml` | `renovate-entrypoint`, `renovate-bootstrap` | The hub's check of the Renovate wrapper and config, then the wrapper's offline fixture; no upgrade | `bash scripts/tests/test-renovate-wrapper.sh` |
+| `renovate-entrypoint.yml` | `renovate-entrypoint` | The hub's check of the Renovate wrapper and config; no upgrade | `python3 third_party/ANTfrastructure/linux/scripts/verify_renovate_entrypoint.py .` |
 
 A pull request or a push to `develop` runs the cheap tier: the lint gates, the VM Dart gate, the pins, the quality
 report and the Renovate check. The Chrome pass and the site build run nightly and on a release, so the site follows

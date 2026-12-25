@@ -23,7 +23,7 @@ routing, decoration and media widgets, the l10n catalogue and the assets both ap
 | `lib/l10n/` | The en/de/fr `.arb` catalogues and the committed generated Dart |
 | `packages/anthology_test_support/` | Dev-only layout and navigation contracts both apps run, and `FakeFileActions` |
 | `assets/` | The shared corpus, referenced as `packages/anthology/assets/...` |
-| `scripts/` | Wrappers that find the hub and run its Dart gate, docs build and Renovate driver |
+| `scripts/` | Wrappers that run the hub's Dart gate and Renovate driver |
 | `test/` | Widget and localisation tests |
 | `third_party/ANTfrastructure` | The hub submodule, on its `develop` branch |
 
@@ -64,8 +64,8 @@ runs it, so fix behaviour in the hub, never in the wrapper.
 - Route every file button through `lib/Media/Files/file_actions.dart`; `pickFile` is the one file-open dialog.
   Tests inject `FakeFileActions` under a `FileActionsScope`.
 - Keep `flutter_test` out of the production dependencies; `anthology_test_support` owns it.
-- Source `scripts/lib/find-hub.sh` for the hub lookup; never retype its search order.
-  `.antfrastructure-shared.manifest` declares only the copied bootstrap.
+- Source `scripts/lib/antfrastructure.sh` for the hub's path; never retype its lookup. The file is a copy that
+  `.antfrastructure-shared.manifest` declares. Change it in the hub.
 - Never `dart format .`: the gate formats tracked files, so a new `.dart` file escapes the format check
   until it is `git add`ed
   ([hub § dart format](third_party/ANTfrastructure/docs/cpp-and-python-tooling.md#dart-format-the-tracked-files-in-the-floors-style)).

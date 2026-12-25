@@ -8,7 +8,7 @@ dependencies move. Every command, with where it runs: [AGENTS.md § 5](../AGENTS
 [Install Flutter/Dart](https://docs.flutter.dev/get-started/install). CI takes Flutter from the
 family image instead, and its version must satisfy the `flutter:` floor in `pubspec.yaml`.
 
-The scripts under `scripts/` need an ANTfrastructure checkout: the submodule, or a sibling clone.
+The scripts under `scripts/` need the ANTfrastructure submodule.
 
 ```sh
 git clone --recurse-submodules --branch develop https://github.com/Kataglyphis/ANThology.git
@@ -17,9 +17,8 @@ bash scripts/run-dart-checks.sh   # the Dart gate CI runs: pub get, format, anal
 bash scripts/run-dart-checks.sh --test-platform chrome   # the same, the tests in Chrome
 ```
 
-`scripts/lib/find-hub.sh` looks for the hub in this order: `--hub`, `$ANTFRASTRUCTURE_DIR`, the
-submodule, `./antfrastructure-tools`, then a sibling clone. When none holds the tool, the scripts
-print every path they tried and the `git clone` that fixes it.
+`ANTFRASTRUCTURE_DIR` points them at another checkout of the hub. When a tool is missing there, the
+scripts print the path they tried and the command that fixes it.
 
 ## Tips
 
@@ -72,16 +71,10 @@ what is behind. How it works, `--apply`, the token and WSL:
 [ANTfrastructure's `dependency-updates.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/dependency-updates.md).
 
 ```sh
-bash scripts/linux/renovate-local.sh                          # report (managers detected from the tree)
-bash scripts/linux/renovate-local.sh --hub ../ANTfrastructure # if it cannot find the hub
-bash scripts/linux/renovate-local.sh --managers pub           # narrow it
+bash scripts/linux/renovate-local.sh                 # report (managers detected from the tree)
+bash scripts/linux/renovate-local.sh --managers pub  # narrow it
 ```
 
 With `--apply`, Renovate can update `pubspec.yaml` and the recorded
 `third_party/ANTfrastructure` gitlink to its remote default tip. A real apply initializes a
-missing pinned hub through the copied shared bootstrap. To review the plan first with
-`--apply --dry-run`, initialize that checkout or provide an existing hub with `--hub`; a
-preview never clones it. The copied Git mode helper selects Windows Git when WSL opens a
-Windows-authored checkout. An explicit invalid `--hub` still fails rather than falling back.
-`bash scripts/tests/test-renovate-wrapper.sh` checks those lookup and bootstrap rules with a local
-Git remote; its repository setup is shared from ANTfrastructure's `renovate-bootstrap-fixture.sh`.
+missing pinned hub itself; a preview with `--apply --dry-run` never does, so initialize the submodule first.

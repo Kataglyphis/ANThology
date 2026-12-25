@@ -35,6 +35,9 @@
 - Six Dart files that no app reached: `DataList`, `BlockEntryList` and the stubs behind the old download and open buttons
   (`download_stub.dart`, `download_web.dart`, `open_stub.dart`, `open_web.dart`).
 - The portrait of the about-me page (226 KB). Both apps show the same picture from the Kataglyphis repository.
+- The private lookup of the hub (`scripts/lib/find-hub.sh`) with its test and CI job. `run-dart-checks.sh` and `renovate-local.sh`
+  use the bootstrap every consumer has. `--hub` goes with it: set `ANTFRASTRUCTURE_DIR`. A clone beside the checkout is
+  no longer found by itself.
 - `.github/actionlint.yaml` and `.github/FUNDING.yml`. The hub's lint gate brings the runner labels, and the account's `.github`
   repository the sponsor link.
 
