@@ -7,35 +7,12 @@ import 'package:anthology/Pages/DataPage/BlockOverviewPage/block_entry.dart';
 import 'package:anthology/Pages/ErrorPage/error_page_stateful_branch_info_provider.dart';
 import 'package:anthology/Pages/ErrorPage/error_page_widget.dart';
 import 'package:anthology/Pages/Footer/default_footer_config.dart';
+import 'package:anthology/Pages/Footer/generic_footer_page_config.dart';
 import 'package:anthology/Pages/Home/default_home_config.dart';
+import 'package:anthology/Pages/Sqlite/sqlite_test_page_config.dart';
+import 'package:anthology/Pages/generic_navbar_page_config.dart';
 import 'package:anthology/Url/external_link_config.dart';
-import 'package:anthology/blog_page_config.dart';
-import 'package:anthology/json_helpers.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
-import 'package:anthology/my_two_cents_config.dart';
-
-/// A complete blog settings map; individual tests strip one field from a copy.
-Map<String, dynamic> _blogJson() => <String, dynamic>{
-  'routingName': '/myBlog',
-  'shortDescriptionEN': 'A short description',
-  'shortDescriptionDE': 'Eine kurze Beschreibung',
-  'filePath': 'assets/documents/blog/myBlog.md',
-  'imageDir': 'assets/images/myBlog',
-  'githubRepo': '/myRepo',
-  'landingPageEntryImagePath': 'assets/images/myBlog/entry.jpg',
-  'lastModified': '01.01.2024',
-  'fileTitle': 'MyBlog.pdf',
-  'fileAdditionalInfo': 'PDF version',
-  'fileBaseDir': 'assets/documents/blog/',
-};
-
-Map<String, dynamic> _twoCentsJson() => <String, dynamic>{
-  'routingName': '/aBook',
-  'filePath': 'assets/documents/books/aBook.md',
-  'imageDir': 'assets/images/books',
-  'mediaTitle': 'A Book',
-  'fileBaseDir': 'assets/documents/books/',
-};
 
 /// Pumps [read] inside a real Localizations scope for [locale].
 Future<T> _pumpAndRead<T>(
@@ -61,98 +38,10 @@ Future<T> _pumpAndRead<T>(
   return seen;
 }
 
+String _imprint(BuildContext context) =>
+    AnthologyLocalizations.of(context)!.imprint;
+
 void main() {
-  group('json_helpers', () {
-    test('requireStringField returns the value when present', () {
-      expect(requireStringField(<String, dynamic>{'a': 'b'}, 'a'), 'b');
-    });
-
-    test('requireStringField throws on an absent key', () {
-      expect(
-        () => requireStringField(<String, dynamic>{}, 'a'),
-        throwsA(isA<FormatException>()),
-      );
-    });
-
-    test('requireStringField throws on a non-string value', () {
-      expect(
-        () => requireStringField(<String, dynamic>{'a': 7}, 'a'),
-        throwsA(isA<FormatException>()),
-      );
-    });
-
-    test('parseDocsDesc treats an absent array as no appendices', () {
-      expect(parseDocsDesc(null), isEmpty);
-    });
-
-    test('parseDocsDesc throws when the value is present but not a list', () {
-      expect(() => parseDocsDesc('nope'), throwsA(isA<FormatException>()));
-    });
-
-    test('parseDocsDesc fills every field, defaulting a missing one', () {
-      final List<Map<String, String>> parsed = parseDocsDesc(<dynamic>[
-        <String, dynamic>{'baseDir': 'a/', 'title': 'T', 'additionalInfo': 'I'},
-        <String, dynamic>{'baseDir': 'b/'},
-      ]);
-
-      expect(parsed, hasLength(2));
-      expect(parsed[0], <String, String>{
-        'baseDir': 'a/',
-        'title': 'T',
-        'additionalInfo': 'I',
-      });
-      expect(parsed[1]['title'], '');
-      expect(parsed[1]['additionalInfo'], '');
-    });
-  });
-
-  group('BlogPageConfig', () {
-    test('parses a complete settings entry', () {
-      final BlogPageConfig config = BlogPageConfig.fromJsonFile(_blogJson());
-
-      expect(config.getRoutingName(), '/myBlog');
-      expect(config.filePath, 'assets/documents/blog/myBlog.md');
-      expect(config.docsDesc, isEmpty);
-    });
-
-    test('an absent image caption is null rather than a crash', () {
-      // An `as String` read here made a caption-less entry crash the whole app load.
-      final BlogPageConfig config = BlogPageConfig.fromJsonFile(_blogJson());
-
-      expect(config.landingPageEntryImageCaptioning, isNull);
-    });
-
-    test('a missing required field is reported, not silently defaulted', () {
-      final Map<String, dynamic> json = _blogJson()..remove('filePath');
-
-      expect(
-        () => BlogPageConfig.fromJsonFile(json),
-        throwsA(isA<FormatException>()),
-      );
-    });
-  });
-
-  group('MyTwoCentsConfig', () {
-    test('parses a complete settings entry', () {
-      final MyTwoCentsConfig config = MyTwoCentsConfig.fromJsonFile(
-        _twoCentsJson(),
-      );
-
-      expect(config.getRoutingName(), '/aBook');
-      expect(config.mediaTitle, 'A Book');
-      expect(config.docsDesc, isEmpty);
-    });
-
-    test('a missing required field is reported, not silently defaulted', () {
-      final Map<String, dynamic> json = _twoCentsJson()..remove('mediaTitle');
-
-      expect(
-        () => MyTwoCentsConfig.fromJsonFile(json),
-        throwsA(isA<FormatException>()),
-      );
-    });
-  });
-
   group('BlockEntry', () {
     test('renders its cells in table order', () {
       final BlockEntry entry = BlockEntry(title: 'T', date: 'D', comment: 'C');
@@ -173,6 +62,48 @@ void main() {
       // Pins out the stateless-in-disguise StatefulWidget variant.
       expect(const ErrorPageWidget(), isA<StatelessWidget>());
     });
+  });
+
+  test('the SQLite self-test names its route', () {
+    expect(const SqliteTestPageConfig().getRoutingName(), '/sqliteTest');
+  });
+
+  testWidgets('a rail page brings its icons, its route and a label', (
+    WidgetTester tester,
+  ) async {
+    final GenericNavBarPageConfig config = GenericNavBarPageConfig(
+      icon: Icons.home_outlined,
+      selectedIcon: Icons.home,
+      labelBuilder: _imprint,
+      routingName: '/home',
+    );
+    final NavigationDestination destination = await _pumpAndRead(
+      tester,
+      const Locale('de'),
+      config.getNavigationDestination,
+    );
+    expect(destination.label, 'Impressum');
+    expect((destination.icon as Icon).icon, Icons.home_outlined);
+    expect((destination.selectedIcon! as Icon).icon, Icons.home);
+    expect(config.getRoutingName(), '/home');
+  });
+
+  testWidgets('a footer page brings its heading, its route and both texts', (
+    WidgetTester tester,
+  ) async {
+    final GenericFooterPageConfig config = GenericFooterPageConfig(
+      headingBuilder: _imprint,
+      routingName: '/imprint',
+      filePathDe: 'de.md',
+      filePathEn: 'en.md',
+    );
+    expect(
+      await _pumpAndRead(tester, const Locale('de'), config.getHeading),
+      'Impressum',
+    );
+    expect(config.getRoutingName(), '/imprint');
+    expect(config.getFilePathDe(), 'de.md');
+    expect(config.getFilePathEn(), 'en.md');
   });
 
   testWidgets('the perfect day fills exactly 24 hours, the longest first', (

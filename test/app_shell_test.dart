@@ -518,6 +518,23 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsNothing);
   });
 
+  // An app saves the choice as an index, so a colour that moves would change what a visitor chose.
+  test('each colour a visitor chooses from keeps its place', () {
+    const List<String> places = <String>[
+      'baseColor',
+      'indigo',
+      'blue',
+      'green',
+      'yellow',
+      'orange',
+      'deepOrange',
+      'pink',
+    ];
+    for (final (int index, String name) in places.indexed) {
+      expect(ColorSeed.values[index].name, name);
+    }
+  });
+
   testWidgets('handleLanguageSelect moves MaterialApp.locale', (
     WidgetTester tester,
   ) async {

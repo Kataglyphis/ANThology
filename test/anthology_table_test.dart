@@ -13,6 +13,7 @@ import 'package:anthology/Media/DataTable/table_data.dart';
 import 'package:anthology/Pages/csv_collection_page.dart';
 import 'package:anthology/Widgets/Status/status_widgets.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:anthology/locale_helpers.dart';
 import 'package:anthology/material_compatibility.dart';
 import 'package:anthology/my_two_cents_config.dart';
 
@@ -454,9 +455,9 @@ CsvCollection _described(
 }) => CsvCollection(
   dataFilePath: dataFilePath,
   titleBuilder: (BuildContext context) =>
-      Localizations.localeOf(context).languageCode == 'de' ? 'Bücher' : 'Books',
+      localizedValue(context, de: 'Bücher', en: 'Books'),
   descriptionBuilder: (BuildContext context) =>
-      Localizations.localeOf(context).languageCode == 'de' ? 'Gelesen' : 'Read',
+      localizedValue(context, de: 'Gelesen', en: 'Read'),
   columns: columns,
   sortedBy: sortedBy,
   headerBuilder: headerBuilder,

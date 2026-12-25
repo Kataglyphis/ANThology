@@ -58,6 +58,8 @@
 - `anthology_test_support` holds the frame-time run, its driver and the test for square corners, which both apps kept for
   themselves: `registerPerformanceTests`, `performanceDriver` with the median over several drives, and
   `registerSquareCornersTest`. The package now depends on `integration_test`.
+- The tests of this package's classes that only jotrockenmitlocken had: the fields of posts and reviews, the page configs,
+  `FileTable`, the order of the colours and a missing GitHub account.
 - `CsvCollectionPage` and `CsvCollectionList` show a CSV file as a `CsvCollection` describes it: the columns' widths, what a cell
   makes of its text, the links to reviews, the first order and what stands above the table. A new collection needs no
   classes of its own.
