@@ -52,16 +52,72 @@ void main() {
   });
 
   test(
-    'the Roboto notice is declared in pubspec.yaml and is the Apache-2.0 text',
-    () {
-      const String path = 'assets/fonts/Roboto/LICENSE.txt';
-      expect(robotoLicenseAsset, 'packages/anthology/$path');
-      expect(File('pubspec.yaml').readAsStringSync(), contains('- $path'));
-      final String text = File(path).readAsStringSync();
-      expect(text, contains('Apache License'));
-      expect(text, contains('Version 2.0, January 2004'));
+    'registerFallbackFontLicenses lists both families, from the asset',
+    () async {
+      final _TextBundle bundle = _TextBundle('OFL text');
+      registerFallbackFontLicenses(bundle: bundle);
+      final LicenseEntry entry = await LicenseRegistry.licenses
+          .firstWhere(
+            (LicenseEntry e) => e.packages.contains('Noto Color Emoji'),
+          )
+          .timeout(const Duration(seconds: 10));
+      expect(entry.packages, <String>[
+        'Noto Color Emoji',
+        'Noto Sans Symbols 2',
+      ]);
+      expect(entry.paragraphs.single.text, 'OFL text');
+      expect(bundle.asked, <String>[fallbackFontLicenseAsset]);
     },
-    // Reads the checkout; a browser test serves no files.
+  );
+
+  for (final (String asset, List<String> phrases) in <(String, List<String>)>[
+    (
+      robotoLicenseAsset,
+      <String>['Apache License', 'Version 2.0, January 2004'],
+    ),
+    (
+      fallbackFontLicenseAsset,
+      <String>[
+        'SIL OPEN FONT LICENSE Version 1.1',
+        'Noto Color Emoji: Copyright 2013 Google LLC',
+        'Noto Sans Symbols 2: Copyright 2022 The Noto Project Authors',
+      ],
+    ),
+  ]) {
+    test(
+      '$asset is declared in pubspec.yaml and is the licence text',
+      () {
+        expect(asset, startsWith('packages/anthology/'));
+        final String path = asset.substring('packages/anthology/'.length);
+        expect(File('pubspec.yaml').readAsStringSync(), contains('- $path'));
+        final String text = File(path).readAsStringSync();
+        for (final String phrase in phrases) {
+          expect(text, contains(phrase));
+        }
+      },
+      // Reads the checkout; a browser test serves no files.
+      testOn: 'vm',
+    );
+  }
+
+  test(
+    'the OFL notice covers every fallback font the hub fetches',
+    () {
+      final String lock = File(
+        'third_party/ANTfrastructure/linux/scripts/05-frameworks/flutter/fallback-fonts.lock',
+      ).readAsStringSync();
+      final Set<String> fetched = <String>{
+        for (final RegExpMatch url in RegExp(
+          r'fonts\.gstatic\.com/s/([a-z0-9]+)/',
+        ).allMatches(lock))
+          url[1]!,
+      };
+      expect(<String>{
+        for (final String family in fallbackFontFamilies)
+          family.toLowerCase().replaceAll(' ', ''),
+      }, fetched);
+    },
+    // Reads the hub's checkout.
     testOn: 'vm',
   );
 }

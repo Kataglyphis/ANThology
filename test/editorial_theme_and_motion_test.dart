@@ -9,6 +9,7 @@ import 'package:anthology/Widgets/Motion/reveal.dart';
 import 'package:anthology/Widgets/Status/status_widgets.dart';
 import 'package:anthology/app_shell.dart';
 import 'package:anthology/material_compatibility.dart';
+import 'package:anthology_test_support/text_contrast.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -69,7 +70,10 @@ void main() {
             ),
           ),
         );
-        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        await expectLater(
+          tester,
+          meetsGuideline(const TextContrastGuideline()),
+        );
         final ColorScheme scheme = Theme.of(
           tester.element(find.text('camera failed')),
         ).colorScheme;

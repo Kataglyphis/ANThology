@@ -39,6 +39,16 @@ void main() {
     expect(s.getFullPathToGithubRepo('ANThology').path, 'ada/ANThology');
   });
 
+  test('without a GitHub account a repository has no address', () {
+    final UserSettings s = parseKataglyphisProfile(<String, dynamic>{
+      ...profile,
+      'links': <String, dynamic>{},
+    });
+    expect(() => s.getFullPathToGithubRepo('ANThology'), throwsStateError);
+    s.socialMediaLinksConfig = null;
+    expect(() => s.getFullPathToGithubRepo('ANThology'), throwsStateError);
+  });
+
   test('a link must be a full https URL', () {
     expect(linkConfig('https://www.paypal.me/Ada').path, 'Ada');
     expect(() => linkConfig('http://example.org/a'), throwsFormatException);

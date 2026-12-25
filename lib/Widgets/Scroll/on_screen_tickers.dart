@@ -1,4 +1,4 @@
-import 'package:flutter/rendering.dart';
+import 'package:anthology/Widgets/Scroll/in_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Runs [child]'s animations only while some of it shows in the enclosing scrollable.
@@ -44,27 +44,8 @@ class _OnScreenTickersState extends State<OnScreenTickers> {
 
   void _check() {
     if (!mounted) return;
-    final ScrollPosition? position = _position;
-    final RenderObject? box = context.findRenderObject();
-    if (position == null ||
-        !position.hasPixels ||
-        !position.hasViewportDimension ||
-        box is! RenderBox ||
-        !box.hasSize) {
-      return;
-    }
-    final RenderAbstractViewport? viewport = RenderAbstractViewport.maybeOf(
-      box,
-    );
-    if (viewport == null) return;
-    final double start = viewport.getOffsetToReveal(box, 0).offset;
-    final double extent = position.axis == Axis.vertical
-        ? box.size.height
-        : box.size.width;
-    final bool onScreen =
-        start < position.pixels + position.viewportDimension &&
-        start + extent > position.pixels;
-    if (onScreen == _onScreen) return;
+    final bool? onScreen = isInView(context, _position);
+    if (onScreen == null || onScreen == _onScreen) return;
     setState(() => _onScreen = onScreen);
     widget.onChanged?.call(onScreen);
   }

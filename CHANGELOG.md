@@ -4,6 +4,8 @@
 
 ### Changed
 
+- The flags of the lint gates stand once, in `quality-report.toml`. The push hook now runs the ratchets and the check of
+  `AGENTS.md` too, as CI does.
 - `csv` 9: a number that would lose digits stays text. The table's own reader does not convert, so nothing else changes.
 - `kataglyphisTheme` replaces `editorialTheme`: the brand's own colours, square flat parts and large titles, as on the
   slides. A test holds the colours to the hub's `brand.css`. Another colour from the shell's menu keeps the shapes. The old
@@ -29,9 +31,45 @@
   `dismissBootOverlay()` before `runApp`, which showed an empty white page in between; they drop that call.
 - Escape closes the command palette without an error where it sits above the navigator, as in both apps.
 - Messages in a `ChatMessageList` stand apart, and the visitor's own are in the calmer tone of the chosen buttons.
+- `SettingsLoader.loadShared` loads what both apps start from: the app and blog settings, the owner's profile and one file of
+  the app's own, as a typed record (`SharedSettings<T>`). It still read the old user settings file, so no app called it.
+  `parseUserSettings` is gone.
+- The documentation button and the palette's documentation command open the whole address. They dropped its query and fragment.
+- An app's name and title are German under every German locale. Under one with a country, such as `de_AT`, they were English.
+
+### Removed
+
+- Six Dart files that no app reached: `DataList`, `BlockEntryList` and the stubs behind the old download and open buttons
+  (`download_stub.dart`, `download_web.dart`, `open_stub.dart`, `open_web.dart`).
+- The portrait of the about-me page (226 KB). Both apps show the same picture from the Kataglyphis repository.
+- The private lookup of the hub (`scripts/lib/find-hub.sh`) with its test and CI job. `run-dart-checks.sh` and `renovate-local.sh`
+  use the bootstrap every consumer has. `--hub` goes with it: set `ANTFRASTRUCTURE_DIR`. A clone beside the checkout is
+  no longer found by itself.
+- `.github/actionlint.yaml` and `.github/FUNDING.yml`. The hub's lint gate brings the runner labels, and the account's `.github`
+  repository the sponsor link.
 
 ### Added
 
+- `assets/documents/blog/shared_posts.json` describes the three posts of this package, which both apps described by hand, and
+  `WorleyNoiseTextures.zip` lies beside them. An app names a post with `"shared": true` in its `blog_settings.json` and can add
+  files of its own. The zip's text reads "Use it for your own projects.": the apps' entries had "you own".
+- `expectSharedSettings` in `anthology_test_support` checks the settings an app ships, with every file they name.
+- `TextContrastGuideline` in `anthology_test_support` measures contrast with a text's own colour, also under an opacity, a
+  gradient or a filter, and `appGuidelines` uses it. Flutter's check took thin letters for grey and overlooked a weak word
+  among strong ones. Large text starts at 24 px, or 19 px in bold, as WCAG counts; Flutter starts at 18 and 14.
+- Small helpers that the apps wrote again: `RetriedLoad` keeps what a load gives and forgets a failed one, from OmniAccelerANT;
+  `BrowserHelper.open` takes a whole `Uri`; `matchesWords` is the search by words of the palette and the tables; `isInView`
+  tells whether a widget shows in its scrollable.
+- `anthology_test_support` holds the frame-time run, its driver and the test for square corners, which both apps kept for
+  themselves: `registerPerformanceTests`, `performanceDriver` with the median over several drives, and
+  `registerSquareCornersTest`. The package now depends on `integration_test`.
+- The tests of this package's classes that only jotrockenmitlocken had: the fields of posts and reviews, the page configs,
+  `FileTable`, the order of the colours and a missing GitHub account.
+- `CsvCollectionPage` and `CsvCollectionList` show a CSV file as a `CsvCollection` describes it: the columns' widths, what a cell
+  makes of its text, the links to reviews, the first order and what stands above the table. A new collection needs no
+  classes of its own.
+- `registerFallbackFontLicenses()` with the OFL text of the fallback fonts, which each app kept for itself. An app that serves the
+  fonts calls it.
 - A Markdown page plays films: a still picture inside a link to a bundled `.mp4` or `.webm` gets a play button. On the web the film plays in the page, in the browser's own player and silent at first, and nothing
   of it loads before the press; elsewhere it opens in the system's player (`FilmPlayer`).
 - `SkillTable` links skills to projects: with `projectsOf`, a skill that has some becomes a button for a small card
@@ -102,6 +140,11 @@
 - `LandingPageEntry` lays out again: its file row is measured for its width, which the row's new type icon made
   impossible; `FileTile(typeIcon: false)` is the measurable row. The copy buttons take 48 px taps, as the tap-target
   guideline asks.
+- The button for another quote on `FeaturedQuote` takes 48 px taps as well; it took 40.
+- Light code blocks on a Markdown page sit on their highlight theme's own `#fefefe`, as the dark ones sit on `#2b2b2b`. On
+  `#eff1f3` its red, brown and blue were too weak, the blue with 4.0:1.
+- `registerAppLayoutTests` looks at loaded pages. A file that an earlier test had read never arrived in the next one, and the
+  guidelines gave a page no time to load after its first frame, so they judged jotrockenmitlocken's blog post as a spinner.
 - `BackToTop` hands its child the constraints it was given, so a page whose content is narrow no longer shrinks to it.
 - The footer's "external links" heading wraps instead of overflowing a phone at large text, and `registerAppLayoutTests` now scrolls each page to its end, so the footer and everything else below the fold are laid out at every size it checks.
 - `KataglyphisAppShell` builds its themes again only when the builder, seed colour or font changes. A theme with

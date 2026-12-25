@@ -8,7 +8,7 @@ dependencies move. Every command, with where it runs: [AGENTS.md § 5](../AGENTS
 [Install Flutter/Dart](https://docs.flutter.dev/get-started/install). CI takes Flutter from the
 family image instead, and its version must satisfy the `flutter:` floor in `pubspec.yaml`.
 
-The scripts under `scripts/` need an ANTfrastructure checkout: the submodule, or a sibling clone.
+The scripts under `scripts/` need the ANTfrastructure submodule.
 
 ```sh
 git clone --recurse-submodules --branch develop https://github.com/Kataglyphis/ANThology.git
@@ -17,9 +17,8 @@ bash scripts/run-dart-checks.sh   # the Dart gate CI runs: pub get, format, anal
 bash scripts/run-dart-checks.sh --test-platform chrome   # the same, the tests in Chrome
 ```
 
-`scripts/lib/find-hub.sh` looks for the hub in this order: `--hub`, `$ANTFRASTRUCTURE_DIR`, the
-submodule, `./antfrastructure-tools`, then a sibling clone. When none holds the tool, the scripts
-print every path they tried and the `git clone` that fixes it.
+`ANTFRASTRUCTURE_DIR` points them at another checkout of the hub. When a tool is missing there, the
+scripts print the path they tried and the command that fixes it.
 
 ## Tips
 
@@ -51,16 +50,23 @@ and bytes, or `null` when the dialog is cancelled; Windows filters by extensions
 dialog with `FakeFileActions` from `anthology_test_support`.
 
 The dev-only package under `packages/anthology_test_support` registers layout checks and taps the
-real bottom navigation, brightness and language buttons. Consumers provide their app factory,
-route list and navigation target; see its
+real bottom navigation, brightness and language buttons. It measures contrast and frame times. It also
+finds rounded corners. Consumers provide their app factory, route list and navigation target; see its
 [README](https://github.com/Kataglyphis/ANThology/blob/develop/packages/anthology_test_support/README.md).
 
-## Pages, commands and the owner's profile
+## Pages, commands, settings and the owner's profile
 
 - `ContentPage` lays out a page of an app's own content. Its `builder` learns whether the screen is wide.
+- `CsvCollectionPage` shows a CSV file as a searchable table. A `CsvCollection` describes it: the title, the
+  order of the rows and one `CsvColumn` for each column of the file. `CsvColumn.review` links a row to its review.
 - `CommandPalette` goes into `KataglyphisAppShell.overlayBuilder`. `shared_commands.dart` builds the
   commands both apps have: footer pages, posts, theme, languages and profiles. The app adds its own pages. Ctrl+K,
   Cmd+K or `CommandPalette.open` shows them, and `"paletteButton": true` in the app settings puts a button into the app bar.
+- `SettingsLoader.loadShared` reads what an app starts from: `app_settings.json` and `blog_settings.json` in its
+  `assets/settings/`, the owner's profile, and one file of its own.
+- `assets/documents/blog/shared_posts.json` describes the posts of this package. An app shows one with an entry in its
+  `blog_settings.json`: `{"routingName": "/aiBlog", "shared": true}`. Files in the entry's `docsDesc` come before the
+  shared ones. Any other field replaces the shared one.
 - `parseKataglyphisProfile` reads `profile.json` of the
   [Kataglyphis repository](https://github.com/Kataglyphis/Kataglyphis). The app mounts that repository as a submodule
   at `third_party/Kataglyphis` and lists `profile/` and `profile/skills/` in its assets.
@@ -72,16 +78,10 @@ what is behind. How it works, `--apply`, the token and WSL:
 [ANTfrastructure's `dependency-updates.md`](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/dependency-updates.md).
 
 ```sh
-bash scripts/linux/renovate-local.sh                          # report (managers detected from the tree)
-bash scripts/linux/renovate-local.sh --hub ../ANTfrastructure # if it cannot find the hub
-bash scripts/linux/renovate-local.sh --managers pub           # narrow it
+bash scripts/linux/renovate-local.sh                 # report (managers detected from the tree)
+bash scripts/linux/renovate-local.sh --managers pub  # narrow it
 ```
 
 With `--apply`, Renovate can update `pubspec.yaml` and the recorded
 `third_party/ANTfrastructure` gitlink to its remote default tip. A real apply initializes a
-missing pinned hub through the copied shared bootstrap. To review the plan first with
-`--apply --dry-run`, initialize that checkout or provide an existing hub with `--hub`; a
-preview never clones it. The copied Git mode helper selects Windows Git when WSL opens a
-Windows-authored checkout. An explicit invalid `--hub` still fails rather than falling back.
-`bash scripts/tests/test-renovate-wrapper.sh` checks those lookup and bootstrap rules with a local
-Git remote; its repository setup is shared from ANTfrastructure's `renovate-bootstrap-fixture.sh`.
+missing pinned hub itself; a preview with `--apply --dry-run` never does, so initialize the submodule first.

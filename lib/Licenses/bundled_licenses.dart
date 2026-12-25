@@ -5,6 +5,16 @@ import 'package:flutter/services.dart';
 const String robotoLicenseAsset =
     'packages/anthology/assets/fonts/Roboto/LICENSE.txt';
 
+/// The OFL text of the Noto fonts an app's web build serves under `fallback-fonts/`.
+const String fallbackFontLicenseAsset =
+    'packages/anthology/assets/licenses/noto-fallback-fonts-OFL.txt';
+
+/// The families of the hub's `fallback-fonts.lock`, as the licences page lists them.
+const List<String> fallbackFontFamilies = <String>[
+  'Noto Color Emoji',
+  'Noto Sans Symbols 2',
+];
+
 /// One licence entry for [packages], its text read from [bundle] at [assetKey].
 Stream<LicenseEntry> assetLicense(
   AssetBundle bundle,
@@ -22,6 +32,15 @@ void registerAssetLicense(
 }) {
   LicenseRegistry.addLicense(
     () => assetLicense(bundle ?? rootBundle, packages, assetKey),
+  );
+}
+
+/// Registers the licence of the fallback fonts; for an app that ships them, as this package does not.
+void registerFallbackFontLicenses({AssetBundle? bundle}) {
+  registerAssetLicense(
+    fallbackFontFamilies,
+    fallbackFontLicenseAsset,
+    bundle: bundle,
   );
 }
 

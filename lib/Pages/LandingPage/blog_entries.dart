@@ -15,6 +15,7 @@ import 'package:anthology/Widgets/Scroll/load_when_near.dart';
 import 'package:anthology/Widgets/Scroll/on_screen_tickers.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:anthology/locale_helpers.dart';
 
 /// The blog's posts one under the other, each a card with its picture, its date and reading time, its source and its file.
 /// Requires [AnthologyLocalizations.delegate] on the enclosing [MaterialApp].
@@ -67,9 +68,11 @@ class _BlogEntry extends StatelessWidget {
     final AnthologyLocalizations l10n = AnthologyLocalizations.of(context)!;
     final TextTheme text = Theme.of(context).textTheme;
     final ColorScheme scheme = Theme.of(context).colorScheme;
-    final String label = Localizations.localeOf(context).languageCode == 'de'
-        ? entry.shortDescriptionDE
-        : entry.shortDescriptionEN;
+    final String label = localizedValue(
+      context,
+      de: entry.shortDescriptionDE,
+      en: entry.shortDescriptionEN,
+    );
     final Widget image = ClipRRect(
       borderRadius: kataglyphisCorners,
       child: AspectRatio(

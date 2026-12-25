@@ -15,12 +15,12 @@ import 'package:anthology/app_attributes.dart';
 import 'package:anthology/app_shell.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:anthology/material_compatibility.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/test_app_attributes.dart';
+import 'support/url_launches.dart';
 
 class _RailPage extends NavBarPageConfig {
   _RailPage(this.route, this.label);
@@ -76,6 +76,7 @@ Future<GoRouter> _pumpFrame(
   Size size = const Size(1000, 700),
   String? docsUrl,
   int first = 0,
+  Locale? locale,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -108,8 +109,9 @@ Future<GoRouter> _pumpFrame(
       ),
       routerConfig: router,
       builder: anthologyMaterialBuilder,
+      locale: locale,
       localizationsDelegates: anthologyLocalizationsDelegates,
-      supportedLocales: AnthologyLocalizations.supportedLocales,
+      supportedLocales: [?locale, ...AnthologyLocalizations.supportedLocales],
     ),
   );
   await tester.pumpAndSettle();
@@ -207,25 +209,22 @@ void main() {
     testWidgets(
       'the app bar opens the documentation, ${size.width.toInt()} px',
       (tester) async {
-        final List<String> opened = [];
-        const channel = MethodChannel('plugins.flutter.io/url_launcher');
-        final messenger = tester.binding.defaultBinaryMessenger;
-        messenger.setMockMethodCallHandler(channel, (call) async {
-          opened.add((call.arguments as Map)['url'] as String);
-          return true;
-        });
-        addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
-        await _pumpFrame(
-          tester,
-          size: size,
-          docsUrl: 'https://docs.example.com/start/',
-        );
+        final List<String> opened = recordUrlLaunches(tester);
+        const url = 'https://docs.example.com/start/?v=2#first';
+        await _pumpFrame(tester, size: size, docsUrl: url);
         await tester.tap(button);
         await tester.pumpAndSettle();
-        expect(opened, ['https://docs.example.com/start/']);
+        expect(opened, [url]);
       },
     );
   }
+
+  testWidgets('the app bar carries the German name in Austria too', (
+    tester,
+  ) async {
+    await _pumpFrame(tester, locale: const Locale('de', 'AT'));
+    expect(find.text('TestDE'), findsOneWidget);
+  });
 
   testWidgets('an app without a documentation site shows no such button', (
     tester,

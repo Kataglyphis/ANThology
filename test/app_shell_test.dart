@@ -518,6 +518,23 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsNothing);
   });
 
+  // An app saves the choice as an index, so a colour that moves would change what a visitor chose.
+  test('each colour a visitor chooses from keeps its place', () {
+    const List<String> places = <String>[
+      'baseColor',
+      'indigo',
+      'blue',
+      'green',
+      'yellow',
+      'orange',
+      'deepOrange',
+      'pink',
+    ];
+    for (final (int index, String name) in places.indexed) {
+      expect(ColorSeed.values[index].name, name);
+    }
+  });
+
   testWidgets('handleLanguageSelect moves MaterialApp.locale', (
     WidgetTester tester,
   ) async {
@@ -552,6 +569,25 @@ void main() {
     );
   });
 
+  testWidgets('a German locale with a country gets the German title', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      _shell(
+        () async => (_appSettings(), _userSettings()),
+        fallbackLocales: const <Locale>[Locale('de', 'AT')],
+      ),
+    );
+    await tester.pumpAndSettle();
+    final MaterialApp app = tester.widget<MaterialApp>(
+      find.byType(MaterialApp),
+    );
+    expect(
+      app.onGenerateTitle!(tester.element(find.text('locale=de_AT'))),
+      'TitelDe',
+    );
+  });
+
   testWidgets('a missing supportedLocales falls back instead of crashing', (
     WidgetTester tester,
   ) async {
@@ -577,7 +613,7 @@ void main() {
 
     // A bare Material here has no Directionality ancestor and would throw while reporting.
     expect(tester.takeException(), isNull);
-    expect(find.text('Failed to load application settings'), findsOneWidget);
+    expect(find.text('The app could not start'), findsOneWidget);
     expect(find.textContaining('bad settings json'), findsOneWidget);
   });
 

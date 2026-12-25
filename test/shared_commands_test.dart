@@ -8,6 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/url_launches.dart';
+
 void main() {
   late GoRouter router;
   late BuildContext context;
@@ -50,6 +52,17 @@ void main() {
     filterCommands(commands, 'impressum').first.run();
     await tester.pumpAndSettle();
     expect(find.text('imprint'), findsOneWidget);
+  });
+
+  testWidgets('the documentation opens at its whole address', (tester) async {
+    final List<String> opened = recordUrlLaunches(tester);
+    await pump(tester, 'en');
+    const String url = 'https://docs.example.com/start/?v=2#first';
+    final PaletteCommand docs = docsCommand(context, url);
+    expect(docs.detail, 'docs.example.com');
+    docs.run();
+    await tester.pumpAndSettle();
+    expect(opened, <String>[url]);
   });
 
   testWidgets('the switches offer the other brightness and languages', (

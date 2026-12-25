@@ -1,4 +1,4 @@
-import 'package:flutter/rendering.dart';
+import 'package:anthology/Widgets/Scroll/in_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Builds [child] only once it comes within [margin] (a share of the screen) of the enclosing scrollable's view,
@@ -48,26 +48,7 @@ class _LoadWhenNearState extends State<LoadWhenNear> {
 
   void _check() {
     if (!mounted || _near) return;
-    final ScrollPosition? position = _position;
-    final RenderObject? box = context.findRenderObject();
-    if (position == null ||
-        !position.hasPixels ||
-        !position.hasViewportDimension ||
-        box is! RenderBox ||
-        !box.hasSize) {
-      return;
-    }
-    final RenderAbstractViewport? viewport = RenderAbstractViewport.maybeOf(
-      box,
-    );
-    if (viewport == null) return;
-    final double start = viewport.getOffsetToReveal(box, 0).offset;
-    final double ahead = position.viewportDimension * widget.margin;
-    final double extent = position.axis == Axis.vertical
-        ? box.size.height
-        : box.size.width;
-    if (start < position.pixels + position.viewportDimension + ahead &&
-        start + extent > position.pixels - ahead) {
+    if (isInView(context, _position, margin: widget.margin) ?? false) {
       _position?.removeListener(_check);
       _position = null;
       setState(() => _near = true);

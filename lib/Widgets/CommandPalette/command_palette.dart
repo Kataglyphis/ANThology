@@ -1,4 +1,5 @@
 import 'package:anthology/Theme/kataglyphis_brand.dart';
+import 'package:anthology/word_search.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,18 +29,16 @@ List<PaletteCommand> filterCommands(
   List<PaletteCommand> commands,
   String query,
 ) {
-  final List<String> words = query
-      .toLowerCase()
-      .split(RegExp(r'\s+'))
-      .where((String w) => w.isNotEmpty)
-      .toList();
-  if (words.isEmpty) return commands;
-  String haystack(PaletteCommand c) =>
-      <String>[c.title, ...c.keywords, ?c.detail].join(' ').toLowerCase();
+  final String? first = searchWords(query).firstOrNull;
+  if (first == null) return commands;
   final List<PaletteCommand> hits = commands
-      .where((PaletteCommand c) => words.every(haystack(c).contains))
+      .where(
+        (PaletteCommand c) => matchesWords(
+          query,
+          <String>[c.title, ...c.keywords, ?c.detail].join(' '),
+        ),
+      )
       .toList();
-  final String first = words.first;
   hits.sort((PaletteCommand a, PaletteCommand b) {
     final int ra = a.title.toLowerCase().startsWith(first) ? 0 : 1;
     final int rb = b.title.toLowerCase().startsWith(first) ? 0 : 1;

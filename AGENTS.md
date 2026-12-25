@@ -13,17 +13,18 @@ routing, decoration and media widgets, the l10n catalogue and the assets both ap
 | Path | What lives there |
 | --- | --- |
 | `lib/app_shell.dart`, `lib/app_settings.dart`, `lib/app_attributes.dart`, `lib/blog_page_config.dart` | The entry points an app wires its settings, attributes and blog config into |
-| `lib/settings_loader.dart`, `lib/kataglyphis_profile.dart` | The settings and owner profile apps boot from |
+| `lib/settings_loader.dart`, `lib/kataglyphis_profile.dart` | The settings, shared posts and owner profile apps boot from |
+| `lib/locale_helpers.dart`, `lib/json_helpers.dart`, `lib/retried_load.dart`, `lib/word_search.dart` | Small helpers for both apps: German texts, required JSON fields, a load that is tried again, a search by words |
 | `lib/Boot/` | `dismissBootOverlay()` for the hub's shared web shell; a no-op off the web |
-| `lib/Licenses/` | `registerAnthologyLicenses()` and `registerAssetLicense()`: licence texts pub's NOTICES omits |
+| `lib/Licenses/` | `registerAnthologyLicenses()`, `registerFallbackFontLicenses()` and `registerAssetLicense()`: licence texts pub's NOTICES omits |
 | `lib/Decoration/`, `lib/Layout/`, `lib/Media/`, `lib/Pages/`, `lib/Routing/`, `lib/SocialMedia/`, `lib/Url/`, `lib/Widgets/` | Decoration, layout, media and file widgets, the pages, go_router, social icons, links, chat, agent and palette widgets, motion, back to top, reading progress |
 | `lib/Theme/` | `kataglyphisTheme`, the family's look, which an app passes to the shell's `themeBuilder`, and the brand's colours |
 | `lib/Sqlite/` | `loadSqlite3`: FFI natively, `sqlite3.wasm` over IndexedDB or in memory on the web |
 | `lib/Testing/` | `loadAnthologyFonts()` for widget tests that measure real text |
 | `lib/l10n/` | The en/de/fr `.arb` catalogues and the committed generated Dart |
-| `packages/anthology_test_support/` | Dev-only layout and navigation contracts both apps run, and `FakeFileActions` |
+| `packages/anthology_test_support/` | Dev-only checks both apps run (layout, contrast, navigation, settings, frame times, corners) and the fakes |
 | `assets/` | The shared corpus, referenced as `packages/anthology/assets/...` |
-| `scripts/` | Wrappers that find the hub and run its Dart gate, docs build and Renovate driver |
+| `scripts/` | Wrappers that run the hub's Dart gate and Renovate driver |
 | `test/` | Widget and localisation tests |
 | `third_party/ANTfrastructure` | The hub submodule, on its `develop` branch |
 
@@ -64,8 +65,8 @@ runs it, so fix behaviour in the hub, never in the wrapper.
 - Route every file button through `lib/Media/Files/file_actions.dart`; `pickFile` is the one file-open dialog.
   Tests inject `FakeFileActions` under a `FileActionsScope`.
 - Keep `flutter_test` out of the production dependencies; `anthology_test_support` owns it.
-- Source `scripts/lib/find-hub.sh` for the hub lookup; never retype its search order.
-  `.antfrastructure-shared.manifest` declares only the copied bootstrap.
+- Source `scripts/lib/antfrastructure.sh` for the hub's path; never retype its lookup. The file is a copy that
+  `.antfrastructure-shared.manifest` declares. Change it in the hub.
 - Never `dart format .`: the gate formats tracked files, so a new `.dart` file escapes the format check
   until it is `git add`ed
   ([hub § dart format](third_party/ANTfrastructure/docs/cpp-and-python-tooling.md#dart-format-the-tracked-files-in-the-floors-style)).
@@ -92,7 +93,7 @@ The wrappers find the hub at `third_party/ANTfrastructure` after `git submodule 
 | --- | --- | --- |
 | Dart gate (VM) | `bash scripts/run-dart-checks.sh` | CI image |
 | Dart gate (Chrome) | `bash scripts/run-dart-checks.sh --test-platform chrome` | CI image |
-| Lint gates | `bash third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh "$(pwd)" --ratchets --agents-drift` | host |
+| Lint gates | `bash third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh "$(pwd)"` | host |
 | Docs site | `DOCS_BUILDER=markdown DOCS_API=dartdoc bash third_party/ANTfrastructure/linux/scripts/docs-site.sh build` | CI image |
 | After editing a `lib/l10n/*.arb` | `flutter gen-l10n`; commit the generated Dart | CI image |
 | What is behind | `GITHUB_COM_TOKEN="$(gh auth token)" bash scripts/linux/renovate-local.sh` | host |

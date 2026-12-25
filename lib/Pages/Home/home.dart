@@ -16,6 +16,7 @@ import 'package:anthology/Routing/navigation_bars.dart';
 import 'package:anthology/Routing/screen_configurations.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:anthology/app_attributes.dart';
+import 'package:anthology/locale_helpers.dart';
 
 class Home extends StatefulWidget {
   const Home({
@@ -70,7 +71,7 @@ class HomeState extends State<Home> {
     widget.navigationShell.goBranch(index);
   }
 
-  PreferredSizeWidget _createAppBar(Locale currentLocale) {
+  PreferredSizeWidget _createAppBar() {
     var buttonNames = widget.appAttributes.homeConfig.getButtonNames(context);
     final bool phone =
         !widget.appAttributes.showMediumSizeLayout &&
@@ -80,9 +81,13 @@ class HomeState extends State<Home> {
         widget.appAttributes.appSettings.paletteButton &&
         CommandPalette.isAvailable(context);
     return AppBar(
-      title: (currentLocale == const Locale('de'))
-          ? Text(widget.appAttributes.appSettings.appNameDe)
-          : Text(widget.appAttributes.appSettings.appNameEn),
+      title: Text(
+        localizedValue(
+          context,
+          de: widget.appAttributes.appSettings.appNameDe,
+          en: widget.appAttributes.appSettings.appNameEn,
+        ),
+      ),
       actionsPadding: const EdgeInsets.only(right: 8),
       actions: [
         if (palette) const PaletteButton(),
@@ -184,7 +189,7 @@ class HomeState extends State<Home> {
                   scaffoldKey: widget.scaffoldKey,
                   animationController: widget.controller,
                   railAnimation: widget.appAttributes.railAnimation,
-                  appBar: _createAppBar(Localizations.localeOf(context)),
+                  appBar: _createAppBar(),
                   body: Expanded(child: widget.navigationShell),
                   navigationRail: _rail(context, extended: extended),
                   navigationBar: NavigationBars(

@@ -1,266 +1,240 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:anthology/blog_page_config.dart';
+import 'package:anthology/kataglyphis_profile.dart';
 import 'package:anthology/my_two_cents_config.dart';
-import 'package:anthology/app_settings.dart';
 import 'package:anthology/settings_loader.dart';
-import 'package:anthology/user_settings.dart';
 
-const _userPath = '/settings/user.json';
-const _appPath = '/settings/app.json';
-const _blogPath = '/settings/blog.json';
-const _twoCentsPath = '/settings/twocents.json';
+const String _ownPath = 'assets/settings/own.json';
 
-Map<String, dynamic> _validUserSettingsMap() => {
-  'businessEmail': 'test@example.com',
-  'myQuotation': 'Carpe diem',
-  'firstName': 'John',
-  'lastName': 'Doe',
-  'assetPathImgOfMe': 'assets/images/me.jpg',
-  'aboutMeFileDe': 'assets/documents/about_de.md',
-  'aboutMeFileEn': 'assets/documents/about_en.md',
-  'socialMediaLinksConfig': {
-    'GitHub': {'host': 'github.com', 'path': '/johndoe'},
-  },
+Map<String, dynamic> _post(
+  String route,
+  String title, {
+  List<String> files = const <String>[],
+}) => <String, dynamic>{
+  'routingName': route,
+  'shortDescriptionEN': title,
+  'shortDescriptionDE': title,
+  'filePath': 'assets/documents/blog/post.md',
+  'imageDir': 'assets/images/blog',
+  'githubRepo': 'repo',
+  'landingPageEntryImagePath': 'assets/images/blog/entry.jpg',
+  'lastModified': '01.01.2024',
+  'fileTitle': 'post.pdf',
+  'fileAdditionalInfo': 'PDF version',
+  'fileBaseDir': 'assets/documents/blog/',
+  'docsDesc': _files(files),
 };
 
-Map<String, dynamic> _validAppSettingsMap() => {
-  'appNameDe': 'MeinBlog',
-  'appNameEn': 'MyBlog',
-  'appTitleDe': 'Willkommen',
-  'appTitleEn': 'Welcome',
-  'disableFooter': false,
-  'supportedLocales': ['de', 'en'],
-};
-
-List<Map<String, dynamic>> _validBlogSettingsList() => [
-  {
-    'routingName': '/myBlog',
-    'shortDescriptionEN': 'A short description',
-    'shortDescriptionDE': 'Eine kurze Beschreibung',
-    'filePath': 'assets/documents/blog/myBlog.md',
-    'imageDir': 'assets/images/myBlog',
-    'githubRepo': 'myRepo',
-    'landingPageEntryImagePath': 'assets/images/myBlog/entry.jpg',
-    'landingPageEntryImageCaptioning': 'Image caption',
-    'lastModified': '01.01.2024',
-    'fileTitle': 'MyBlog.pdf',
-    'fileAdditionalInfo': 'PDF version',
-    'fileBaseDir': 'assets/documents/blog/',
-    'docsDesc': <dynamic>[],
-  },
+List<Map<String, String>> _files(List<String> titles) => <Map<String, String>>[
+  for (final String title in titles)
+    <String, String>{'baseDir': 'files/', 'title': title, 'additionalInfo': ''},
 ];
 
-List<Map<String, dynamic>> _validTwoCentsSettingsList() => [
-  {
-    'routingName': '/books/myBook',
-    'filePath': 'assets/documents/books/myBook.md',
-    'imageDir': 'assets/images/books',
-    'mediaTitle': 'My Awesome Book',
-    'fileBaseDir': 'assets/documents/books/',
-    'docsDesc': <dynamic>[],
-  },
-];
-
-Map<String, String> _validMockFiles() => {
-  _userPath: jsonEncode(_validUserSettingsMap()),
-  _appPath: jsonEncode(_validAppSettingsMap()),
-  _blogPath: jsonEncode(_validBlogSettingsList()),
-  _twoCentsPath: jsonEncode(_validTwoCentsSettingsList()),
+/// The five files an app boots from, its own one last.
+Map<String, String> _settings() => <String, String>{
+  appSettingsPath: jsonEncode(<String, dynamic>{
+    'appNameDe': 'MeinBlog',
+    'appNameEn': 'MyBlog',
+    'appTitleDe': 'Willkommen',
+    'appTitleEn': 'Welcome',
+    'disableFooter': false,
+    'supportedLocales': <String>['de', 'en'],
+  }),
+  profilePath: jsonEncode(<String, dynamic>{
+    'firstName': 'Ada',
+    'lastName': 'Lovelace',
+    'businessEmail': 'ada@example.org',
+    'quotation': 'Q',
+    'photo': 'profile/photo.jpg',
+    'skills': <String, String>{'de': 'de.json', 'en': 'en.json'},
+    'links': <String, String>{},
+  }),
+  sharedPostsPath: jsonEncode(<Object>[_post('/shared', 'Shared')]),
+  blogSettingsPath: jsonEncode(<Object>[
+    _post('/own', 'Own'),
+    <String, dynamic>{'routingName': '/shared', 'shared': true},
+  ]),
+  _ownPath: jsonEncode(<String, int>{'answer': 42}),
 };
 
-SettingsLoader _loaderWith(Map<String, String> mockFiles) {
-  return SettingsLoader(
-    loadString: (path) async {
-      if (!mockFiles.containsKey(path)) {
-        throw Exception('Unexpected path: $path');
-      }
-      return mockFiles[path]!;
-    },
-  );
-}
-
-/// What jotrockenmitlocken boots from: the shared three plus its media reviews, in parallel.
-Future<
-  (AppSettings, UserSettings, List<BlogPageConfig>, List<MyTwoCentsConfig>)
->
-_loadAll(SettingsLoader loader) async {
-  final List<Object> results = await Future.wait<Object>([
-    loader.loadShared(
-      userSettingsPath: _userPath,
-      appSettingsPath: _appPath,
-      blogSettingsPath: _blogPath,
-    ),
-    loader.load(_twoCentsPath, parseMyTwoCentsConfigs),
-  ]);
-  final (appSettings, userSettings, blogConfigs) = results[0] as SharedSettings;
-  return (
-    appSettings,
-    userSettings,
-    blogConfigs,
-    results[1] as List<MyTwoCentsConfig>,
-  );
-}
-
-void main() {
-  group('SettingsLoader.loadShared + load', () {
-    test('all 4 JSON files valid → returns correct tuple types', () async {
-      final loader = _loaderWith(_validMockFiles());
-
-      final result = await _loadAll(loader);
-
-      expect(result.$1, isA<AppSettings>());
-      expect(result.$2, isA<UserSettings>());
-      expect(result.$3, isA<List<BlogPageConfig>>());
-      expect(result.$4, isA<List<MyTwoCentsConfig>>());
-    });
-
-    test('all 4 JSON files valid → values match injected data', () async {
-      final loader = _loaderWith(_validMockFiles());
-
-      final result = await _loadAll(loader);
-
-      final appSettings = result.$1;
-      final userSettings = result.$2;
-      final blogConfigs = result.$3;
-      final twoCentsConfigs = result.$4;
-
-      expect(appSettings.appNameDe, 'MeinBlog');
-      expect(appSettings.disableFooter, false);
-      expect(userSettings.firstName, 'John');
-      expect(userSettings.lastName, 'Doe');
-      expect(userSettings.myName, 'John Doe');
-      expect(blogConfigs.length, 1);
-      expect(blogConfigs.single.routingName, '/myBlog');
-      expect(twoCentsConfigs.length, 1);
-      expect(twoCentsConfigs.single.routingName, '/books/myBook');
-    });
-
-    test('file loading fails → error propagated', () async {
-      final error = Exception('Network error');
-      final loader = SettingsLoader(
-        loadString: (path) async {
-          if (path == _blogPath) throw error;
-          return (_validMockFiles())[path]!;
-        },
-      );
-
-      expect(() => _loadAll(loader), throwsA(error));
-    });
-
-    test('user settings JSON malformed → error with descriptive log', () async {
-      final files = Map<String, String>.from(_validMockFiles());
-      files[_userPath] = '{invalid json';
-
-      final loader = _loaderWith(files);
-
-      expect(() => _loadAll(loader), throwsA(isA<FormatException>()));
-    });
-
-    test('app settings JSON malformed → error with descriptive log', () async {
-      final files = Map<String, String>.from(_validMockFiles());
-      files[_appPath] = '{invalid json';
-
-      final loader = _loaderWith(files);
-
-      expect(() => _loadAll(loader), throwsA(isA<FormatException>()));
-    });
-
-    test('blog settings JSON malformed → error with descriptive log', () async {
-      final files = Map<String, String>.from(_validMockFiles());
-      files[_blogPath] = '{invalid json';
-
-      final loader = _loaderWith(files);
-
-      expect(() => _loadAll(loader), throwsA(isA<FormatException>()));
-    });
-
-    test(
-      'two cents settings JSON malformed → error with descriptive log',
-      () async {
-        final files = Map<String, String>.from(_validMockFiles());
-        files[_twoCentsPath] = '{invalid json';
-
-        final loader = _loaderWith(files);
-
-        expect(() => _loadAll(loader), throwsA(isA<FormatException>()));
-      },
+Future<SharedSettings<int>> _load(Future<String> Function(String) loadString) =>
+    SettingsLoader(loadString: loadString).loadShared(
+      _ownPath,
+      (Object? json) => (json as Map<String, dynamic>)['answer'] as int,
     );
 
-    test('empty blog settings array → empty list', () async {
-      final files = Map<String, String>.from(_validMockFiles());
-      files[_blogPath] = jsonEncode(<Map<String, dynamic>>[]);
+List<String> _titles(BlogPageConfig post) => <String>[
+  for (final Map<String, String> file in post.docsDesc) file['title']!,
+];
 
-      final loader = _loaderWith(files);
-
-      final result = await _loadAll(loader);
-
-      expect(result.$3, isEmpty);
+void main() {
+  group('loadShared', () {
+    test('reads what both apps boot from and the app\'s own file', () async {
+      final Map<String, String> settings = _settings();
+      final List<String> read = <String>[];
+      final (app, user, posts, own) = await _load((String path) async {
+        read.add(path);
+        return settings[path]!;
+      });
+      expect(app.appNameDe, 'MeinBlog');
+      expect(user.myName, 'Ada Lovelace');
+      expect(
+        <String>[
+          for (final BlogPageConfig post in posts) post.shortDescriptionEN,
+        ],
+        <String>['Own', 'Shared'],
+      );
+      expect(own, 42);
+      expect(read, unorderedEquals(settings.keys));
     });
 
-    test('empty two cents settings array → empty list', () async {
-      final files = Map<String, String>.from(_validMockFiles());
-      files[_twoCentsPath] = jsonEncode(<Map<String, dynamic>>[]);
+    for (final String path in _settings().keys) {
+      test('$path: a missing file is reported as it was thrown', () {
+        final Exception error = Exception('no $path');
+        expect(
+          _load((String asked) async {
+            if (asked == path) throw error;
+            return _settings()[asked]!;
+          }),
+          throwsA(same(error)),
+        );
+      });
 
-      final loader = _loaderWith(files);
+      test('$path: malformed JSON is refused', () {
+        expect(
+          _load(
+            (String asked) async =>
+                asked == path ? '{invalid json' : _settings()[asked]!,
+          ),
+          throwsFormatException,
+        );
+      });
+    }
 
-      final result = await _loadAll(loader);
-
-      expect(result.$4, isEmpty);
+    // An unhandled error of a later file would fail this test.
+    test('the first of several failures is the one rethrown', () async {
+      await expectLater(
+        _load((String path) => Future<String>.error(path)),
+        throwsA(appSettingsPath),
+      );
     });
   });
 
-  group('SettingsLoader with custom loadString', () {
-    test('custom loadString is called with correct paths', () async {
-      final calledPaths = <String>[];
+  group('parseBlogPageConfigs', () {
+    final List<Object> sharedPosts = <Object>[
+      _post('/a', 'A', files: <String>['shared.zip']),
+      _post('/b', 'B'),
+    ];
 
-      final loader = SettingsLoader(
-        loadString: (path) async {
-          calledPaths.add(path);
-          return (_validMockFiles())[path]!;
-        },
-      );
-
-      await _loadAll(loader);
-
-      expect(calledPaths, contains(_userPath));
-      expect(calledPaths, contains(_appPath));
-      expect(calledPaths, contains(_blogPath));
-      expect(calledPaths, contains(_twoCentsPath));
-      expect(calledPaths.length, 4);
+    test('the app chooses its shared posts and their order', () {
+      final List<BlogPageConfig> posts = parseBlogPageConfigs(<Object>[
+        <String, dynamic>{'routingName': '/b', 'shared': true},
+      ], sharedPosts: sharedPosts);
+      expect(posts.single.shortDescriptionEN, 'B');
     });
 
-    test('can inject custom loader for testing', () async {
-      final customContents = {
-        _userPath: jsonEncode({
-          ..._validUserSettingsMap(),
-          'firstName': 'Custom',
-          'lastName': 'User',
-        }),
-        _appPath: jsonEncode({
-          ..._validAppSettingsMap(),
-          'appNameDe': 'CustomApp',
-        }),
-        _blogPath: jsonEncode([]),
-        _twoCentsPath: jsonEncode([]),
+    test('its files come before the shared ones, its fields replace them', () {
+      final BlogPageConfig post = parseBlogPageConfigs(<Object>[
+        <String, dynamic>{
+          'routingName': '/a',
+          'shared': true,
+          'lastModified': '02.02.2025',
+          'docsDesc': _files(<String>['cv.pdf']),
+        },
+      ], sharedPosts: sharedPosts).single;
+      expect(_titles(post), <String>['cv.pdf', 'shared.zip']);
+      expect(post.lastModified, '02.02.2025');
+      expect(post.shortDescriptionEN, 'A');
+    });
+
+    test('a complete entry stays the app\'s own, whatever its route', () {
+      final BlogPageConfig post = parseBlogPageConfigs(<Object>[
+        _post('/a', 'Own', files: <String>['own.pdf']),
+      ], sharedPosts: sharedPosts).single;
+      expect(post.shortDescriptionEN, 'Own');
+      expect(_titles(post), <String>['own.pdf']);
+    });
+
+    test('a route without a shared post is named', () {
+      for (final Object? shared in <Object?>[sharedPosts, null]) {
+        expect(
+          () => parseBlogPageConfigs(<Object>[
+            <String, dynamic>{'routingName': '/c', 'shared': true},
+          ], sharedPosts: shared),
+          throwsA(
+            isA<FormatException>().having(
+              (FormatException e) => e.message,
+              'message',
+              contains('/c'),
+            ),
+          ),
+        );
+      }
+    });
+
+    test('no entries are no posts', () {
+      expect(
+        parseBlogPageConfigs(<Object>[], sharedPosts: sharedPosts),
+        isEmpty,
+      );
+    });
+  });
+
+  test('parseMyTwoCentsConfigs reads each review', () {
+    final Map<String, String> review = <String, String>{
+      'routingName': '/books/a',
+      'filePath': 'a.md',
+      'imageDir': 'images',
+      'mediaTitle': 'A',
+      'fileBaseDir': 'files/',
+    };
+    expect(
+      <String>[
+        for (final MyTwoCentsConfig config in parseMyTwoCentsConfigs(<Object>[
+          review,
+          <String, String>{...review, 'mediaTitle': 'B'},
+        ]))
+          config.mediaTitle,
+      ],
+      <String>['A', 'B'],
+    );
+  });
+
+  test(
+    'every file the shared posts name is there and declared in pubspec.yaml',
+    () {
+      const String package = 'packages/anthology/';
+      final List<BlogPageConfig> posts = parseBlogPageConfigs(
+        jsonDecode(
+          File(sharedPostsPath.substring(package.length)).readAsStringSync(),
+        ),
+      );
+      final Set<String> pubspec = <String>{
+        for (final String line in File('pubspec.yaml').readAsLinesSync())
+          line.trim(),
       };
-
-      final loader = SettingsLoader(
-        loadString: (path) async {
-          return customContents[path]!;
-        },
-      );
-
-      final result = await _loadAll(loader);
-
-      expect(result.$1.appNameDe, 'CustomApp');
-      expect(result.$2.firstName, 'Custom');
-      expect(result.$2.lastName, 'User');
-      expect(result.$2.myName, 'Custom User');
-      expect(result.$3, isEmpty);
-      expect(result.$4, isEmpty);
-    });
-  });
+      expect(posts, isNotEmpty);
+      for (final BlogPageConfig post in posts) {
+        for (final String asset in <String>[
+          post.filePath,
+          post.landingPageEntryImagePath,
+          '${post.fileBaseDir}${post.fileTitle}',
+          for (final Map<String, String> file in post.docsDesc)
+            '${file['baseDir']}${file['title']}',
+        ]) {
+          expect(asset, startsWith(package), reason: post.routingName);
+          final String path = asset.substring(package.length);
+          expect(File(path).existsSync(), isTrue, reason: path);
+          final String folder = path.substring(0, path.lastIndexOf('/') + 1);
+          expect(pubspec, contains('- $folder'), reason: path);
+        }
+      }
+    },
+    // Reads the checkout; a browser test serves no files.
+    testOn: 'vm',
+  );
 }

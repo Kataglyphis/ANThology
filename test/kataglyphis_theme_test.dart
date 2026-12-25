@@ -15,6 +15,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:markdown_widget/markdown_widget.dart' show PreConfig;
 import 'package:material_ui/material_ui.dart';
 
 const String _brandCss = 'third_party/ANTfrastructure/shared/web/css/brand.css';
@@ -364,6 +365,22 @@ void main() {
       final BoxDecoration box =
           codeBlocks(dark: dark).decoration as BoxDecoration;
       expect(box.borderRadius, BorderRadius.zero);
+    }
+  });
+
+  test('every colour of a code block reads on its ground, light and dark', () {
+    for (final bool dark in <bool>[false, true]) {
+      final PreConfig block = codeBlocks(dark: dark);
+      final Color ground = (block.decoration as BoxDecoration).color!;
+      for (final MapEntry<String, TextStyle> token in block.theme.entries) {
+        if (token.value.color case final Color color) {
+          expect(
+            _contrast(color, ground),
+            greaterThanOrEqualTo(4.5),
+            reason: '${token.key}, dark: $dark',
+          );
+        }
+      }
     }
   });
 
