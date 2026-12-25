@@ -43,6 +43,9 @@
 
 ### Added
 
+- `CsvCollectionPage` and `CsvCollectionList` show a CSV file as a `CsvCollection` describes it: the columns' widths, what a cell
+  makes of its text, the links to reviews, the first order and what stands above the table. A new collection needs no
+  classes of its own.
 - `registerFallbackFontLicenses()` with the OFL text of the fallback fonts, which each app kept for itself. An app that serves the
   fonts calls it.
 - A Markdown page plays films: a still picture inside a link to a bundled `.mp4` or `.webm` gets a play button. On the web the film plays in the page, in the browser's own player and silent at first, and nothing

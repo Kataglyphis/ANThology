@@ -6,10 +6,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:anthology/Media/DataTable/anthology_table.dart';
+import 'package:anthology/Media/DataTable/csv_collection.dart';
 import 'package:anthology/Media/DataTable/csv_data_list.dart';
 import 'package:anthology/Media/DataTable/datacell_content_strategies.dart';
 import 'package:anthology/Media/DataTable/table_data.dart';
+import 'package:anthology/Pages/csv_collection_page.dart';
 import 'package:anthology/Widgets/Status/status_widgets.dart';
+import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:anthology/material_compatibility.dart';
+import 'package:anthology/my_two_cents_config.dart';
+
+import 'support/test_app_attributes.dart';
 
 class _Row extends TableData {
   _Row(this.cells);
@@ -49,6 +56,7 @@ Future<void> _pump(
   WidgetTester tester,
   Widget child, {
   double width = 1600,
+  Locale locale = const Locale('en'),
 }) async {
   tester.view.physicalSize = Size(width, 1200);
   tester.view.devicePixelRatio = 1;
@@ -63,7 +71,15 @@ Future<void> _pump(
     ],
   );
   addTearDown(router.dispose);
-  await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+  await tester.pumpWidget(
+    MaterialApp.router(
+      routerConfig: router,
+      locale: locale,
+      supportedLocales: AnthologyLocalizations.supportedLocales,
+      localizationsDelegates: anthologyLocalizationsDelegates,
+      builder: anthologyMaterialBuilder,
+    ),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -253,6 +269,143 @@ void main() {
     );
   });
 
+  group('CsvCollectionList', () {
+    testWidgets('a cell shows what its column makes of it', (tester) async {
+      await _pump(
+        tester,
+        _collection('Name,Genre,Rest\nAlien,Horror;Film,1979\n', const [
+          CsvColumn(width: 0.1),
+          CsvColumn(width: 0.2, format: _spaced),
+          CsvColumn(width: 0.3),
+        ]),
+      );
+      expect(find.text('Genre'), findsOneWidget);
+      final cells = _rows(tester).single.cells;
+      expect(
+        [for (final cell in cells) (_box(cell).child! as Text).data],
+        ['Alien', 'Horror, Film', '1979'],
+      );
+      expect(_box(cells[2]).width! / _box(cells[0]).width!, closeTo(3, 1e-9));
+    });
+
+    testWidgets('a review links the row of its title and leads the list', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        _collection('Title,Comment\nEmma,ignored\nDune,ignored\n', [
+          const CsvColumn(width: 0.5),
+          CsvColumn.review(width: 0.5, reviews: [_review('Dune')]),
+        ], sortedBy: 1),
+      );
+      expect(_firstColumn(tester), ['Dune', 'Emma']);
+      expect(find.text('ignored'), findsNothing);
+      expect(find.text('Article'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Read more'));
+      await tester.pumpAndSettle();
+      expect(find.text('the review'), findsOneWidget);
+    });
+
+    testWidgets('without a column to sort by, the file keeps its order', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        _collection('Title\nEmma\nDune\nHamlet\n', const [CsvColumn(width: 1)]),
+      );
+      expect(_firstColumn(tester), ['Emma', 'Dune', 'Hamlet']);
+    });
+
+    testWidgets('the header is made of the cells the table shows', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        _collection('Author,Quote\nAda,a;b\nAlan,c\n', const [
+          CsvColumn(width: 0.5),
+          CsvColumn(width: 0.5, format: _spaced),
+        ], headerBuilder: (_, rows) => Text('$rows')),
+      );
+      expect(find.text('[[Ada, a, b], [Alan, c]]'), findsOneWidget);
+    });
+
+    testWidgets('a row without all its cells is reported, not guessed', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        _collection('Title,Year\nDune\n', const [
+          CsvColumn(width: 0.5),
+          CsvColumn(width: 0.5),
+        ]),
+      );
+      expect(find.byType(StatusNotice), findsOneWidget);
+      expect(find.byType(DataTable), findsNothing);
+    });
+
+    testWidgets('another collection in its place brings its own rows', (
+      tester,
+    ) async {
+      final _Bundle files = _Bundle({
+        'books.csv': 'Title,Year\nDune,1965\n',
+        'films.csv': 'Name\nAlien\n',
+      });
+      final ValueNotifier<CsvCollection> shown = ValueNotifier<CsvCollection>(
+        _described('books.csv', const [
+          CsvColumn(width: 0.5),
+          CsvColumn(width: 0.5),
+        ]),
+      );
+      addTearDown(shown.dispose);
+      await _pump(
+        tester,
+        ValueListenableBuilder<CsvCollection>(
+          valueListenable: shown,
+          builder: (_, CsvCollection collection, _) =>
+              CsvCollectionList(collection: collection, assetBundle: files),
+        ),
+      );
+      expect(_firstColumn(tester), ['Dune']);
+      shown.value = _described('films.csv', const [CsvColumn(width: 1)]);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(_firstColumn(tester), ['Alien']);
+    });
+
+    testWidgets('its page has the texts of the app\'s language', (
+      tester,
+    ) async {
+      tester.binding.defaultBinaryMessenger.setMockMessageHandler(
+        'flutter/assets',
+        (_) async => ByteData.sublistView(utf8.encode('Titel\nDune\n')),
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMessageHandler(
+          'flutter/assets',
+          null,
+        ),
+      );
+      final AnimationController rail = AnimationController(vsync: tester);
+      addTearDown(rail.dispose);
+      final (appAttributes, footer) = testAppAttributes(rail);
+      await _pump(
+        tester,
+        locale: const Locale('de'),
+        SizedBox(
+          height: 900,
+          child: CsvCollectionPage(
+            appAttributes: appAttributes,
+            footer: footer,
+            collection: _described('page.csv', const [CsvColumn(width: 1)]),
+          ),
+        ),
+      );
+      expect(find.text('Bücher'), findsOneWidget);
+      expect(find.text('Gelesen'), findsOneWidget);
+      expect(_firstColumn(tester), ['Dune']);
+    });
+  });
+
   testWidgets('shows a header between the heading and the search', (
     tester,
   ) async {
@@ -265,6 +418,49 @@ void main() {
     expect(header, lessThan(tester.getTopLeft(find.byType(TextField)).dy));
   });
 }
+
+String _spaced(String cell) => cell.replaceAll(';', ', ');
+
+MyTwoCentsConfig _review(String mediaTitle) =>
+    MyTwoCentsConfig.fromJsonFile(<String, dynamic>{
+      'routingName': '/review',
+      'filePath': 'review.md',
+      'imageDir': 'images',
+      'mediaTitle': mediaTitle,
+      'fileBaseDir': 'files/',
+    });
+
+CsvCollection _described(
+  String dataFilePath,
+  List<CsvColumn> columns, {
+  int? sortedBy,
+  Widget Function(BuildContext, List<List<String>>)? headerBuilder,
+}) => CsvCollection(
+  dataFilePath: dataFilePath,
+  titleBuilder: (BuildContext context) =>
+      Localizations.localeOf(context).languageCode == 'de' ? 'Bücher' : 'Books',
+  descriptionBuilder: (BuildContext context) =>
+      Localizations.localeOf(context).languageCode == 'de' ? 'Gelesen' : 'Read',
+  columns: columns,
+  sortedBy: sortedBy,
+  headerBuilder: headerBuilder,
+);
+
+/// The list of a collection whose file holds [csv].
+CsvCollectionList _collection(
+  String csv,
+  List<CsvColumn> columns, {
+  int? sortedBy,
+  Widget Function(BuildContext, List<List<String>>)? headerBuilder,
+}) => CsvCollectionList(
+  collection: _described(
+    'list.csv',
+    columns,
+    sortedBy: sortedBy,
+    headerBuilder: headerBuilder,
+  ),
+  assetBundle: _Bundle({'list.csv': csv}),
+);
 
 /// An asset bundle that holds [files] as text and nothing else.
 class _Bundle extends CachingAssetBundle {

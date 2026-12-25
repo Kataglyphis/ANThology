@@ -57,6 +57,8 @@ route list and navigation target; see its
 ## Pages, commands and the owner's profile
 
 - `ContentPage` lays out a page of an app's own content. Its `builder` learns whether the screen is wide.
+- `CsvCollectionPage` shows a CSV file as a searchable table. A `CsvCollection` describes it: the title, the
+  order of the rows and one `CsvColumn` for each column of the file. `CsvColumn.review` links a row to its review.
 - `CommandPalette` goes into `KataglyphisAppShell.overlayBuilder`. `shared_commands.dart` builds the
   commands both apps have: footer pages, posts, theme, languages and profiles. The app adds its own pages. Ctrl+K,
   Cmd+K or `CommandPalette.open` shows them, and `"paletteButton": true` in the app settings puts a button into the app bar.
