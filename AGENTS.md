@@ -93,7 +93,7 @@ The wrappers find the hub at `third_party/ANTfrastructure` after `git submodule 
 | --- | --- | --- |
 | Dart gate (VM) | `bash scripts/run-dart-checks.sh` | CI image |
 | Dart gate (Chrome) | `bash scripts/run-dart-checks.sh --test-platform chrome` | CI image |
-| Lint gates | `bash third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh "$(pwd)" --ratchets --agents-drift` | host |
+| Lint gates | `bash third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh "$(pwd)"` | host |
 | Docs site | `DOCS_BUILDER=markdown DOCS_API=dartdoc bash third_party/ANTfrastructure/linux/scripts/docs-site.sh build` | CI image |
 | After editing a `lib/l10n/*.arb` | `flutter gen-l10n`; commit the generated Dart | CI image |
 | What is behind | `GITHUB_COM_TOKEN="$(gh auth token)" bash scripts/linux/renovate-local.sh` | host |

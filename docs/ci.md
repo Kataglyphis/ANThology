@@ -8,7 +8,7 @@ works: the hub's
 
 | Workflow | Job | What it runs | Locally |
 | --- | --- | --- | --- |
-| `docs.yml` | `lint` | The hub's lint gates with the ratchets | `bash third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh "$(pwd)" --ratchets --agents-drift` |
+| `docs.yml` | `lint` | The hub's lint gates, with the flags in `quality-report.toml` | `bash third_party/ANTfrastructure/linux/scripts/run-lint-gates.sh "$(pwd)"` |
 | `docs.yml` | `checks` | The Dart gate in the family image on the VM; the Chrome pass only when called by `nightly.yml` or `release.yml` | `bash scripts/run-dart-checks.sh`, then with `--test-platform chrome` |
 | `docs.yml` | `docs` | The hub's `build-docs.yml`: builds and link-checks the site, and publishes it; only when called by `nightly.yml` or `release.yml` | `DOCS_BUILDER=markdown DOCS_API=dartdoc bash third_party/ANTfrastructure/linux/scripts/docs-site.sh build` |
 | `nightly.yml` | `changed`, `docs`, `verdict` | At 01:37 UTC when `develop` moved: all of `docs.yml`, then `Nightly verdict` | `gh workflow run nightly.yml --ref develop -f force=true` |

@@ -4,6 +4,8 @@
 
 ### Changed
 
+- The flags of the lint gates stand once, in `quality-report.toml`. The push hook now runs the ratchets and the check of
+  `AGENTS.md` too, as CI does.
 - `csv` 9: a number that would lose digits stays text. The table's own reader does not convert, so nothing else changes.
 - `kataglyphisTheme` replaces `editorialTheme`: the brand's own colours, square flat parts and large titles, as on the
   slides. A test holds the colours to the hub's `brand.css`. Another colour from the shell's menu keeps the shapes. The old
