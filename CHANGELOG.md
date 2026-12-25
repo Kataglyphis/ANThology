@@ -136,6 +136,8 @@
   impossible; `FileTile(typeIcon: false)` is the measurable row. The copy buttons take 48 px taps, as the tap-target
   guideline asks.
 - The button for another quote on `FeaturedQuote` takes 48 px taps as well; it took 40.
+- Light code blocks on a Markdown page sit on their highlight theme's own `#fefefe`, as the dark ones sit on `#2b2b2b`. On
+  `#eff1f3` its red, brown and blue were too weak, the blue with 4.0:1.
 - `BackToTop` hands its child the constraints it was given, so a page whose content is narrow no longer shrinks to it.
 - The footer's "external links" heading wraps instead of overflowing a phone at large text, and `registerAppLayoutTests` now scrolls each page to its end, so the footer and everything else below the fold are laid out at every size it checks.
 - `KataglyphisAppShell` builds its themes again only when the builder, seed colour or font changes. A theme with
