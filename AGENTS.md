@@ -22,7 +22,7 @@ routing, decoration and media widgets, the l10n catalogue and the assets both ap
 | `lib/Sqlite/` | `loadSqlite3`: FFI natively, `sqlite3.wasm` over IndexedDB or in memory on the web |
 | `lib/Testing/` | `loadAnthologyFonts()` for widget tests that measure real text |
 | `lib/l10n/` | The en/de/fr `.arb` catalogues and the committed generated Dart |
-| `packages/anthology_test_support/` | Dev-only checks both apps run (layout, navigation, settings, frame times, corners) and the fakes |
+| `packages/anthology_test_support/` | Dev-only checks both apps run (layout, contrast, navigation, settings, frame times, corners) and the fakes |
 | `assets/` | The shared corpus, referenced as `packages/anthology/assets/...` |
 | `scripts/` | Wrappers that run the hub's Dart gate and Renovate driver |
 | `test/` | Widget and localisation tests |

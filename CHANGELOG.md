@@ -52,6 +52,9 @@
   `WorleyNoiseTextures.zip` lies beside them. An app names a post with `"shared": true` in its `blog_settings.json` and can add
   files of its own. The zip's text reads "Use it for your own projects.": the apps' entries had "you own".
 - `expectSharedSettings` in `anthology_test_support` checks the settings an app ships, with every file they name.
+- `TextContrastGuideline` in `anthology_test_support` measures contrast with a text's own colour, also under an opacity, a
+  gradient or a filter, and `appGuidelines` uses it. Flutter's check took thin letters for grey and overlooked a weak word
+  among strong ones. Large text starts at 24 px, or 19 px in bold, as WCAG counts; Flutter starts at 18 and 14.
 - Small helpers that the apps wrote again: `RetriedLoad` keeps what a load gives and forgets a failed one, from OmniAccelerANT;
   `BrowserHelper.open` takes a whole `Uri`; `matchesWords` is the search by words of the palette and the tables; `isInView`
   tells whether a widget shows in its scrollable.

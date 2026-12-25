@@ -2,6 +2,7 @@ import 'package:anthology/Media/Markdown/markdown_page.dart' show bundledAssets;
 import 'package:anthology/Pages/ErrorPage/error_page.dart';
 import 'package:anthology/Pages/Home/Widgets/brightness_button.dart';
 import 'package:anthology/Testing/real_fonts.dart';
+import 'package:anthology_test_support/text_contrast.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -90,7 +91,7 @@ final List<AccessibilityGuideline> appGuidelines = <AccessibilityGuideline>[
   androidTapTargetGuideline,
   iOSTapTargetGuideline,
   labeledTapTargetGuideline,
-  textContrastGuideline,
+  const TextContrastGuideline(),
 ];
 
 /// The shell's own button, as a visitor would switch; an app may start in either scheme.

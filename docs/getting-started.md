@@ -50,8 +50,8 @@ and bytes, or `null` when the dialog is cancelled; Windows filters by extensions
 dialog with `FakeFileActions` from `anthology_test_support`.
 
 The dev-only package under `packages/anthology_test_support` registers layout checks and taps the
-real bottom navigation, brightness and language buttons. It also measures frame times and finds rounded
-corners. Consumers provide their app factory, route list and navigation target; see its
+real bottom navigation, brightness and language buttons. It measures contrast and frame times. It also
+finds rounded corners. Consumers provide their app factory, route list and navigation target; see its
 [README](https://github.com/Kataglyphis/ANThology/blob/develop/packages/anthology_test_support/README.md).
 
 ## Pages, commands, settings and the owner's profile

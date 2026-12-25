@@ -35,11 +35,11 @@ docs/chat-widgets.md | avg-sentence | 14.3
 docs/chat-widgets.md | long-share | 5.0
 docs/chat-widgets.md | ids-per-k | 0.0
 docs/chat-widgets.md | bold-per-k | 0.0
-docs/getting-started.md | avg-sentence | 13.2
+docs/getting-started.md | avg-sentence | 13.0
 docs/getting-started.md | long-share | 0.0
 docs/getting-started.md | ids-per-k | 0.0
 docs/getting-started.md | bold-per-k | 0.0
-packages/anthology_test_support/README.md | avg-sentence | 13.3
+packages/anthology_test_support/README.md | avg-sentence | 12.0
 packages/anthology_test_support/README.md | long-share | 0.0
 packages/anthology_test_support/README.md | ids-per-k | 0.0
 packages/anthology_test_support/README.md | bold-per-k | 0.0
