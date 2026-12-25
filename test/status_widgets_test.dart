@@ -1,5 +1,6 @@
 import 'package:anthology/Widgets/Status/status_widgets.dart';
 import 'package:anthology/material_compatibility.dart';
+import 'package:anthology_test_support/text_contrast.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,7 +41,7 @@ void main() {
           brightness: brightness,
         ),
       );
-      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      await expectLater(tester, meetsGuideline(const TextContrastGuideline()));
     });
   }
 

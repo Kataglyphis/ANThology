@@ -54,6 +54,9 @@
   `WorleyNoiseTextures.zip` lies beside them. An app names a post with `"shared": true` in its `blog_settings.json` and can add
   files of its own. The zip's text reads "Use it for your own projects.": the apps' entries had "you own".
 - `expectSharedSettings` in `anthology_test_support` checks the settings an app ships, with every file they name.
+- `TextContrastGuideline` in `anthology_test_support` measures contrast with a text's own colour, also under an opacity, a
+  gradient or a filter, and `appGuidelines` uses it. Flutter's check took thin letters for grey and overlooked a weak word
+  among strong ones. Large text starts at 24 px, or 19 px in bold, as WCAG counts; Flutter starts at 18 and 14.
 - Small helpers that the apps wrote again: `RetriedLoad` keeps what a load gives and forgets a failed one, from OmniAccelerANT;
   `BrowserHelper.open` takes a whole `Uri`; `matchesWords` is the search by words of the palette and the tables; `isInView`
   tells whether a widget shows in its scrollable.
@@ -137,6 +140,11 @@
 - `LandingPageEntry` lays out again: its file row is measured for its width, which the row's new type icon made
   impossible; `FileTile(typeIcon: false)` is the measurable row. The copy buttons take 48 px taps, as the tap-target
   guideline asks.
+- The button for another quote on `FeaturedQuote` takes 48 px taps as well; it took 40.
+- Light code blocks on a Markdown page sit on their highlight theme's own `#fefefe`, as the dark ones sit on `#2b2b2b`. On
+  `#eff1f3` its red, brown and blue were too weak, the blue with 4.0:1.
+- `registerAppLayoutTests` looks at loaded pages. A file that an earlier test had read never arrived in the next one, and the
+  guidelines gave a page no time to load after its first frame, so they judged jotrockenmitlocken's blog post as a spinner.
 - `BackToTop` hands its child the constraints it was given, so a page whose content is narrow no longer shrinks to it.
 - The footer's "external links" heading wraps instead of overflowing a phone at large text, and `registerAppLayoutTests` now scrolls each page to its end, so the footer and everything else below the fold are laid out at every size it checks.
 - `KataglyphisAppShell` builds its themes again only when the builder, seed colour or font changes. A theme with

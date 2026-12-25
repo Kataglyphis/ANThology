@@ -218,17 +218,17 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
 }
 
 /// A square code block with readable colours at either brightness.
-PreConfig codeBlocks({
-  required bool dark,
-  CodeWrapper? wrapper,
-}) => (dark ? PreConfig.darkConfig : const PreConfig()).copy(
-  decoration: BoxDecoration(
-    // a11y-dark's own background: on markdown_widget's #555 its colours fall below 4.5:1.
-    color: dark ? const Color(0xff2b2b2b) : const Color(0xffeff1f3),
-    borderRadius: kataglyphisCorners,
-  ),
-  wrapper: wrapper,
-);
+PreConfig codeBlocks({required bool dark, CodeWrapper? wrapper}) {
+  final PreConfig config = dark ? PreConfig.darkConfig : const PreConfig();
+  return config.copy(
+    decoration: BoxDecoration(
+      // The highlight theme's own ground: on markdown_widget's #555 and #eff1f3 its colours fall below 4.5:1.
+      color: config.theme['root']!.backgroundColor,
+      borderRadius: kataglyphisCorners,
+    ),
+    wrapper: wrapper,
+  );
+}
 
 /// Wraps a code block with a [CopyTextButton] in its top right corner that copies the block's code as written, without the newline markdown leaves at its end.
 CodeWrapper copyableCode(String tooltip, String copiedTooltip) =>
