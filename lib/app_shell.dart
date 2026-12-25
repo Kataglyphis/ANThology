@@ -11,6 +11,7 @@ import 'package:anthology/app_attributes.dart';
 import 'package:anthology/app_attributes_scope.dart';
 import 'package:anthology/app_settings.dart';
 import 'package:anthology/constants.dart';
+import 'package:anthology/locale_helpers.dart';
 import 'package:anthology/material_compatibility.dart';
 import 'package:anthology/user_settings.dart';
 
@@ -526,10 +527,11 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
             },
             debugShowCheckedModeBanner: false,
             localizationsDelegates: localizationsDelegates,
-            onGenerateTitle: (BuildContext context) =>
-                (Localizations.localeOf(context) == const Locale("de"))
-                ? appAttributes.appSettings.appTitleDe
-                : appAttributes.appSettings.appTitleEn,
+            onGenerateTitle: (BuildContext context) => localizedValue(
+              context,
+              de: appAttributes.appSettings.appTitleDe,
+              en: appAttributes.appSettings.appTitleEn,
+            ),
             themeMode: themeMode,
             // Follows the selection; a pinned locale leaves onGenerateTitle on the first language.
             locale:

@@ -32,6 +32,8 @@
 - `SettingsLoader.loadShared` loads what both apps start from: the app and blog settings, the owner's profile and one file of
   the app's own, as a typed record (`SharedSettings<T>`). It still read the old user settings file, so no app called it.
   `parseUserSettings` is gone.
+- The documentation button and the palette's documentation command open the whole address. They dropped its query and fragment.
+- An app's name and title are German under every German locale. Under one with a country, such as `de_AT`, they were English.
 
 ### Removed
 
@@ -50,6 +52,9 @@
   `WorleyNoiseTextures.zip` lies beside them. An app names a post with `"shared": true` in its `blog_settings.json` and can add
   files of its own. The zip's text reads "Use it for your own projects.": the apps' entries had "you own".
 - `expectSharedSettings` in `anthology_test_support` checks the settings an app ships, with every file they name.
+- Small helpers that the apps wrote again: `RetriedLoad` keeps what a load gives and forgets a failed one, from OmniAccelerANT;
+  `BrowserHelper.open` takes a whole `Uri`; `matchesWords` is the search by words of the palette and the tables; `isInView`
+  tells whether a widget shows in its scrollable.
 - `anthology_test_support` holds the frame-time run, its driver and the test for square corners, which both apps kept for
   themselves: `registerPerformanceTests`, `performanceDriver` with the median over several drives, and
   `registerSquareCornersTest`. The package now depends on `integration_test`.

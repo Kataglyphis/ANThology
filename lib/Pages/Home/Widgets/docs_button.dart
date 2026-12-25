@@ -1,5 +1,4 @@
 import 'package:anthology/Url/browser_helper.dart';
-import 'package:anthology/Url/external_link_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,12 +9,7 @@ class DocsButton extends StatelessWidget {
   final String url;
   final bool compact;
 
-  void _open() {
-    final Uri docs = Uri.parse(url);
-    BrowserHelper.launchInBrowser(
-      ExternalLinkConfig(host: docs.host, path: docs.path),
-    );
-  }
+  void _open() => BrowserHelper.open(Uri.parse(url));
 
   @override
   Widget build(BuildContext context) {

@@ -5,6 +5,7 @@ import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:anthology/app_attributes.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:anthology/locale_helpers.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -78,7 +79,7 @@ List<PaletteCommand> blogCommands(
   GoRouter router,
   List<BlogPageConfig> entries,
 ) {
-  final bool german = Localizations.localeOf(context).languageCode == 'de';
+  final bool german = isGermanLocale(context);
   return <PaletteCommand>[
     for (final BlogPageConfig entry in entries)
       pageCommand(
@@ -115,9 +116,7 @@ PaletteCommand docsCommand(BuildContext context, String url) {
     icon: Icons.menu_book_outlined,
     detail: docs.host,
     keywords: const <String>['docs', 'doku'],
-    run: () => BrowserHelper.launchInBrowser(
-      ExternalLinkConfig(host: docs.host, path: docs.path),
-    ),
+    run: () => BrowserHelper.open(docs),
   );
 }
 

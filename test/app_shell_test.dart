@@ -552,6 +552,25 @@ void main() {
     );
   });
 
+  testWidgets('a German locale with a country gets the German title', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      _shell(
+        () async => (_appSettings(), _userSettings()),
+        fallbackLocales: const <Locale>[Locale('de', 'AT')],
+      ),
+    );
+    await tester.pumpAndSettle();
+    final MaterialApp app = tester.widget<MaterialApp>(
+      find.byType(MaterialApp),
+    );
+    expect(
+      app.onGenerateTitle!(tester.element(find.text('locale=de_AT'))),
+      'TitelDe',
+    );
+  });
+
   testWidgets('a missing supportedLocales falls back instead of crashing', (
     WidgetTester tester,
   ) async {

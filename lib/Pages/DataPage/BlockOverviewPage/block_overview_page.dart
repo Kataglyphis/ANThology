@@ -11,6 +11,7 @@ import 'package:anthology/app_attributes.dart';
 import 'package:anthology/blog_dependent_app_attributes.dart';
 import 'package:anthology/blog_page_config.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:anthology/locale_helpers.dart';
 
 /// The orders the overview offers.
 enum BlogOrder { newest, title }
@@ -80,7 +81,7 @@ class BlockOverviewPageState extends State<BlockOverviewPage> {
   @override
   Widget build(BuildContext context) {
     final AnthologyLocalizations l10n = AnthologyLocalizations.of(context)!;
-    final bool german = Localizations.localeOf(context).languageCode == 'de';
+    final bool german = isGermanLocale(context);
     String title(BlogPageConfig c) =>
         german ? c.shortDescriptionDE : c.shortDescriptionEN;
     final List<BlogPageConfig> posts = BlockOverviewPage.sorted(

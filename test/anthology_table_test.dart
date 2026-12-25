@@ -127,6 +127,22 @@ void main() {
     expect(find.text('Nothing matches.'), findsOneWidget);
   });
 
+  testWidgets('the search leaves out where a link leads', (tester) async {
+    await _pump(
+      tester,
+      _table(
+        [
+          for (var i = 0; i < 11; i++)
+            _Row(['Book $i', i == 0 ? '/review' : '']),
+        ],
+        kinds: const [_text, _link],
+      ),
+    );
+    await tester.enterText(find.byType(TextField), 'review');
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing matches.'), findsOneWidget);
+  });
+
   testWidgets('a list of one page has no search field', (tester) async {
     await _pump(tester, _table(_books()));
     expect(find.byType(TextField), findsNothing);

@@ -7,6 +7,7 @@ import 'package:anthology/Media/DataTable/datacell_content_strategies.dart';
 import 'package:anthology/Media/DataTable/table_data.dart';
 import 'package:anthology/Pages/content_page.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:anthology/word_search.dart';
 
 /// A sortable, paged table under a [PageHeader]; on a phone each row is a short entry instead, so nothing is cut off.
 ///
@@ -53,20 +54,14 @@ class AnthologyTableState<T extends TableData>
 
   String _query = '';
 
-  /// Whether every word of [_query] appears, case ignored, in some cell of [row]; a link's route does not count.
-  bool _matches(T row) {
-    final List<String> words = _query
-        .toLowerCase()
-        .split(RegExp(r'\s+'))
-        .where((String w) => w.isNotEmpty)
-        .toList();
-    if (words.isEmpty) return true;
-    final String text = <String>[
+  /// Whether every word of [_query] appears in some cell of [row]; a link's route does not count.
+  bool _matches(T row) => matchesWords(
+    _query,
+    <String>[
       for (final (int column, String entry) in row.getCells().indexed)
-        if (!_isLink(column, entry)) entry.toLowerCase(),
-    ].join('\n');
-    return words.every(text.contains);
-  }
+        if (!_isLink(column, entry)) entry,
+    ].join('\n'),
+  );
 
   /// The rows in the order shown, narrowed by the search; the caller's list is never reordered.
   List<T> sortedRows() {

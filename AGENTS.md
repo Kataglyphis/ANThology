@@ -14,6 +14,7 @@ routing, decoration and media widgets, the l10n catalogue and the assets both ap
 | --- | --- |
 | `lib/app_shell.dart`, `lib/app_settings.dart`, `lib/app_attributes.dart`, `lib/blog_page_config.dart` | The entry points an app wires its settings, attributes and blog config into |
 | `lib/settings_loader.dart`, `lib/kataglyphis_profile.dart` | The settings, shared posts and owner profile apps boot from |
+| `lib/locale_helpers.dart`, `lib/json_helpers.dart`, `lib/retried_load.dart`, `lib/word_search.dart` | Small helpers for both apps: German texts, required JSON fields, a load that is tried again, a search by words |
 | `lib/Boot/` | `dismissBootOverlay()` for the hub's shared web shell; a no-op off the web |
 | `lib/Licenses/` | `registerAnthologyLicenses()`, `registerFallbackFontLicenses()` and `registerAssetLicense()`: licence texts pub's NOTICES omits |
 | `lib/Decoration/`, `lib/Layout/`, `lib/Media/`, `lib/Pages/`, `lib/Routing/`, `lib/SocialMedia/`, `lib/Url/`, `lib/Widgets/` | Decoration, layout, media and file widgets, the pages, go_router, social icons, links, chat, agent and palette widgets, motion, back to top, reading progress |
