@@ -27,6 +27,13 @@ text. Navigation checks tap the bottom bar and appearance controls and verify th
 and selected route survive language, theme and breakpoint changes. Run these contracts on the
 VM: they load the consumer's real bundled assets and ANThology's fonts.
 
+`registerPerformanceTests` of `performance_contract.dart` is the frame-time run: the start, three rounds over the
+app's tabs, and resizes. An app calls it in `integration_test/performance_test.dart` and `performanceDriver()` in
+`test_driver/perf_driver.dart`. `flutter drive --profile` then writes `out/perf/frontend.json`. For the median of
+several drives, pass each the same `runs` folder.
+
+`registerSquareCornersTest` of `square_corners.dart` finds the parts of an app's `lib/` that round their own corners.
+
 `FakeFileActions` answers `FileActions.pickFile` with a given file and records every call; wrap an
 app in `FileActionsScope(actions: fake, child: ...)` where a native dialog cannot be driven.
 
