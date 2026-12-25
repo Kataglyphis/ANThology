@@ -65,7 +65,6 @@ class _FeaturedQuoteState extends State<FeaturedQuote> {
                       ),
                     ),
                     IconButton(
-                      visualDensity: VisualDensity.compact,
                       iconSize: 18,
                       tooltip: another,
                       onPressed: () => setState(() => _steps++),

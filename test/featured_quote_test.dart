@@ -83,6 +83,13 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
+  testWidgets('its buttons are large enough to tap', (tester) async {
+    final SemanticsHandle handle = tester.ensureSemantics();
+    await _pump(tester, day: _day);
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    handle.dispose();
+  });
+
   testWidgets('an empty list shows no card', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
