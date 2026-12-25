@@ -408,7 +408,7 @@ class _KataglyphisAppShellState<T> extends State<KataglyphisAppShell<T>>
                 Icon(Icons.error_outline, size: 64, color: Colors.red[400]),
                 const SizedBox(height: 16),
                 const Text(
-                  'Failed to load application settings',
+                  'The app could not start',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),

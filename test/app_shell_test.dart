@@ -613,7 +613,7 @@ void main() {
 
     // A bare Material here has no Directionality ancestor and would throw while reporting.
     expect(tester.takeException(), isNull);
-    expect(find.text('Failed to load application settings'), findsOneWidget);
+    expect(find.text('The app could not start'), findsOneWidget);
     expect(find.textContaining('bad settings json'), findsOneWidget);
   });
 
