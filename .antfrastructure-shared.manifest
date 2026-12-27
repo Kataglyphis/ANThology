@@ -1,3 +1,6 @@
 # The Renovate bootstrap must exist before an uninitialized hub can supply its driver.
 antfrastructure-sh scripts/lib/antfrastructure.sh
 renovate-git-mode-sh scripts/lib/renovate-git-mode.sh
+
+# The generated Dart brand follows the hub pin, not a hand edit.
+brand-dart

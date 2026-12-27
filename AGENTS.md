@@ -67,6 +67,8 @@ runs it, so fix behaviour in the hub, never in the wrapper.
 - Keep `flutter_test` out of the production dependencies; `anthology_test_support` owns it.
 - Source `scripts/lib/antfrastructure.sh` for the hub's path; never retype its lookup. The file is a copy that
   `.antfrastructure-shared.manifest` declares. Change it in the hub.
+- `lib/Theme/kataglyphis_brand.dart` is generated in DocumANTation. Never hand-edit it. Refresh `brand-dart`
+  after the hub pin moves ([contract](third_party/ANTfrastructure/shared/config/README.md#dart-and-flet-brand-artifacts)).
 - Never `dart format .`: the gate formats tracked files, so a new `.dart` file escapes the format check
   until it is `git add`ed
   ([hub § dart format](third_party/ANTfrastructure/docs/cpp-and-python-tooling.md#dart-format-the-tracked-files-in-the-floors-style)).
