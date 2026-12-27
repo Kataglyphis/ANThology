@@ -1,0 +1,26 @@
+name: Lint gates
+
+# The hub's lint gates on every push and pull request; nightly.yml and release.yml run them through docs.yml.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Runs on develop always finish; a newer push to any other ref cancels the older run.
+concurrency:
+  group: lint-gates-${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: ${{ github.ref != format('refs/heads/{0}', github.event.repository.default_branch) }}
+
+jobs:
+  # Local twin in AGENTS.md section 5.
+  lint:
+    name: 🧹 lint gates
+    uses: Kataglyphis/ANTfrastructure/.github/workflows/lint-gates.yml@develop
+    with:
+      submodules: 'true'

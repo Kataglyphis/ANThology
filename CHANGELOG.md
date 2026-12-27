@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### 2026-12-27 — The same badges as every repository
+
+- The badges follow the hub's one set: the same names in the same order in every repository, and the rest behind
+  `All workflows`. A badge turns red only for a run on the default branch.
+
 ### Changed
 
 - The flags of the lint gates stand once, in `quality-report.toml`. The push hook now runs the ratchets and the check of
