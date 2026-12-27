@@ -100,7 +100,7 @@ The wrappers find the hub at `third_party/ANTfrastructure` after `git submodule 
 
 - Turn on the hooks once per clone, by absolute path:
   `git config core.hooksPath "$(git rev-parse --show-toplevel)/third_party/ANTfrastructure/shared/linux/templates/git-hooks"`.
-- [docs/ci.md](docs/ci.md) describes the workflows. On a push or pull request: `docs.yml`, `submodule-pins.yml`,
+- [docs/ci.md](docs/ci.md) describes the workflows. On a push or pull request: `docs.yml`, `lint-gates.yml`, `submodule-pins.yml`,
   `code-quality-report.yml`, `renovate-entrypoint.yml`. Nightly: `nightly.yml`. Weekly and on `main`: `codeql.yml`.
   On `main`: `release.yml`.
 

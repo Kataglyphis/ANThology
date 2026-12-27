@@ -29,6 +29,8 @@ jobs:
   # Local twin in AGENTS.md section 5.
   lint:
     name: 🧹 lint gates
+    # A pull request and a push to develop have lint-gates.yml.
+    if: github.event_name != 'pull_request' && (github.event_name != 'push' || github.ref == 'refs/heads/main')
     uses: Kataglyphis/ANTfrastructure/.github/workflows/lint-gates.yml@develop
     with:
       submodules: 'true'
