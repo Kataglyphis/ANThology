@@ -54,6 +54,37 @@ real bottom navigation, brightness and language buttons. It measures contrast an
 finds rounded corners. Consumers provide their app factory, route list and navigation target; see its
 [README](https://github.com/Kataglyphis/ANThology/blob/develop/packages/anthology_test_support/README.md).
 
+## Update checks
+
+Import the helpers directly; there is no barrel export.
+The conditional import selects the native implementation and the null-returning stub elsewhere.
+
+```dart
+import 'package:anthology/latest_release_stub.dart'
+    if (dart.library.io) 'package:anthology/latest_release_io.dart';
+import 'package:anthology/update_check.dart';
+
+final check = UpdateCheck(
+  installed: '1.2.3',
+  latestReleasePage: Uri.parse(
+    'https://github.com/OWNER/REPO/releases/latest',
+  ),
+  latestRelease: fetchLatestRelease,
+);
+```
+
+`installed`, `latestReleasePage` and `latestRelease` are required.
+`requestTimeout` defaults to ten seconds. Call `check.run()` each time the version page is visited.
+Do not schedule it with a timer. Any non-throwing answer prevents another request from that checker.
+A thrown error permits the next explicit `run()` to retry. Going offline never starts a retry by itself.
+
+The native fetcher uses HEAD and reads the redirect's Location, not GitHub's API.
+The fetcher owns its timeout, cancellation and transport cleanup. `UpdateCheck` adds no whole-attempt deadline.
+Native response draining stays outside the request timeout.
+
+Save and restore `enabled.value` in the app's persistent settings. ANThology does not persist opt-out.
+Disabling prevents fetches without clearing `newer`. Re-enabling after success uses the cached answer.
+
 ## Pages, commands, settings and the owner's profile
 
 - `ContentPage` lays out a page of an app's own content. Its `builder` learns whether the screen is wide.
