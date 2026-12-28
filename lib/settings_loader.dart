@@ -18,7 +18,7 @@ const String blogSettingsPath = 'assets/settings/blog_settings.json';
 const String sharedPostsPath =
     'packages/anthology/assets/documents/blog/shared_posts.json';
 
-/// What both apps boot from, and the settings [T] only one of them has.
+/// What an app that shows posts boots from, and the settings [T] of its own.
 typedef SharedSettings<T> = (
   AppSettings,
   UserSettings,

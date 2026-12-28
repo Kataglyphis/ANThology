@@ -91,10 +91,10 @@ Disabling prevents fetches without clearing `newer`. Re-enabling after success u
 - `CsvCollectionPage` shows a CSV file as a searchable table. A `CsvCollection` describes it: the title, the
   order of the rows and one `CsvColumn` for each column of the file. `CsvColumn.review` links a row to its review.
 - `CommandPalette` goes into `KataglyphisAppShell.overlayBuilder`. `shared_commands.dart` builds the
-  commands both apps have: footer pages, posts, theme, languages and profiles. The app adds its own pages. Ctrl+K,
-  Cmd+K or `CommandPalette.open` shows them, and `"paletteButton": true` in the app settings puts a button into the app bar.
-- `SettingsLoader.loadShared` reads what an app starts from: `app_settings.json` and `blog_settings.json` in its
-  `assets/settings/`, the owner's profile, and one file of its own.
+  commands an app can take over: footer pages, posts, theme, languages and profiles. The app adds its own pages.
+  Ctrl+K, Cmd+K or `CommandPalette.open` shows them, and `"paletteButton": true` in the app settings puts a button into the app bar.
+- `SettingsLoader.loadShared` is for an app with posts. It reads `app_settings.json` and `blog_settings.json` in
+  `assets/settings/`, the owner's profile, and one file of the app's own.
 - `assets/documents/blog/shared_posts.json` describes the posts of this package. An app shows one with an entry in its
   `blog_settings.json`: `{"routingName": "/aiBlog", "shared": true}`. Files in the entry's `docsDesc` come before the
   shared ones. Any other field replaces the shared one.

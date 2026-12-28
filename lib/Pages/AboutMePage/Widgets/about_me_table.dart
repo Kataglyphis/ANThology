@@ -11,9 +11,16 @@ import 'package:anthology/user_settings.dart';
 /// Portrait, name, bio, mail button, social links, a quotation and the donation block.
 /// Requires [AnthologyLocalizations.delegate] on the enclosing [MaterialApp].
 class AboutMeTable extends StatelessWidget {
-  const AboutMeTable({super.key, required this.userSettings});
+  const AboutMeTable({
+    super.key,
+    required this.userSettings,
+    this.links = const <Widget>[],
+  });
 
   final UserSettings userSettings;
+
+  /// What stands beside the mail button, or under it where the row has no room.
+  final List<Widget> links;
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +49,17 @@ class AboutMeTable extends StatelessWidget {
           style: text.bodyLarge?.copyWith(height: 1.55),
         ),
         const SizedBox(height: 20),
-        EMailButton(
-          title: l10n.mailMe,
-          eMail: userSettings.businessEmail!,
-          firstName: userSettings.firstName!,
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          children: <Widget>[
+            EMailButton(
+              title: l10n.mailMe,
+              eMail: userSettings.businessEmail!,
+              firstName: userSettings.firstName!,
+            ),
+            ...links,
+          ],
         ),
         const SizedBox(height: 8),
         Row(

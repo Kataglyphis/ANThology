@@ -13,6 +13,7 @@ class AboutMeLayout extends StatelessWidget {
     required this.appAttributes,
     required this.footer,
     required this.facts,
+    this.links = const <Widget>[],
   });
 
   final AppAttributes appAttributes;
@@ -21,10 +22,14 @@ class AboutMeLayout extends StatelessWidget {
   /// What the app tells about the person, one under the other: skills, charts.
   final List<Widget> facts;
 
+  /// What stands beside the mail button, such as a button to the person's blog.
+  final List<Widget> links;
+
   @override
   Widget build(BuildContext context) {
     final Widget person = AboutMeTable(
       userSettings: appAttributes.userSettings,
+      links: links,
     );
     final Widget facts = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
