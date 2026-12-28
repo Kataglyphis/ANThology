@@ -29,8 +29,8 @@ build on it. Targets: Linux, Windows, web, Android, iOS.
 ## Highlights
 
 - **Layout and state:** cross-platform page layout; theme, locale and layout changes preserve routes and page state.
-- **Media and files:** browser downloads, native open/save dialogs and image handling.
-- **Rendering:** Markdown and responsive tables.
+- **Media and rendering:** downloads, dialogs, images, Markdown and tables.
+- **Updates:** generic release checks and app-owned opt-out.
 - **Chat:** Markdown answers, an input, the speed figures, and agent tool calls to approve or deny.
 - **UI elements:** widget decoration, social media icons, email handling.
 - **Localization:** English, German and French catalogues (`lib/l10n`; `flutter gen-l10n`).

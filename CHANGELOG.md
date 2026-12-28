@@ -55,6 +55,9 @@
 
 ### Added
 
+- Generic update checks from OmniAccelerANT are available here: `UpdateCheck` takes the app's version, release `Uri` and fetcher.
+  `latest_release_io.dart` reads native HEAD redirects with the supplied timeout; `latest_release_stub.dart` returns null.
+  Tests cover concurrent calls, cached answers, explicit retries, opt-out and fake transports.
 - `assets/documents/blog/shared_posts.json` describes the three posts of this package, which both apps described by hand, and
   `WorleyNoiseTextures.zip` lies beside them. An app names a post with `"shared": true` in its `blog_settings.json` and can add
   files of its own. The zip's text reads "Use it for your own projects.": the apps' entries had "you own".

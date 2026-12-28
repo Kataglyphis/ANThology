@@ -15,6 +15,7 @@ routing, decoration and media widgets, the l10n catalogue and the assets both ap
 | `lib/app_shell.dart`, `lib/app_settings.dart`, `lib/app_attributes.dart`, `lib/blog_page_config.dart` | The entry points an app wires its settings, attributes and blog config into |
 | `lib/settings_loader.dart`, `lib/kataglyphis_profile.dart` | The settings, shared posts and owner profile apps boot from |
 | `lib/locale_helpers.dart`, `lib/json_helpers.dart`, `lib/retried_load.dart`, `lib/word_search.dart` | Small helpers for both apps: German texts, required JSON fields, a load that is tried again, a search by words |
+| `lib/update_check.dart`, `lib/latest_release_io.dart`, `lib/latest_release_stub.dart` | Generic update state and version logic, with native and stub release fetchers |
 | `lib/Boot/` | `dismissBootOverlay()` for the hub's shared web shell; a no-op off the web |
 | `lib/Licenses/` | `registerAnthologyLicenses()`, `registerFallbackFontLicenses()` and `registerAssetLicense()`: licence texts pub's NOTICES omits |
 | `lib/Decoration/`, `lib/Layout/`, `lib/Media/`, `lib/Pages/`, `lib/Routing/`, `lib/SocialMedia/`, `lib/Url/`, `lib/Widgets/` | Decoration, layout, media and file widgets, the pages, go_router, social icons, links, chat, agent and palette widgets, motion, back to top, reading progress |
@@ -65,8 +66,13 @@ runs it, so fix behaviour in the hub, never in the wrapper.
 - Route every file button through `lib/Media/Files/file_actions.dart`; `pickFile` is the one file-open dialog.
   Tests inject `FakeFileActions` under a `FileActionsScope`.
 - Keep `flutter_test` out of the production dependencies; `anthology_test_support` owns it.
+- Wire `UpdateCheck` through direct imports. The app must supply its version, release `Uri` and fetcher.
+  Call `run()` on page visits, not from a timer. The fetcher owns timeout, cancellation and cleanup.
+  The app persists opt-out; see [update checks](docs/getting-started.md#update-checks).
 - Source `scripts/lib/antfrastructure.sh` for the hub's path; never retype its lookup. The file is a copy that
   `.antfrastructure-shared.manifest` declares. Change it in the hub.
+- `lib/Theme/kataglyphis_brand.dart` is generated in DocumANTation. Never hand-edit it. Refresh `brand-dart`
+  after the hub pin moves ([contract](third_party/ANTfrastructure/shared/config/README.md#dart-and-flet-brand-artifacts)).
 - Never `dart format .`: the gate formats tracked files, so a new `.dart` file escapes the format check
   until it is `git add`ed
   ([hub § dart format](third_party/ANTfrastructure/docs/cpp-and-python-tooling.md#dart-format-the-tracked-files-in-the-floors-style)).
