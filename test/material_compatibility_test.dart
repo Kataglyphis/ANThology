@@ -24,7 +24,10 @@ void main() {
         await tester.pumpWidget(
           _app(
             dark: dark,
-            config: anthologyMarkdownConfig(dark: dark),
+            config: anthologyMarkdownConfig(
+              dark: dark,
+              textScaler: TextScaler.noScaling,
+            ),
           ),
         );
         await tester.pump();

@@ -67,10 +67,17 @@ class ChatBubble extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final mine = entry.role == ChatRole.user;
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final markdown = anthologyMarkdownConfig(dark: dark);
+    final markdown = anthologyMarkdownConfig(
+      dark: dark,
+      textScaler: MediaQuery.textScalerOf(context),
+    );
     final body = mine
         ? SelectableText(entry.text)
-        : MarkdownBlock(data: entry.text, config: markdown);
+        : MarkdownBlock(
+            data: entry.text,
+            config: markdown,
+            generator: anthologyMarkdownGenerator,
+          );
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
       child: ConstrainedBox(

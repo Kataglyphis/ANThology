@@ -145,6 +145,11 @@
 
 ### Fixed
 
+- Markdown text takes the system's text size once, at every depth. At twice the size a heading stood four times as large, a
+  list item eight times and a nested one 32 times, so the contact page overflowed a phone. Android's scale, which enlarges
+  small text more than large, holds inside lists too, and a list's indent grows only as far as a two-digit number needs.
+  Markdown pages, chat answers and an agent's steps share the fix (`anthologyMarkdownGenerator`);
+  `anthologyMarkdownConfig` now requires the `textScaler`.
 - `LandingPageEntry` lays out again: its file row is measured for its width, which the row's new type icon made
   impossible; `FileTile(typeIcon: false)` is the measurable row. The copy buttons take 48 px taps, as the tap-target
   guideline asks.

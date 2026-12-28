@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:anthology/Media/Film/film_player.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 import 'package:markdown_widget/markdown_widget.dart';
@@ -15,16 +17,76 @@ Widget anthologyMaterialBuilder(BuildContext context, Widget? child) =>
     // ignore: deprecated_member_use
     MaterialUiCompatibilityBridge(child: child ?? const SizedBox.shrink());
 
-/// Markdown in this app's theme; images tap through material_ui, since markdown_widget's own InkWell needs flutter/material's Material.
+/// Markdown in this app's theme, its lists indented for text at [textScaler]; images tap through material_ui, since markdown_widget's own InkWell needs flutter/material's Material.
 MarkdownConfig anthologyMarkdownConfig({
   required bool dark,
+  required TextScaler textScaler,
   List<WidgetConfig> configs = const [],
 }) => (dark ? MarkdownConfig.darkConfig : MarkdownConfig.defaultConfig).copy(
   configs: [
+    // The span around a list enlarges its indent: 32 px on the screen at any text size, or room for a two-digit number.
+    ListConfig(marginLeft: math.max(24, 32 / _spanScale(textScaler))),
     ...configs,
     const ImgConfig(builder: _markdownImage),
   ],
 );
+
+/// Builds the Markdown that [anthologyMarkdownConfig] styles, with its text enlarged once.
+final MarkdownGenerator anthologyMarkdownGenerator = MarkdownGenerator(
+  richTextBuilder: _scaledOnce,
+);
+
+/// The text scale of the page around the Markdown that holds [context], for what is drawn outside it, such as a tooltip.
+TextScaler pageTextScalerOf(BuildContext context) =>
+    switch (MediaQuery.textScalerOf(context)) {
+      _InSpanTextScaler(:final page) => page,
+      final TextScaler scaler => scaler,
+    };
+
+// Flutter already scales what a WidgetSpan holds (flutter/flutter#126962), and markdown_widget nests one per heading, list and item.
+Widget _scaledOnce(InlineSpan span) => Builder(
+  builder: (context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: _InSpanTextScaler(
+          pageTextScalerOf(context),
+          DefaultTextStyle.of(context).style.fontSize ?? kDefaultFontSize,
+        ),
+      ),
+      child: Text.rich(span, textScaler: scaler),
+    );
+  },
+);
+
+/// How much Flutter enlarges a WidgetSpan in text of [fontSize].
+double _spanScale(TextScaler scaler, [double fontSize = kDefaultFontSize]) =>
+    scaler.scale(fontSize) / fontSize;
+
+/// What is left of the [page]'s text scale inside a WidgetSpan in text of [spanFontSize]: nothing if the scale is linear.
+@immutable
+class _InSpanTextScaler extends TextScaler {
+  const _InSpanTextScaler(this.page, this.spanFontSize);
+
+  final TextScaler page;
+  final double spanFontSize;
+
+  @override
+  double scale(double fontSize) =>
+      page.scale(fontSize) / _spanScale(page, spanFontSize);
+
+  @override
+  double get textScaleFactor => _spanScale(this);
+
+  @override
+  bool operator ==(Object other) =>
+      other is _InSpanTextScaler &&
+      other.page == page &&
+      other.spanFontSize == spanFontSize;
+
+  @override
+  int get hashCode => Object.hash(page, spanFontSize);
+}
 
 /// Marks an image title that holds the asset key of the film behind the image.
 const String filmTitlePrefix = 'film:';

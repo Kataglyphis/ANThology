@@ -192,6 +192,7 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
     final wrapper = copyableCode(l10n.copyCode, l10n.copied);
     final config = anthologyMarkdownConfig(
       dark: isDark,
+      textScaler: MediaQuery.textScalerOf(context),
       configs: [
         ..._themed(Theme.of(context), narrow: isNarrowForTitles(context)),
         codeBlocks(dark: isDark, wrapper: wrapper),
@@ -206,6 +207,7 @@ class MarkdownFilePageState extends State<MarkdownFilePage> {
             physics: const NeverScrollableScrollPhysics(),
             data: snapshot.data!,
             config: config,
+            markdownGenerator: anthologyMarkdownGenerator,
           );
         } else if (snapshot.hasError) {
           return Text('${snapshot.error}');
@@ -238,10 +240,18 @@ CodeWrapper copyableCode(String tooltip, String copiedTooltip) =>
         Positioned(
           top: 4,
           right: 4,
-          child: CopyTextButton(
-            text: code.replaceFirst(RegExp(r'\n+$'), ''),
-            tooltip: tooltip,
-            copiedTooltip: copiedTooltip,
+          // The tooltip is drawn in the overlay, outside the span that scales the block, so it takes the page's text scale.
+          child: Builder(
+            builder: (BuildContext context) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: pageTextScalerOf(context)),
+              child: CopyTextButton(
+                text: code.replaceFirst(RegExp(r'\n+$'), ''),
+                tooltip: tooltip,
+                copiedTooltip: copiedTooltip,
+              ),
+            ),
           ),
         ),
       ],
