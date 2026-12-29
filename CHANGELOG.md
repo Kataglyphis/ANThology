@@ -11,6 +11,13 @@
   `AgentRunView` can now close and open again: it used to fail on the stream, and lost the run. `FakeAgentSession` has no
   `events` and no `close()` any more.
 
+### 2026-12-29 — The chat, the agent and the owner for Flet
+
+- `packages/anthology_flet` draws three more controls: `AnthologyChatPanel` (a conversation), `AnthologyAgentPanel` (an
+  agent's run with Approve and Deny) and `AnthologyAboutMe` (the owner's portrait, contact and skills).
+- `AboutMeColumns` is `AboutMeLayout` without its page, for an app that brings its own. `skillProjects` says which
+  Kataglyphis repositories show a skill. It comes from OmniAccelerANT, so that both apps link the same ones.
+
 ### 2026-12-29 — A release is checked once
 
 - `release.yml` with `candidate=true` runs every check on `develop` and publishes the docs site. `main` then only tags
