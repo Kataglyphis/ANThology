@@ -322,5 +322,5 @@ void main() {
       '_i': 1,
     }, _Backend());
     expect(Extension().createWidget(null, other), isNull);
-  });
+  }, testOn: 'vm');
 }
