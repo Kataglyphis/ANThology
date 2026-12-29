@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### 2026-12-29 — The German texts say "du"
+
+- The contact, cookie, accessibility, copyright and privacy pages said "Sie", while the rest says "du". Only the summary of
+  the CC BY licence keeps the words of Creative Commons.
+- `anthology_test_support` has `registerInformalGermanTest`, so that an app can hold its own texts to it.
+
 ### 2026-12-29 — A copy button with words
 
 - `CopyTextButton` takes `labelled`: its words stand on the button instead of in a tooltip, for a window with one thing to

@@ -25,11 +25,11 @@ Es werden keine Garantien gegeben. Die Lizenz gewährt Ihnen möglicherweise nic
 
 ### Wie man richtig zitiert
 
-Wenn Sie Inhalte von JonasHeinle.de verwenden, bitten wir Sie, diese auf folgende Weise zu kennzeichnen:
+Wenn du Inhalte von JonasHeinle.de verwendest, bitten wir dich, diese auf folgende Weise zu kennzeichnen:
 
 "Titel des Inhalts," von JonasHeinle.de, steht unter CC BY 4.0. [Link zum Originalinhalt, wenn vorhanden.]
 
-Für Fragen zur Nutzung unserer Inhalte oder weitere Details zur Kennzeichnung von Inhalten wenden Sie sich bitte an mich.
+Für Fragen zur Nutzung unserer Inhalte oder weitere Details zur Kennzeichnung von Inhalten wende dich bitte an mich.
 
 ---
 

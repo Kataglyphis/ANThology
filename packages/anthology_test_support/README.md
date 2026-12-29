@@ -35,6 +35,8 @@ letters for grey. It also overlooks a weak word among strong ones. On a picture,
 contrast. Disabled controls, icons and painted text are not judged. Call `tester.ensureSemantics()` first,
 as for Flutter's guidelines. It tells the check what is behind a dialog.
 
+`registerInformalGermanTest` of `german_address.dart` finds a "Sie" in German texts that say "du".
+
 `expectSharedSettings` of `settings_contract.dart` checks the settings an app ships. Each language needs its
 translations, and each page its own route. The files of every post and of the owner's profile must be bundled.
 
