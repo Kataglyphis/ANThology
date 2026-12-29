@@ -1300,6 +1300,30 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'Nothing found'**
   String get detectionNone;
+
+  /// No description provided for @profilingPartPreprocess.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the input'**
+  String get profilingPartPreprocess;
+
+  /// No description provided for @profilingPartModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the model'**
+  String get profilingPartModel;
+
+  /// No description provided for @profilingPartPostprocess.
+  ///
+  /// In en, this message translates to:
+  /// **'Decode the output'**
+  String get profilingPartPostprocess;
+
+  /// No description provided for @profilingMedian.
+  ///
+  /// In en, this message translates to:
+  /// **'Median'**
+  String get profilingMedian;
 }
 
 class _AnthologyLocalizationsDelegate

@@ -716,4 +716,16 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
 
   @override
   String get detectionNone => 'Rien trouvé';
+
+  @override
+  String get profilingPartPreprocess => 'Préparer l\'entrée';
+
+  @override
+  String get profilingPartModel => 'Calcul du modèle';
+
+  @override
+  String get profilingPartPostprocess => 'Décoder la sortie';
+
+  @override
+  String get profilingMedian => 'Médiane';
 }

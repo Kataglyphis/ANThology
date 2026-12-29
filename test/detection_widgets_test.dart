@@ -35,6 +35,8 @@ void main() {
   test('a class has its German name on a German page only', () {
     expect(className('cat', 'de'), 'Katze');
     expect(className('toothbrush', 'de'), 'Zahnbürste');
+    expect(className('cat', 'fr'), 'chat');
+    expect(className('fire hydrant', 'fr'), "bouche d'incendie");
     expect(className('cat', 'en'), 'cat');
     expect(className('unicorn', 'de'), 'unicorn');
   });

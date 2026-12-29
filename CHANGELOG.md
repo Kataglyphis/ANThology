@@ -8,7 +8,7 @@
   the `.arb` files themselves, so a changed sentence reaches both apps.
 - `ValueBars`, `DetectionFrame` with `DetectionOverlay`, `DetectionStage` and `BoardPanel` come from OmniAccelerANT. They
   take plain values and callbacks: the camera, the detector and the link to the board stay in the app.
-- `className` gives a detector class its German name, and `StageStart` is the middle of an empty stage.
+- `className` gives a detector class its German or French name, and `StageStart` is the middle of an empty stage.
 - `packages/anthology_flet` draws them as `AnthologyValueBars`, `AnthologyDetectionFrame`, `AnthologyDetectionStage` and
   `AnthologyBoardPanel`.
 

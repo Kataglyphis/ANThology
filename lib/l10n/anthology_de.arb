@@ -199,5 +199,9 @@
   "pulseButton": "Impuls 0,5 s",
   "offButton": "Aus",
   "detectionSummary": "{count} gefunden: {objects}",
-  "detectionNone": "Nichts gefunden"
+  "detectionNone": "Nichts gefunden",
+  "profilingPartPreprocess": "Eingabe vorbereiten",
+  "profilingPartModel": "Modell rechnen",
+  "profilingPartPostprocess": "Ausgabe auswerten",
+  "profilingMedian": "Median"
 }
