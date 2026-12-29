@@ -686,12 +686,12 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
 
   @override
   String aiAgentAnsweredBy(String source) {
-    return 'Réponse de $source';
+    return 'Réponse donnée par $source';
   }
 
   @override
   String aiAnswersFrom(String source) {
-    return 'Les réponses viennent de $source.';
+    return 'C\'est $source qui répond.';
   }
 
   @override

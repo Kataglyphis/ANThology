@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### 2026-12-29 — Two French sentences take a server's name
+
+- "Les réponses viennent de le serveur …" is "C'est le serveur … qui répond." now, and "Réponse de" is "Réponse donnée
+  par". The German sentence about a server that does not answer properly says what to check. No English text changed.
+
 ### 2026-12-29 — The German texts say "du"
 
 - The contact, cookie, accessibility, copyright and privacy pages said "Sie", while the rest says "du". Only the summary of

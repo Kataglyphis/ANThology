@@ -597,7 +597,7 @@ class AnthologyLocalizationsDe extends AnthologyLocalizations {
 
   @override
   String get aiErrorEndpoint =>
-      'Der Server hat nicht richtig geantwortet; bitte Adresse und Betrieb prüfen.';
+      'Der Server hat nicht richtig geantwortet. Prüfe die Adresse und ob er läuft.';
 
   @override
   String get aiErrorTimedOut =>
