@@ -450,6 +450,19 @@
       }
     }
   },
+  "chartPeak": "Highest value",
+  "chartAt": "At {time}",
+  "@chartPeak": {
+    "description": "Before each line's highest value, over a chart nobody points at."
+  },
+  "@chartAt": {
+    "description": "Before the values at one moment of a chart.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "backToTop": "Back to top",
   "@backToTop": {
     "description": "The button that scrolls a long page back to its start."

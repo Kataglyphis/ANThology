@@ -659,6 +659,18 @@ abstract class AnthologyLocalizations {
   /// **'{hours} h'**
   String hoursShort(int hours);
 
+  /// Before each line's highest value, over a chart nobody points at.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest value'**
+  String get chartPeak;
+
+  /// Before the values at one moment of a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}'**
+  String chartAt(String time);
+
   /// The button that scrolls a long page back to its start.
   ///
   /// In en, this message translates to:

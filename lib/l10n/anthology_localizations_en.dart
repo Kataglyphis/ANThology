@@ -329,6 +329,14 @@ class AnthologyLocalizationsEn extends AnthologyLocalizations {
   }
 
   @override
+  String get chartPeak => 'Highest value';
+
+  @override
+  String chartAt(String time) {
+    return 'At $time';
+  }
+
+  @override
   String get backToTop => 'Back to top';
 
   @override

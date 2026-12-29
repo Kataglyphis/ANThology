@@ -3,6 +3,7 @@
 | Your goal | Package in this source tag |
 | --- | --- |
 | UI, routing, themes, localization, and assets for a Flutter app | [`anthology`](https://github.com/Kataglyphis/ANThology/tree/v{version}) (repository root) |
+| The same widgets in a Flet app written in Python | [`anthology_flet`](https://github.com/Kataglyphis/ANThology/tree/v{version}/packages/anthology_flet) |
 | Dev-only widget, navigation, settings, and performance contracts | [`anthology_test_support`](https://github.com/Kataglyphis/ANThology/tree/v{version}/packages/anthology_test_support) |
 
 **Choose the [v{version} source](https://github.com/Kataglyphis/ANThology/releases/tag/v{version}); this source-only release has no prebuilt release assets or `SHA256SUMS` file.** Consumers use these packages as path dependencies from `third_party/ANThology`. ANThology has no platform runner, so build a consuming app rather than looking for an app download.

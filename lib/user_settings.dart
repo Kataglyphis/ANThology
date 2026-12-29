@@ -16,6 +16,10 @@ class UserSettings {
   }) {
     myName = "$firstName $lastName";
   }
+
+  /// Only the links the footer shows; an app without the owner's pages has no more to say.
+  UserSettings.links(this.socialMediaLinksConfig);
+
   UserSettings.fromJsonFile(Map<String, dynamic> userSettingsJson)
     : businessEmail = userSettingsJson['businessEmail'] as String,
       myQuotation = userSettingsJson['myQuotation'] as String,

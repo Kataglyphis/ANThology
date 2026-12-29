@@ -93,6 +93,8 @@
   "columnDate": "Datum",
   "columnArticle": "Beitrag",
   "hoursShort": "{hours} Std.",
+  "chartPeak": "Höchster Wert",
+  "chartAt": "Bei {time}",
   "backToTop": "Nach oben",
   "dataListLoadError": "Diese Liste ließ sich nicht laden. Bitte versuche es später noch einmal.",
   "sortNewest": "Neueste zuerst",

@@ -36,6 +36,11 @@ dev_dependencies:
   # The fakes the consumers' tests use; its path dependency back on this package resolves to the root.
   anthology_test_support:
     path: packages/anthology_test_support
+  # Resolved here so that the Dart gate checks the package and its tests run; no consumer gets Flet from this line.
+  anthology_flet:
+    path: packages/anthology_flet
+  flet: ^1.2.0
+  provider: ^6.1.2
   flutter_lints: ^6.0.0
 
 flutter:
