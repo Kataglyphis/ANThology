@@ -104,6 +104,41 @@ void main() {
     expect(find.text('Stop'), findsNothing, reason: 'the run has ended');
   });
 
+  testWidgets(
+    'a view that closes and opens again shows the whole run and asks once',
+    (tester) async {
+      final session = FakeAgentSession(
+        afterApprove: (id) => [
+          AgentToolResult(
+            callId: id,
+            ok: true,
+            contentJson: '{"started":true}',
+          ),
+          const AgentDone(AgentFinish.stop),
+        ],
+      );
+      Future<void> away() => tester.pumpWidget(_app(const SizedBox()));
+      await _show(tester, session);
+      await away();
+      session.emitAll(sampleAgentTurn());
+      await _show(tester, session);
+      expect(
+        find.textContaining('Looking at the camera first.', findRichText: true),
+        findsOne,
+      );
+      await tester.tap(find.text('Approve'));
+      await tester.pump();
+      await away();
+      await _show(tester, session);
+      expect(tester.takeException(), isNull);
+      expect(find.text('list_cameras'), findsOne);
+      expect(find.textContaining('"started": true'), findsOne);
+      expect(find.text('Finished'), findsOne);
+      expect(find.text('Approve'), findsNothing);
+      expect(session.approved, ['call-act']);
+    },
+  );
+
   testWidgets('Deny answers the loop and the call never runs', (tester) async {
     final session = FakeAgentSession(
       script: sampleAgentTurn(),

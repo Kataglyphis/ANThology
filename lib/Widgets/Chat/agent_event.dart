@@ -147,15 +147,3 @@ final class AgentFailed extends AgentEvent {
   final String failureKind;
   final String message;
 }
-
-/// One running agent loop: its events, and the answers that go back to it.
-abstract interface class AgentSession {
-  /// Listened to once, by the view that shows the run.
-  Stream<AgentEvent> get events;
-
-  Future<void> approve(String callId);
-
-  Future<void> deny(String callId, {String? reason});
-
-  Future<void> stop();
-}

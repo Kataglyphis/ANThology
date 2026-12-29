@@ -1,6 +1,5 @@
-import 'dart:async';
-
 import 'package:anthology/Widgets/Chat/agent_event.dart';
+import 'package:anthology/Widgets/Chat/agent_transcript.dart';
 
 /// An [AgentSession] with no model: a test emits the events and reads back what the user answered.
 class FakeAgentSession implements AgentSession {
@@ -10,11 +9,11 @@ class FakeAgentSession implements AgentSession {
     this.afterDeny,
     this.finishOnStop = true,
   }) {
-    script.forEach(_events.add);
+    emitAll(script);
   }
 
-  // Single-subscription, so events emitted before the view listens are buffered, not lost.
-  final StreamController<AgentEvent> _events = StreamController<AgentEvent>();
+  @override
+  final AgentTranscript transcript = AgentTranscript();
 
   /// The events emitted once a call is approved, such as its result and the next step.
   final Iterable<AgentEvent> Function(String callId)? afterApprove;
@@ -28,24 +27,21 @@ class FakeAgentSession implements AgentSession {
       <({String callId, String? reason})>[];
   int stops = 0;
 
-  @override
-  Stream<AgentEvent> get events => _events.stream;
+  void emit(AgentEvent event) => transcript.apply(event);
 
-  void emit(AgentEvent event) => _events.add(event);
-
-  void emitAll(Iterable<AgentEvent> events) => events.forEach(_events.add);
-
-  Future<void> close() => _events.close();
+  void emitAll(Iterable<AgentEvent> events) => events.forEach(emit);
 
   @override
   Future<void> approve(String callId) async {
     approved.add(callId);
+    transcript.approve(callId);
     emitAll(afterApprove?.call(callId) ?? const <AgentEvent>[]);
   }
 
   @override
   Future<void> deny(String callId, {String? reason}) async {
     denied.add((callId: callId, reason: reason));
+    transcript.deny(callId);
     emitAll(afterDeny?.call(callId, reason) ?? const <AgentEvent>[]);
   }
 

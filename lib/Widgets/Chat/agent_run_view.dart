@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -21,8 +20,8 @@ String prettyJson(String source) {
   }
 }
 
-/// A run of an [AgentSession]: it folds the events and sends the user's approvals, denials and stop back.
-class AgentRunView extends StatefulWidget {
+/// The run an [AgentSession] keeps, with the user's approvals, denials and stop sent back to it.
+class AgentRunView extends StatelessWidget {
   const AgentRunView({
     super.key,
     required this.session,
@@ -35,53 +34,14 @@ class AgentRunView extends StatefulWidget {
   final bool stopInList;
 
   @override
-  State<AgentRunView> createState() => _AgentRunViewState();
-}
-
-class _AgentRunViewState extends State<AgentRunView> {
-  AgentTranscript _transcript = AgentTranscript();
-  StreamSubscription<AgentEvent>? _events;
-
-  @override
-  void initState() {
-    super.initState();
-    _listen();
-  }
-
-  @override
-  void didUpdateWidget(AgentRunView oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.session != widget.session) {
-      _events?.cancel();
-      _transcript = AgentTranscript();
-      _listen();
-    }
-  }
-
-  void _listen() {
-    _events = widget.session.events.listen(
-      (event) => setState(() => _transcript.apply(event)),
-    );
-  }
-
-  @override
-  void dispose() {
-    _events?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AgentStepList(
-    transcript: _transcript,
-    onApprove: (callId) {
-      setState(() => _transcript.approve(callId));
-      widget.session.approve(callId);
-    },
-    onDeny: (callId) {
-      setState(() => _transcript.deny(callId));
-      widget.session.deny(callId);
-    },
-    onStop: widget.stopInList ? widget.session.stop : null,
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: session.transcript,
+    builder: (context, _) => AgentStepList(
+      transcript: session.transcript,
+      onApprove: session.approve,
+      onDeny: session.deny,
+      onStop: stopInList ? session.stop : null,
+    ),
   );
 }
 

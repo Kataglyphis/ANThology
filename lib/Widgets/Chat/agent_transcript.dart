@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'package:anthology/Widgets/Chat/agent_event.dart';
 
 /// Where one tool call stands.
@@ -44,8 +46,8 @@ class AgentStepView {
   final List<AgentCallView> calls = <AgentCallView>[];
 }
 
-/// A run folded from its events; plain Dart, so the fold is testable without a widget.
-class AgentTranscript {
+/// A run folded from its events, without a widget; it tells its listeners after each change.
+class AgentTranscript extends ChangeNotifier {
   final List<AgentStepView> steps = <AgentStepView>[];
   AgentFinish? finish;
   AgentFailed? failure;
@@ -67,6 +69,11 @@ class AgentTranscript {
   }
 
   void apply(AgentEvent event) {
+    _fold(event);
+    notifyListeners();
+  }
+
+  void _fold(AgentEvent event) {
     switch (event) {
       case AgentPiece(:final text):
         _current.text.write(text);
@@ -106,6 +113,7 @@ class AgentTranscript {
     final view = call(callId);
     if (view != null && view.status == AgentCallStatus.awaitingApproval) {
       view.status = status;
+      notifyListeners();
     }
   }
 
@@ -120,4 +128,17 @@ class AgentTranscript {
       }
     }
   }
+}
+
+/// One running agent loop: the run so far, and the answers that go back to it.
+abstract interface class AgentSession {
+  /// Kept by the session, so a view that closes and opens again shows the whole run and asks nothing twice.
+  AgentTranscript get transcript;
+
+  /// Answers a waiting call and marks it in [transcript], as [deny] does.
+  Future<void> approve(String callId);
+
+  Future<void> deny(String callId, {String? reason});
+
+  Future<void> stop();
 }
