@@ -7,6 +7,10 @@ import 'package:anthology/Theme/kataglyphis_brand.dart';
 import 'package:anthology/Widgets/Chat/agent_run_view.dart';
 import 'package:anthology/Widgets/Chat/chat_panel.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
+import 'package:anthology/Widgets/Detection/detection_overlay.dart';
+import 'package:anthology/Widgets/Detection/detection_stage.dart';
+import 'package:anthology/Widgets/Device/board_panel.dart';
+import 'package:anthology/Widgets/Figures/value_bars.dart';
 import 'package:anthology/Widgets/Status/status_widgets.dart';
 import 'package:anthology/Widgets/skill_chip.dart';
 import 'package:anthology_flet/anthology_flet.dart';
@@ -119,6 +123,27 @@ const Map<String, Object?> _shell = <String, Object?>{
 final Uint8List _onePixel = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
 );
+
+/// What Flet's LayoutControl reads of each control to place, turn or enlarge it.
+const Set<String> _fletsOwn = <String>{
+  'align',
+  'aspect_ratio',
+  'badge',
+  'bottom',
+  'expand',
+  'flip',
+  'height',
+  'left',
+  'margin',
+  'offset',
+  'opacity',
+  'right',
+  'rotate',
+  'scale',
+  'tooltip',
+  'top',
+  'width',
+};
 
 void main() {
   testWidgets('the frame marks the first page and shows its content', (
@@ -316,6 +341,170 @@ void main() {
     await tester.tap(find.text('Technical details'));
     await tester.pumpAndSettle();
     expect(find.text('still'), findsOneWidget);
+  });
+
+  testWidgets('bars take their names, notes and unit from Python', (
+    WidgetTester tester,
+  ) async {
+    await _pump(
+      tester,
+      _page(const <String, Object?>{
+        '_c': 'AnthologyValueBars',
+        'unit': 'ms',
+        'sequence': true,
+        'bars': <Object>[
+          <Object?>['Aufnahme', 2.5, '20 %', 'reading the camera'],
+          <Object?>['Erkennung', 10, null, 'the model'],
+        ],
+      }),
+    );
+    final ValueBars bars = tester.widget(find.byType(ValueBars));
+    expect(bars.sequence, isTrue);
+    expect(bars.bars.last.note, isNull);
+    expect(find.text('2,5 ms'), findsOneWidget);
+    expect(find.text('20 %'), findsOneWidget);
+  });
+
+  testWidgets('the value of a full bar does not magnify the bars', (
+    WidgetTester tester,
+  ) async {
+    Future<Size> drawn(Map<String, Object?> more) async {
+      await _pump(
+        tester,
+        _page(<String, Object?>{
+          '_c': 'AnthologyValueBars',
+          'bars': <Object>[
+            <Object?>['CPU', 50, null, 'half'],
+          ],
+          ...more,
+        }),
+      );
+      return tester.getRect(find.byType(ValueBars)).size;
+    }
+
+    final Size plain = await drawn(const <String, Object?>{});
+    expect(await drawn(const <String, Object?>{'full_at': 100}), plain);
+    expect(tester.widget<ValueBars>(find.byType(ValueBars)).scale, 100);
+  });
+
+  test('no control reads a property that Flet itself applies to every one', () {
+    final Set<String> read = <String>{
+      for (final FileSystemEntity file in Directory(
+        'packages/anthology_flet/lib/src',
+      ).listSync())
+        for (final RegExpMatch match in RegExp(
+          r"control\.get\w*(?:<[^(]*>)?\(\s*'(\w+)'",
+        ).allMatches(File(file.path).readAsStringSync()))
+          match[1]!,
+    };
+    expect(read, contains('full_at'));
+    expect(read.intersection(_fletsOwn), isEmpty);
+  }, testOn: 'vm');
+
+  testWidgets('a live picture carries the boxes Python tells', (
+    WidgetTester tester,
+  ) async {
+    final _Backend backend = await _pump(
+      tester,
+      _page(const <String, Object?>{
+        '_c': 'AnthologyDetectionFrame',
+        'content': <String, Object?>{'_c': 'Text', '_i': 12, 'value': 'live'},
+      }),
+    );
+    DetectionOverlay overlay() => tester.widget(find.byType(DetectionOverlay));
+    expect(find.text('live'), findsOneWidget);
+    expect(overlay().frame.boxes, isEmpty);
+    await _change(tester, backend, 11, <String, Object?>{
+      'size': <num>[1280, 720],
+      'boxes': <Object>[
+        <Object>[10, 20.5, 110, 220, 'cat', 0.87],
+      ],
+    });
+    expect(overlay().frame.source, const Size(1280, 720));
+    expect(
+      overlay().frame.boxes.single.rect,
+      const Rect.fromLTRB(10, 20.5, 110, 220),
+    );
+    expect(overlay().frame.boxes.single.score, 0.87);
+  });
+
+  testWidgets('the photo page tells what was asked and shows what was found', (
+    WidgetTester tester,
+  ) async {
+    final _Backend backend = await _pump(
+      tester,
+      _page(const <String, Object?>{
+        '_c': 'AnthologyDetectionStage',
+        'hint': 'It stays here.',
+        'pick_label': 'Bild wählen',
+      }),
+    );
+    await tester.tap(find.text('Bild wählen'));
+    await tester.tap(find.text('Beispiel ausprobieren'));
+    await tester.tap(find.text('Auf meiner Kamera erkennen'));
+    expect(backend.events, <(String, Object?)>[
+      ('pick', null),
+      ('example', null),
+      ('camera', null),
+    ]);
+    await _change(tester, backend, 11, <String, Object?>{
+      'busy': true,
+      'pending': _onePixel,
+    });
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    await tester.tap(find.text('Bild wählen'));
+    expect(backend.events, hasLength(3), reason: 'one picture at a time');
+    await _change(tester, backend, 11, <String, Object?>{
+      'busy': false,
+      'pending': null,
+      'image': _onePixel,
+      'size': <num>[640, 480],
+      'boxes': <Object>[
+        <Object>[10, 20, 110, 220, 'cat', 0.87],
+      ],
+      'line': '1 gefunden in 25 ms',
+    });
+    expect(find.byType(DetectionView), findsOneWidget);
+    expect(find.text('Katze 87 %'), findsOneWidget);
+    expect(find.text('1 gefunden in 25 ms'), findsOneWidget);
+  });
+
+  testWidgets('the board panel shows the state and tells every wish', (
+    WidgetTester tester,
+  ) async {
+    final _Backend backend = await _pump(
+      tester,
+      _page(const <String, Object?>{
+        '_c': 'AnthologyBoardPanel',
+        'unavailable': 'Ohne Brücke',
+      }),
+    );
+    expect(find.text('Ohne Brücke'), findsOneWidget);
+    await _change(tester, backend, 11, <String, Object?>{
+      'unavailable': null,
+      'ports': <Object>[
+        <String, Object?>{'path': '/dev/ttyACM0', 'espressif': true},
+      ],
+      'chosen': '/dev/ttyACM0',
+      'connected': true,
+      'uptime_ms': 61000,
+      'camera': <int>[2, 874],
+    });
+    final BoardState board = tester
+        .widget<BoardPanel>(find.byType(BoardPanel))
+        .board;
+    expect(board.ports.single.espressif, isTrue);
+    expect(board.camera, (hits: 2, permille: 874));
+    expect(find.text('1m 1s'), findsOneWidget);
+    for (final String button in <String>['Ping', 'Impuls 0,5 s', 'Trennen']) {
+      await tester.ensureVisible(find.text(button));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(button));
+    }
+    expect(backend.events[0], ('ping', null));
+    expect(backend.events[1].$1, 'led');
+    expect(backend.events[1].$2, <int>[0, 0, 255, 500]);
+    expect(backend.events[2], ('disconnect', null));
   });
 
   testWidgets('a conversation shows its start, then what was said', (

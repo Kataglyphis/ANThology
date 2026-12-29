@@ -22,6 +22,22 @@
   `AgentRunView` can now close and open again: it used to fail on the stream, and lost the run. `FakeAgentSession` has no
   `events` and no `close()` any more.
 
+### 2026-12-29 — The bars' full value has a name of its own
+
+- `AnthologyValueBars` takes the value of a full bar as `full_at`. It was `scale`, which Flet also reads to magnify the
+  whole control. No app had set it yet.
+- `BoardPanel` writes its memory and temperature with a decimal comma in German and French.
+
+### 2026-12-29 — One set of texts and four more widgets for both apps
+
+- The texts OmniAccelerANT and OrchestrANT both show live in `lib/l10n/`, now in French too. OrchestrANT's Python reads
+  the `.arb` files themselves, so a changed sentence reaches both apps.
+- `ValueBars`, `DetectionFrame` with `DetectionOverlay`, `DetectionStage` and `BoardPanel` come from OmniAccelerANT. They
+  take plain values and callbacks: the camera, the detector and the link to the board stay in the app.
+- `className` gives a detector class its German or French name, and `StageStart` is the middle of an empty stage.
+- `packages/anthology_flet` draws them as `AnthologyValueBars`, `AnthologyDetectionFrame`, `AnthologyDetectionStage` and
+  `AnthologyBoardPanel`.
+
 ### 2026-12-29 — The chat, the agent and the owner for Flet
 
 - `packages/anthology_flet` draws three more controls: `AnthologyChatPanel` (a conversation), `AnthologyAgentPanel` (an

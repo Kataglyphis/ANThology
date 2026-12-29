@@ -519,5 +519,232 @@
         "type": "String"
       }
     }
-  }
+  },
+  "aboutme": "About me",
+  "aboutMeBlog": "Read my blog",
+  "imageDetectionFileType": "Images",
+  "imageDetectionFailed": "Detection failed: {message}",
+  "@imageDetectionFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "imageDetectionPick": "Pick an image",
+  "imageDetectionExample": "Try an example",
+  "imageDetectionDetecting": "Detecting…",
+  "imageDetectionNothing": "Nothing found at {threshold} or more.",
+  "@imageDetectionNothing": {
+    "placeholders": {
+      "threshold": {
+        "type": "double"
+      }
+    }
+  },
+  "inferenceDetails": "Technical details",
+  "cameraNav": "Camera",
+  "@cameraNav": {
+    "description": "Rail entry and heading of the camera pages."
+  },
+  "cameraModePhoto": "Photo",
+  "devicesNav": "Devices",
+  "deviceTitle": "ESP32-S3 board",
+  "deviceIntro": "A small board on a USB port. It reports its state here, and you can switch its LED.",
+  "deviceIntroCamera": "Whenever the camera detects something, the LED flashes.",
+  "@deviceIntroCamera": {
+    "description": "Added to deviceIntro where the app's own camera reports to the board"
+  },
+  "deviceFailed": "There is a problem with the board.",
+  "@deviceFailed": {
+    "description": "Over the technical message of a failed scan, connection or command"
+  },
+  "devicePort": "Serial port",
+  "devicePortNone": "No serial port found",
+  "devicePortSelect": "Select a port",
+  "devicePortRescan": "Rescan serial ports",
+  "devicePortHint": "Attach the board with its USB port and rescan. It appears as a serial device from Espressif.",
+  "devicePortCount": "{boards, plural, =0{No Espressif board} =1{1 Espressif board} other{{boards} Espressif boards}} on {ports, plural, =1{1 serial port} other{{ports} serial ports}}",
+  "@devicePortCount": {
+    "placeholders": {
+      "boards": {
+        "type": "int"
+      },
+      "ports": {
+        "type": "int"
+      }
+    }
+  },
+  "deviceConnect": "Connect",
+  "deviceDisconnect": "Disconnect",
+  "deviceConnected": "Connected",
+  "deviceConnecting": "Connecting…",
+  "deviceDisconnected": "Disconnected",
+  "deviceError": "Error",
+  "deviceUptime": "Uptime",
+  "deviceFreeHeap": "Free heap",
+  "deviceTemperature": "Chip temperature",
+  "deviceBootButton": "BOOT button",
+  "deviceButtonDown": "held down",
+  "deviceButtonUp": "released",
+  "deviceDetections": "Latest detections",
+  "deviceCamera": "On-device camera",
+  "deviceCameraNothing": "no hits yet",
+  "deviceCameraHits": "{count, plural, =1{1 hit} other{{count} hits}}, {percent} %",
+  "@deviceCameraHits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "devicePing": "Ping (last id {id})",
+  "@devicePing": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceLedNote": "The board shows any colour as on and black as off. A detection flashes the LED for 120 to 300 ms.",
+  "deviceWebSerialAdd": "Add a board",
+  "deviceWebSerialHint": "Add the board: the browser asks which serial port this page may open.",
+  "cameraResolution": "Resolution",
+  "cameraFrameRate": "Frame rate",
+  "cameraDetection": "Detection",
+  "assistantNav": "Assistant",
+  "@assistantNav": {
+    "description": "Rail entry and heading of the assistant's pages."
+  },
+  "aiSettings": "Model and settings",
+  "aiSourceEndpoint": "Endpoint",
+  "aiSourceLocal": "Local model",
+  "aiProvider": "Execution provider",
+  "aiBaseUrl": "Base URL (without /v1)",
+  "aiModel": "Model",
+  "aiApiKey": "API key",
+  "aiSystemPrompt": "System prompt",
+  "aiMaxTokens": "Maximum new tokens",
+  "aiTemperature": "Temperature",
+  "aiSeed": "Seed (empty: a fresh answer each time)",
+  "aiJsonSchema": "JSON schema for the answer (empty: free text)",
+  "aiStop": "Stop strings, one per line",
+  "aiClear": "New conversation",
+  "aiErrorModelLoad": "The model could not be loaded; check the model folder.",
+  "@aiErrorModelLoad": {
+    "description": "Shown when the language model directory does not load (kind model_load_failed)."
+  },
+  "aiErrorProvider": "The chosen device is not available here; pick CPU.",
+  "@aiErrorProvider": {
+    "description": "Shown when the execution provider is missing (kind provider_unavailable)."
+  },
+  "aiErrorEndpoint": "The server did not answer properly; check its address and that it runs.",
+  "@aiErrorEndpoint": {
+    "description": "Shown when the endpoint is unreachable or answers an error status."
+  },
+  "aiErrorTimedOut": "The server took too long to answer; try again, or a shorter question.",
+  "@aiErrorTimedOut": {
+    "description": "Shown when the endpoint does not connect or answer in time (kind endpoint_timed_out)."
+  },
+  "aiErrorGeneration": "The model stopped with an error while answering.",
+  "@aiErrorGeneration": {
+    "description": "Shown when generation fails (kind generation_failed)."
+  },
+  "aiErrorInvalid": "The request was refused; check the settings.",
+  "@aiErrorInvalid": {
+    "description": "Shown when the messages or options are invalid (kind invalid_options)."
+  },
+  "aiErrorContextLength": "The conversation is too long for the model; clear it or allow fewer new tokens.",
+  "@aiErrorContextLength": {
+    "description": "Shown when the prompt and the token budget pass the model's context (kind context_length_exceeded)."
+  },
+  "aiErrorNoAnswer": "The model gave no answer; ask again or put the question differently.",
+  "@aiErrorNoAnswer": {
+    "description": "Shown when the model ran and said nothing (kind no_answer); the detail names the way out."
+  },
+  "cameraDetectionStart": "Detect on my camera",
+  "aiAdvanced": "Advanced",
+  "aiTopK": "Top-k (0 keeps every token)",
+  "aiBrowserExamples": "Try one:",
+  "aiModelsTitle": "Language models on this device",
+  "aiModelsNote": "Downloaded from the release OxidANT's model lock names and checked by SHA-256 before it is unpacked.",
+  "aiModelSizeUnknown": "{name}: size not known yet",
+  "@aiModelSizeUnknown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiModelDownload": "Download",
+  "aiModelUse": "Use",
+  "aiModelInUse": "In use",
+  "aiModelCancel": "Cancel download",
+  "aiModelDownloading": "Downloading and checking: {done} of {total} MB",
+  "@aiModelDownloading": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "aiModelNone": "Download a model first",
+  "aiModelFailedCancelled": "The download was cancelled; nothing was kept.",
+  "aiAgentNote": "The agent reads the status of the camera, the detection and the board. It asks before every change.",
+  "aiAgentPrompt": "Ask the agent",
+  "aiAgentEndpoint": "the endpoint {url} ({model})",
+  "@aiAgentEndpoint": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAgentAnsweredBy": "Answered by {source}",
+  "@aiAgentAnsweredBy": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAnswersFrom": "Answers come from {source}.",
+  "@aiAnswersFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "boardHeading": "Board",
+  "statusLedLabel": "Status LED",
+  "applyButton": "Apply",
+  "pulseButton": "Pulse 0.5 s",
+  "offButton": "Off",
+  "detectionSummary": "{count} found: {objects}",
+  "@detectionSummary": {
+    "description": "Screen-reader label of the detection overlay",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "objects": {
+        "type": "String"
+      }
+    }
+  },
+  "detectionNone": "Nothing found",
+  "profilingPartPreprocess": "Prepare the input",
+  "profilingPartModel": "Run the model",
+  "profilingPartPostprocess": "Decode the output",
+  "profilingMedian": "Median"
 }

@@ -18,11 +18,11 @@ routing, decoration and media widgets, the l10n catalogue and the assets both ap
 | `lib/update_check.dart`, `lib/latest_release_io.dart`, `lib/latest_release_stub.dart` | Generic update state and version logic, with native and stub release fetchers |
 | `lib/Boot/` | `dismissBootOverlay()` for the hub's shared web shell; a no-op off the web |
 | `lib/Licenses/` | `registerAnthologyLicenses()`, `registerFallbackFontLicenses()` and `registerAssetLicense()`: licence texts pub's NOTICES omits |
-| `lib/Decoration/`, `lib/Layout/`, `lib/Media/`, `lib/Pages/`, `lib/Routing/`, `lib/SocialMedia/`, `lib/Url/`, `lib/Widgets/` | Decoration, layout, media and file widgets, the pages, go_router, social icons, links, chat, agent and palette widgets, motion, back to top, reading progress |
+| `lib/Decoration/`, `lib/Layout/`, `lib/Media/`, `lib/Pages/`, `lib/Routing/`, `lib/SocialMedia/`, `lib/Url/`, `lib/Widgets/` | Decoration, layout, media and file widgets, the pages, go_router, social icons, links, chat, agent, detection, board and palette widgets, motion, back to top, reading progress |
 | `lib/Theme/` | `kataglyphisTheme`, the family's look, which an app passes to the shell's `themeBuilder`, and the brand's colours |
 | `lib/Sqlite/` | `loadSqlite3`: FFI natively, `sqlite3.wasm` over IndexedDB or in memory on the web |
 | `lib/Testing/` | `loadAnthologyFonts()` for widget tests that measure real text |
-| `lib/l10n/` | The en/de/fr `.arb` catalogues and the committed generated Dart |
+| `lib/l10n/` | The en/de/fr `.arb` catalogues and the committed generated Dart. OrchestrANT's packages carry the `.arb` files: Python reads them |
 | `packages/anthology_flet/` | The widgets as controls of a Flet app: OrchestrANT's window in Python ([README](packages/anthology_flet/README.md)) |
 | `packages/anthology_test_support/` | Dev-only checks both apps run (layout, contrast, navigation, settings, frame times, corners) and the fakes |
 | `assets/` | The shared corpus, referenced as `packages/anthology/assets/...` |
