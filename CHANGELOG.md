@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### 2026-12-29 — A copy button with words
+
+- `CopyTextButton` takes `labelled`: its words stand on the button instead of in a tooltip, for a window with one thing to
+  do.
+
 ### 2026-12-29 — A model's text fetches nothing, and an agent's run outlives its view
 
 - `ChatBubble` and the agent's steps show a picture in a model's Markdown as its name and address, and a web address opens
