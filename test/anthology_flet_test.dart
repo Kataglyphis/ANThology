@@ -312,6 +312,7 @@ void main() {
           .timeout(const Duration(seconds: 10));
       expect(roboto.paragraphs.first.text, contains('Apache License'));
     },
+    testOn: 'vm',
   );
 
   testWidgets('a control of another package is left to that one', (
@@ -322,5 +323,5 @@ void main() {
       '_i': 1,
     }, _Backend());
     expect(Extension().createWidget(null, other), isNull);
-  }, testOn: 'vm');
+  });
 }
