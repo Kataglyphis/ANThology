@@ -96,7 +96,7 @@
   "chartPeak": "Valeur maximale",
   "chartAt": "À {time}",
   "backToTop": "Retour en haut",
-  "dataListLoadError": "Impossible de charger cette liste. Réessaie plus tard.",
+  "dataListLoadError": "Impossible de charger cette liste. Réessayez plus tard.",
   "sortNewest": "Les plus récents",
   "sortByTitle": "A–Z",
   "paletteHint": "Aller à une page ou ouvrir un profil",

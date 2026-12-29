@@ -61,6 +61,20 @@ void main() {
     );
   });
 
+  testWidgets('a German and a French page write the rate with a comma', (
+    tester,
+  ) async {
+    for (final String language in const <String>['de', 'fr']) {
+      await tester.pumpWidget(
+        _app(
+          const ChatFiguresLine(figures: _figures),
+          locale: Locale(language),
+        ),
+      );
+      expect(find.textContaining('197,2 '), findsOneWidget, reason: language);
+    }
+  });
+
   // Capitals too: Image.asset fetches an address with a scheme on the web.
   const pictures =
       'A ![cat](https://example.invalid/cat.png?q=secret) '

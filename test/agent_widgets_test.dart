@@ -68,6 +68,17 @@ void main() {
     expect(() => read('{"kind":"piece"}'), throwsFormatException);
   });
 
+  testWidgets('a German page writes the seconds left with a comma', (
+    tester,
+  ) async {
+    await _show(
+      tester,
+      FakeAgentSession(script: sampleAgentTurn()),
+      locale: const Locale('de'),
+    );
+    expect(find.textContaining('1800 Tokens, 25,0 s'), findsOne);
+  });
+
   testWidgets('a read call runs freely: badge, indented arguments, result', (
     tester,
   ) async {

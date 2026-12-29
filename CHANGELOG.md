@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### 2026-12-29 — The French texts say "vous", and the chat's figures have a decimal comma
+
+- The sentence about a list that could not be loaded said "tu". `anthology_test_support` has `registerFormalFrenchTest`,
+  which finds one.
+- The chat's tokens per second and the agent's seconds left have a decimal comma in German and French, as the board's
+  figures do.
+
 ### 2026-12-29 — Two French sentences take a server's name
 
 - "Les réponses viennent de le serveur …" is "C'est le serveur … qui répond." now, and "Réponse de" is "Réponse donnée

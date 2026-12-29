@@ -1,4 +1,5 @@
 import 'package:anthology/material_compatibility.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 
@@ -125,7 +126,10 @@ class ChatFiguresLine extends StatelessWidget {
       l10n.chatFigures(
         figures.completionTokens,
         figures.timeToFirstTokenMs.toStringAsFixed(0),
-        figures.decodeTokensPerSecond.toStringAsFixed(1),
+        NumberFormat(
+          '0.0',
+          l10n.localeName,
+        ).format(figures.decodeTokensPerSecond),
       ),
       if (figures.thinkingChars > 0) l10n.chatThinking(figures.thinkingChars),
       if (figures.finish == ChatFinish.cancelled) l10n.chatStopped,

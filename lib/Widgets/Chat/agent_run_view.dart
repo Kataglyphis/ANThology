@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 
@@ -114,7 +115,7 @@ class AgentStepTile extends StatelessWidget {
             left == null
                 ? l10n.agentStep(step.index + 1)
                 : '${l10n.agentStep(step.index + 1)} · '
-                      '${l10n.agentBudgetLeft(left.steps, left.tokens, (left.millis / 1000).toStringAsFixed(1))}',
+                      '${l10n.agentBudgetLeft(left.steps, left.tokens, NumberFormat('0.0', l10n.localeName).format(left.millis / 1000))}',
             style: theme.textTheme.labelMedium,
           ),
           if (text.isNotEmpty)
