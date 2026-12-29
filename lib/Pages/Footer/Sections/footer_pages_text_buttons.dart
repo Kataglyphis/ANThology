@@ -5,8 +5,16 @@ import 'package:anthology/constants.dart';
 import 'package:go_router/go_router.dart';
 
 class FooterPagesTextButtons extends StatefulWidget {
-  const FooterPagesTextButtons({super.key, required this.footerPagesConfig});
+  const FooterPagesTextButtons({
+    super.key,
+    required this.footerPagesConfig,
+    this.onOpenPage,
+  });
   final List<FooterPageConfig> footerPagesConfig;
+
+  /// Opens a page by its route; the app's router does when null.
+  final ValueChanged<String>? onOpenPage;
+
   @override
   State<StatefulWidget> createState() => FooterPagesTextButtonsState();
 }
@@ -30,7 +38,9 @@ class FooterPagesTextButtonsState extends State<FooterPagesTextButtons> {
               ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
             ),
             onPressed: () {
-              context.go(footerPageConfig.getRoutingName());
+              (widget.onOpenPage ?? context.go)(
+                footerPageConfig.getRoutingName(),
+              );
             },
             child: Text(
               textAlign: TextAlign.center,

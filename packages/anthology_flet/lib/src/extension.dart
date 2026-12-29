@@ -1,0 +1,27 @@
+import 'package:flet/flet.dart';
+import 'package:flutter/widgets.dart';
+
+import 'document.dart';
+import 'figures.dart';
+import 'page_parts.dart';
+import 'shell.dart';
+import 'status.dart';
+
+/// Builds each `Anthology…` control of the Python side from the widget of the same name.
+class Extension extends FletExtension {
+  @override
+  Widget? createWidget(Key? key, Control control) => switch (control.type) {
+    'AnthologyShell' => ShellControl(key: key, control: control),
+    'AnthologyPageColumn' => PageColumnControl(key: key, control: control),
+    'AnthologyModeHeader' => ModeHeaderControl(key: key, control: control),
+    'AnthologyStageCard' => StageCardControl(key: key, control: control),
+    'AnthologyDetailsTile' => DetailsTileControl(key: key, control: control),
+    'AnthologyTitledCard' => TitledCardControl(key: key, control: control),
+    'AnthologyFigureTiles' => FigureTilesControl(key: key, control: control),
+    'AnthologyLineChart' => LineChartControl(key: key, control: control),
+    'AnthologyStatusLine' => StatusLineControl(key: key, control: control),
+    'AnthologyStatusNotice' => StatusNoticeControl(key: key, control: control),
+    'AnthologyLegalText' => LegalTextControl(key: key, control: control),
+    _ => null,
+  };
+}

@@ -18,11 +18,15 @@ class Footer extends StatefulWidget {
     required this.footerPagesConfigs,
     required this.userSettings,
     required this.footerConfig,
+    this.onOpenPage,
   });
 
   final List<FooterPageConfig> footerPagesConfigs;
   final FooterConfig footerConfig;
   final UserSettings userSettings;
+
+  /// Opens a legal page by its route; the app's router does when null.
+  final ValueChanged<String>? onOpenPage;
 
   @override
   State<StatefulWidget> createState() => FooterState();
@@ -36,7 +40,10 @@ class FooterState extends State<Footer> {
       return Column(
         children: [
           rowDivider,
-          FooterPagesTextButtons(footerPagesConfig: widget.footerPagesConfigs),
+          FooterPagesTextButtons(
+            footerPagesConfig: widget.footerPagesConfigs,
+            onOpenPage: widget.onOpenPage,
+          ),
           rowDivider,
           FooterSocialIconsAndLiability(
             footerConfig: widget.footerConfig,
@@ -101,7 +108,9 @@ class _WideFooter extends StatelessWidget {
                             in footer.footerPagesConfigs)
                           TextButton(
                             style: link,
-                            onPressed: () => context.go(page.getRoutingName()),
+                            onPressed: () => (footer.onOpenPage ?? context.go)(
+                              page.getRoutingName(),
+                            ),
                             child: Text(page.getHeading(context)),
                           ),
                       ],

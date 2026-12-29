@@ -7,6 +7,15 @@
 - The badges follow the hub's one set: the same names in the same order in every repository, and the rest behind
   `All workflows`. A badge turns red only for a run on the default branch.
 
+### Added
+
+- `packages/anthology_flet`: the package's frame, page parts, chart, notices and legal texts as controls of a Flet app. A
+  Python program gets OmniAccelerANT's look from the widgets themselves.
+- `LineChart`, `FigureTiles`, `TitledCard` and `ModeHeader` come from OmniAccelerANT's profiling and camera pages, so that
+  both apps draw them from here. `PageRail` and `PageBar` are the shell's navigation without a router.
+- `Footer` takes `onOpenPage`, and `legalCommands` and `openCommand` build palette entries, for an app without `go_router`.
+  `LicenseList` is the list of the licences page on its own.
+
 ### Changed
 
 - The flags of the lint gates stand once, in `quality-report.toml`. The push hook now runs the ratchets and the check of

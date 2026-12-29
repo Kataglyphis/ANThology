@@ -7,7 +7,7 @@ import 'package:anthology/l10n/anthology_localizations.dart';
 
 /// Lists every package registered with [LicenseRegistry] and its licence text.
 /// Requires [AnthologyLocalizations.delegate] in the host app's `localizationsDelegates`.
-class OpenSourceLicensesPage extends StatefulWidget {
+class OpenSourceLicensesPage extends StatelessWidget {
   const OpenSourceLicensesPage({
     super.key,
     required this.footer,
@@ -18,10 +18,28 @@ class OpenSourceLicensesPage extends StatefulWidget {
   final AppAttributes appAttributes;
 
   @override
-  State<StatefulWidget> createState() => _OpenSourceLicensesPageState();
+  Widget build(BuildContext context) {
+    final AnthologyLocalizations l10n = AnthologyLocalizations.of(context)!;
+    return ContentPage(
+      appAttributes: appAttributes,
+      footer: footer,
+      title: l10n.openSourceLicenses,
+      intro: l10n.openSourceLicensesDescription,
+      maxWidth: 760,
+      builder: (_, _) => const LicenseList(),
+    );
+  }
 }
 
-class _OpenSourceLicensesPageState extends State<OpenSourceLicensesPage> {
+/// One tile per package registered with [LicenseRegistry], which opens to its licence text.
+class LicenseList extends StatefulWidget {
+  const LicenseList({super.key});
+
+  @override
+  State<LicenseList> createState() => _LicenseListState();
+}
+
+class _LicenseListState extends State<LicenseList> {
   late final Future<List<_PackageLicense>> _licensesFuture;
 
   @override
@@ -70,68 +88,61 @@ class _OpenSourceLicensesPageState extends State<OpenSourceLicensesPage> {
   @override
   Widget build(BuildContext context) {
     final AnthologyLocalizations l10n = AnthologyLocalizations.of(context)!;
-    return ContentPage(
-      appAttributes: widget.appAttributes,
-      footer: widget.footer,
-      title: l10n.openSourceLicenses,
-      intro: l10n.openSourceLicensesDescription,
-      maxWidth: 760,
-      builder: (_, _) => FutureBuilder<List<_PackageLicense>>(
-        future: _licensesFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
-            return const Padding(
-              padding: EdgeInsets.all(24),
-              child: Center(child: CircularProgressIndicator()),
-            );
-          }
-
-          if (snapshot.hasError) {
-            return Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                l10n.openSourceLicensesError,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-            );
-          }
-
-          final List<_PackageLicense> licenses =
-              snapshot.data ?? <_PackageLicense>[];
-          if (licenses.isEmpty) {
-            return Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                l10n.openSourceLicensesEmpty,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-            );
-          }
-
-          return ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: licenses.length,
-            itemBuilder: (BuildContext context, int index) {
-              final _PackageLicense packageLicense = licenses[index];
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: ExpansionTile(
-                  tilePadding: EdgeInsets.zero,
-                  shape: const Border(),
-                  title: Text(packageLicense.packageName),
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: SelectableText(packageLicense.licenseText),
-                    ),
-                  ],
-                ),
-              );
-            },
+    return FutureBuilder<List<_PackageLicense>>(
+      future: _licensesFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: CircularProgressIndicator()),
           );
-        },
-      ),
+        }
+
+        if (snapshot.hasError) {
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              l10n.openSourceLicensesError,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+          );
+        }
+
+        final List<_PackageLicense> licenses =
+            snapshot.data ?? <_PackageLicense>[];
+        if (licenses.isEmpty) {
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              l10n.openSourceLicensesEmpty,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+          );
+        }
+
+        return ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: licenses.length,
+          itemBuilder: (BuildContext context, int index) {
+            final _PackageLicense packageLicense = licenses[index];
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                shape: const Border(),
+                title: Text(packageLicense.packageName),
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: SelectableText(packageLicense.licenseText),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }

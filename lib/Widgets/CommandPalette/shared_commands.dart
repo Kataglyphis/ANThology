@@ -65,12 +65,21 @@ PaletteCommand pageCommand(
   IconData icon,
   String route, [
   List<String> keywords = const <String>[],
+]) => openCommand(router.go, title, icon, route, keywords);
+
+/// [pageCommand] for an app without a [GoRouter]: [open] gets the route.
+PaletteCommand openCommand(
+  ValueChanged<String> open,
+  String title,
+  IconData icon,
+  String route, [
+  List<String> keywords = const <String>[],
 ]) => PaletteCommand(
   title: title,
   icon: icon,
   detail: route,
   keywords: keywords,
-  run: () => router.go(route),
+  run: () => open(route),
 );
 
 /// One command per blog post, in the order of [entries].
@@ -97,10 +106,17 @@ List<PaletteCommand> footerCommands(
   BuildContext context,
   GoRouter router,
   List<FooterPageConfig> pages,
+) => legalCommands(context, router.go, pages);
+
+/// [footerCommands] for an app without a [GoRouter]: [open] gets the page's route.
+List<PaletteCommand> legalCommands(
+  BuildContext context,
+  ValueChanged<String> open,
+  List<FooterPageConfig> pages,
 ) => <PaletteCommand>[
   for (final FooterPageConfig page in pages)
-    pageCommand(
-      router,
+    openCommand(
+      open,
       page.getHeading(context),
       _footerPages[page.getRoutingName()]?.$1 ?? Icons.article_outlined,
       page.getRoutingName(),

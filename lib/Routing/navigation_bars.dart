@@ -1,3 +1,4 @@
+import 'package:anthology/Pages/Home/Widgets/page_bar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:anthology/Routing/screen_configurations.dart';
 
@@ -18,20 +19,10 @@ class NavigationBars extends StatelessWidget {
     // App NavigationBar should get first focus.
     return Focus(
       autofocus: true,
-      child: DecoratedBox(
-        position: DecorationPosition.foreground,
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(
-              color: Theme.of(context).colorScheme.outlineVariant,
-            ),
-          ),
-        ),
-        child: NavigationBar(
-          selectedIndex: currentNavBarIndex,
-          onDestinationSelected: onSelected,
-          destinations: screenConfigurations.getAppBarDestinations(context),
-        ),
+      child: PageBar(
+        selectedIndex: currentNavBarIndex,
+        onSelected: onSelected,
+        destinations: screenConfigurations.getAppBarDestinations(context),
       ),
     );
   }

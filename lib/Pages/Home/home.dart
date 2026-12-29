@@ -9,6 +9,7 @@ import 'package:anthology/Pages/Home/Widgets/brightness_button.dart';
 import 'package:anthology/Pages/Home/Widgets/color_seed_button.dart';
 import 'package:anthology/Pages/Home/Widgets/docs_button.dart';
 import 'package:anthology/Pages/Home/Widgets/language_button.dart';
+import 'package:anthology/Pages/Home/Widgets/page_rail.dart';
 import 'package:anthology/Pages/Home/Widgets/palette_button.dart';
 import 'package:anthology/Pages/Home/Widgets/trailing_actions.dart';
 
@@ -128,43 +129,21 @@ class HomeState extends State<Home> {
     );
   }
 
-  Widget _rail(BuildContext context, {required bool extended}) {
-    final NavigationRailThemeData theme = NavigationRailTheme.of(context);
-    // Under an icon the label is a caption, beside it a line of its own.
-    TextStyle? caption(TextStyle? style) =>
-        extended ? style : style?.copyWith(fontSize: 12);
-    return NavigationRail(
-      extended: extended,
-      labelType: extended
-          ? NavigationRailLabelType.none
-          : NavigationRailLabelType.all,
-      selectedLabelTextStyle: caption(theme.selectedLabelTextStyle),
-      unselectedLabelTextStyle: caption(theme.unselectedLabelTextStyle),
-      // In a low window the pages scroll and the actions stay in reach.
-      scrollable: true,
-      trailingAtBottom: true,
-      destinations: widget.appAttributes.screenConfigurations
-          .getNavRailDestinations(context),
-      selectedIndex: _chosen,
-      onDestinationSelected: _open,
-      trailing: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height / 2,
-        ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: 20),
-          child: extended
-              ? ExpandedTrailingActions(
-                  buttonNames: widget.appAttributes.homeConfig.getButtonNames(
-                    context,
-                  ),
-                  appAttributes: widget.appAttributes,
-                )
-              : TrailingActions(appAttributes: widget.appAttributes),
-        ),
-      ),
-    );
-  }
+  Widget _rail(BuildContext context, {required bool extended}) => PageRail(
+    extended: extended,
+    destinations: widget.appAttributes.screenConfigurations
+        .getNavRailDestinations(context),
+    selectedIndex: _chosen,
+    onSelected: _open,
+    trailing: extended
+        ? ExpandedTrailingActions(
+            buttonNames: widget.appAttributes.homeConfig.getButtonNames(
+              context,
+            ),
+            appAttributes: widget.appAttributes,
+          )
+        : TrailingActions(appAttributes: widget.appAttributes),
+  );
 
   @override
   Widget build(BuildContext context) {
