@@ -1,5 +1,6 @@
 import 'package:anthology/Widgets/Status/status_widgets.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A serial port as the system lists it.
@@ -290,11 +291,11 @@ class _BoardPanelState extends State<BoardPanel> {
             ),
             _Info(
               label: l10n.deviceFreeHeap,
-              value: _formatHeap(board.freeHeap),
+              value: _formatHeap(board.freeHeap, l10n),
             ),
             _Info(
               label: l10n.deviceTemperature,
-              value: _formatTemperature(board.temperatureCentiC),
+              value: _formatTemperature(board.temperatureCentiC, l10n),
             ),
             _Info(
               label: l10n.deviceBootButton,
@@ -498,12 +499,16 @@ String _formatUptime(int? milliseconds) {
   return '${minutes ~/ 60}h ${minutes % 60}m';
 }
 
-String _formatHeap(int? bytes) {
+String _formatHeap(int? bytes, AnthologyLocalizations l10n) {
   if (bytes == null || bytes == 0) return '—';
-  return '${(bytes / 1024).toStringAsFixed(1)} KiB';
+  return '${_oneDecimal(bytes / 1024, l10n)} KiB';
 }
 
-String _formatTemperature(int? centiCelsius) {
+String _formatTemperature(int? centiCelsius, AnthologyLocalizations l10n) {
   if (centiCelsius == null || centiCelsius == 0) return '—';
-  return '${(centiCelsius / 100).toStringAsFixed(1)} °C';
+  return '${_oneDecimal(centiCelsius / 100, l10n)} °C';
 }
+
+/// With a comma in German and French.
+String _oneDecimal(double value, AnthologyLocalizations l10n) =>
+    NumberFormat('0.0', l10n.localeName).format(value);
