@@ -1,3 +1,4 @@
+import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:anthology/Pages/Home/Widgets/page_bar.dart';
 import 'package:anthology/Pages/Home/Widgets/page_rail.dart';
 import 'package:anthology/Theme/kataglyphis_brand.dart';
@@ -7,6 +8,7 @@ import 'package:anthology_flet/anthology_flet.dart';
 import 'package:flet/flet.dart';
 // ignore: implementation_imports -- Flet exports no core extension, and a page mixes both kinds of controls.
 import 'package:flet/src/flet_core_extension.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -294,6 +296,23 @@ void main() {
     expect(tester.getSize(find.byType(Card)).height, 600);
     expect(find.text('2 found'), findsOneWidget);
   });
+
+  test(
+    'the client lists the licence of the fonts the package brings',
+    () async {
+      LicenseRegistry.reset();
+      resetAnthologyLicenseRegistration();
+      addTearDown(() {
+        LicenseRegistry.reset();
+        resetAnthologyLicenseRegistration();
+      });
+      Extension().ensureInitialized();
+      final LicenseEntry roboto = await LicenseRegistry.licenses
+          .firstWhere((LicenseEntry entry) => entry.packages.contains('Roboto'))
+          .timeout(const Duration(seconds: 10));
+      expect(roboto.paragraphs.first.text, contains('Apache License'));
+    },
+  );
 
   testWidgets('a control of another package is left to that one', (
     WidgetTester tester,

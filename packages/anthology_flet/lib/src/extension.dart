@@ -1,3 +1,4 @@
+import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:flet/flet.dart';
 import 'package:flutter/widgets.dart';
 
@@ -9,6 +10,10 @@ import 'status.dart';
 
 /// Builds each `Anthology…` control of the Python side from the widget of the same name.
 class Extension extends FletExtension {
+  /// The client's own NOTICES leave out the fonts this package brings along.
+  @override
+  void ensureInitialized() => registerAnthologyLicenses();
+
   @override
   Widget? createWidget(Key? key, Control control) => switch (control.type) {
     'AnthologyShell' => ShellControl(key: key, control: control),
