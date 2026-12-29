@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### 2026-12-29 — A release is checked once
+
+- `release.yml` with `candidate=true` runs every check on `develop` and publishes the docs site. `main` then only tags
+  that commit instead of running them again ([how](docs/ci.md#workflows)).
+
 ### 2026-12-27 — The same badges as every repository
 
 - The badges follow the hub's one set: the same names in the same order in every repository, and the rest behind

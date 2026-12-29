@@ -6,7 +6,7 @@ permissions:
 on:
   push:
     branches: ["develop"]
-  # release.yml calls it on main, so one run checks, publishes the site and releases.
+  # nightly.yml and release.yml call it, so one run checks and publishes the site.
   workflow_call:
     secrets:
       SERVER:
@@ -68,13 +68,15 @@ jobs:
           extra-args: --platform "linux/amd64"
           script: bash scripts/run-dart-checks.sh --test-platform chrome
 
-  # The hub's lane builds, link-checks and publishes the site; it publishes release.yml's push to main and nightly.yml's scheduled run (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-sites.md).
+  # The hub's lane builds, link-checks and publishes the site; it publishes from release.yml and nightly.yml (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-sites.md).
   docs:
     # Tier 2: the full site build and its publish run from nightly.yml and release.yml, never on a pull request.
     if: github.event_name != 'pull_request' && (github.event_name != 'push' || github.ref == 'refs/heads/main')
     uses: Kataglyphis/ANTfrastructure/.github/workflows/build-docs.yml@develop
     with:
       publish-on-schedule: true
+      # A release candidate runs by hand, and main builds no site after it.
+      publish-on-dispatch: true
       # The first upload of a moved API reference is thousands of files, and a cut-off upload starts over.
       publish-timeout-minutes: 180
       # README and docs/ as the site, the API reference under api/ (https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/docs-site-structure.md).
