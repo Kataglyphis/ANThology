@@ -2,6 +2,8 @@ import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:flet/flet.dart';
 import 'package:flutter/widgets.dart';
 
+import 'about_me.dart';
+import 'chat.dart';
 import 'document.dart';
 import 'figures.dart';
 import 'page_parts.dart';
@@ -26,6 +28,9 @@ class Extension extends FletExtension {
     'AnthologyLineChart' => LineChartControl(key: key, control: control),
     'AnthologyStatusLine' => StatusLineControl(key: key, control: control),
     'AnthologyStatusNotice' => StatusNoticeControl(key: key, control: control),
+    'AnthologyChatPanel' => ChatPanelControl(key: key, control: control),
+    'AnthologyAgentPanel' => AgentPanelControl(key: key, control: control),
+    'AnthologyAboutMe' => AboutMeControl(key: key, control: control),
     'AnthologyLegalText' => LegalTextControl(key: key, control: control),
     _ => null,
   };
