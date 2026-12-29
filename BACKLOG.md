@@ -8,3 +8,6 @@ leaves this file; `CHANGELOG.md` and git keep its history.
   jotrockenmitlocken still uses them, until its own move to this package is on `develop`.
 - [ ] Add `/contact` to the routes that jotrockenmitlocken's layout test checks, in the commit that moves its pin of this
   package past the Markdown text size fix.
+- [ ] Ship the licence text of the Font Awesome fonts. `font_awesome_flutter` bundles them, but its `LICENSE` holds only the
+  MIT text of its Dart code, so no app's licences page names the SIL Open Font License of the fonts. Add the text under
+  `assets/licenses/` and register it in `lib/Licenses/bundled_licenses.dart`.
