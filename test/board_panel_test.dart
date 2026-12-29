@@ -18,6 +18,7 @@ Future<List<Object?>> _pump(
   BoardState board, {
   String? unavailable,
   bool adds = false,
+  String language = 'en',
 }) async {
   tester.view.physicalSize = const Size(900, 1600);
   tester.view.devicePixelRatio = 1;
@@ -25,6 +26,7 @@ Future<List<Object?>> _pump(
   final List<Object?> asked = <Object?>[];
   await tester.pumpWidget(
     MaterialApp(
+      locale: Locale(language),
       builder: anthologyMaterialBuilder,
       localizationsDelegates: anthologyLocalizationsDelegates,
       supportedLocales: AnthologyLocalizations.supportedLocales,
@@ -184,4 +186,22 @@ void main() {
     await tester.tap(find.byIcon(Icons.refresh));
     expect(asked, isEmpty);
   });
+
+  for (final String language in <String>['de', 'fr']) {
+    testWidgets('the figures have a decimal comma in $language', (
+      WidgetTester tester,
+    ) async {
+      await _pump(
+        tester,
+        const BoardState(
+          connected: true,
+          freeHeap: 204800,
+          temperatureCentiC: 4215,
+        ),
+        language: language,
+      );
+      expect(find.text('200,0 KiB'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'^42,[12] °C$')), findsOneWidget);
+    });
+  }
 }

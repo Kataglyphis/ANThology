@@ -6,6 +6,7 @@
 
 - `AnthologyValueBars` takes the value of a full bar as `full_at`. It was `scale`, which Flet also reads to magnify the
   whole control. No app had set it yet.
+- `BoardPanel` writes its memory and temperature with a decimal comma in German and French.
 
 ### 2026-12-29 — One set of texts and four more widgets for both apps
 
