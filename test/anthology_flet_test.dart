@@ -1,9 +1,14 @@
+import 'dart:convert';
+
 import 'package:anthology/Licenses/bundled_licenses.dart';
 import 'package:anthology/Pages/Home/Widgets/page_bar.dart';
 import 'package:anthology/Pages/Home/Widgets/page_rail.dart';
 import 'package:anthology/Theme/kataglyphis_brand.dart';
+import 'package:anthology/Widgets/Chat/agent_run_view.dart';
+import 'package:anthology/Widgets/Chat/chat_panel.dart';
 import 'package:anthology/Widgets/CommandPalette/command_palette.dart';
 import 'package:anthology/Widgets/Status/status_widgets.dart';
+import 'package:anthology/Widgets/skill_chip.dart';
 import 'package:anthology_flet/anthology_flet.dart';
 import 'package:flet/flet.dart';
 // ignore: implementation_imports -- Flet exports no core extension, and a page mixes both kinds of controls.
@@ -58,6 +63,34 @@ Future<_Backend> _pump(
   return backend;
 }
 
+/// [control] as the shell's page, whose words and theme the bigger controls need.
+Map<String, Object?> _page(Map<String, Object?> control) => <String, Object?>{
+  ..._shell,
+  'content': <String, Object?>{
+    '_c': 'AnthologyPageColumn',
+    '_i': 10,
+    'controls': <Object>[
+      <String, Object?>{'_i': 11, ...control},
+    ],
+  },
+};
+
+/// What Python changed on the control with [id], as the client applies it.
+Future<void> _change(
+  WidgetTester tester,
+  _Backend backend,
+  int id,
+  Map<String, Object?> properties,
+) async {
+  tester
+      .widgetList<ControlWidget>(find.byType(ControlWidget))
+      .map((ControlWidget widget) => widget.control)
+      .firstWhere((Control control) => control.id == id)
+      .update(properties, shouldNotify: true);
+  await tester.pump();
+  await tester.pump();
+}
+
 const Map<String, Object?> _shell = <String, Object?>{
   '_c': 'AnthologyShell',
   'title': 'OrchestrANT',
@@ -81,6 +114,11 @@ const Map<String, Object?> _shell = <String, Object?>{
   ],
   'content': <String, Object?>{'_c': 'Text', '_i': 4, 'value': 'the page'},
 };
+
+/// A picture of one pixel, as Python would send a photo.
+final Uint8List _onePixel = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+);
 
 void main() {
   testWidgets('the frame marks the first page and shows its content', (
@@ -279,6 +317,212 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('still'), findsOneWidget);
   });
+
+  testWidgets('a conversation shows its start, then what was said', (
+    WidgetTester tester,
+  ) async {
+    final Map<String, Object?> chat = _page(const <String, Object?>{
+      '_c': 'AnthologyChatPanel',
+      'start': <String, Object?>{'_c': 'Text', '_i': 12, 'value': 'Ask away'},
+    });
+    final _Backend backend = await _pump(tester, chat);
+    expect(find.text('Ask away'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), ' Which capital? ');
+    await tester.pump();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ChatInput),
+        matching: find.byIcon(Icons.arrow_upward),
+      ),
+    );
+    expect(backend.events, contains(('send', 'Which capital?')));
+
+    await _change(tester, backend, 11, <String, Object?>{
+      'busy': true,
+      'messages': <Object>[
+        <String, Object?>{'role': 'user', 'text': 'Which capital?'},
+        <String, Object?>{
+          'role': 'assistant',
+          'text': 'Paris',
+          'streaming': true,
+        },
+      ],
+    });
+    expect(find.text('Ask away'), findsNothing);
+    expect(find.text('Which capital?'), findsOneWidget);
+    final ChatPanel panel = tester.widget(find.byType(ChatPanel));
+    expect(panel.messages.last.streaming, isTrue);
+    panel.onStop!();
+    expect(backend.events, contains(('stop', null)));
+  });
+
+  testWidgets('a finished answer carries its figures, a closed field why', (
+    WidgetTester tester,
+  ) async {
+    await _pump(
+      tester,
+      _page(<String, Object?>{
+        '_c': 'AnthologyChatPanel',
+        'closed': 'Load a model first',
+        'messages': <Object>[
+          <String, Object?>{
+            'role': 'assistant',
+            'text': 'Paris',
+            'thinking': 'France, so',
+            'figures': <String, Object?>{
+              'completion_tokens': 8,
+              'time_to_first_token_ms': 21.4,
+              'decode_tokens_per_second': 60,
+              'finish_reason': 'length',
+              'thinking_chars': 10,
+            },
+          },
+          <String, Object?>{'role': 'unheard of', 'text': 'still shown'},
+        ],
+      }),
+    );
+    final ChatPanel panel = tester.widget(find.byType(ChatPanel));
+    final ChatFigures figures = panel.messages.first.figures!;
+    expect(figures.completionTokens, 8);
+    expect(figures.timeToFirstTokenMs, 21.4);
+    expect(figures.decodeTokensPerSecond, 60);
+    expect(figures.finish, ChatFinish.length);
+    expect(figures.thinkingChars, 10);
+    expect(panel.messages.first.thinking, 'France, so');
+    expect(panel.messages.last.role, ChatRole.assistant);
+    expect(panel.messages.last.figures, isNull);
+    expect(find.text('Load a model first'), findsOneWidget);
+  });
+
+  testWidgets("an agent's run grows event by event and asks before it acts", (
+    WidgetTester tester,
+  ) async {
+    final List<String> events = <String>[
+      jsonEncode(<String, Object?>{
+        'kind': 'step',
+        'index': 0,
+        'budget_left': <String, int>{'steps': 8, 'tokens': 256, 'millis': 9000},
+      }),
+      jsonEncode(<String, Object?>{
+        'kind': 'tool_call',
+        'call_id': 'c1',
+        'name': 'clear_detection_history',
+        'arguments_json': '{}',
+        'needs_approval': true,
+      }),
+    ];
+    final _Backend backend = await _pump(
+      tester,
+      _page(const <String, Object?>{
+        '_c': 'AnthologyAgentPanel',
+        'start': <String, Object?>{'_c': 'Text', '_i': 12, 'value': 'Ask it'},
+      }),
+    );
+    expect(find.text('Ask it'), findsOneWidget);
+    expect(find.byType(AgentRunView), findsNothing);
+
+    await _change(tester, backend, 11, <String, Object?>{
+      'run': 1,
+      'busy': true,
+      'question': 'Forget the cats',
+      'answered_by': 'Answered by Qwen3',
+      'events': events,
+    });
+    expect(find.text('Ask it'), findsNothing);
+    expect(find.text('Forget the cats'), findsOneWidget);
+    expect(find.text('Answered by Qwen3'), findsOneWidget);
+    expect(find.text('clear_detection_history'), findsOneWidget);
+    expect(find.text('Erlauben'), findsNothing);
+
+    await _change(tester, backend, 11, <String, Object?>{
+      'events': <String>[
+        ...events,
+        jsonEncode(<String, Object?>{
+          'kind': 'approval_needed',
+          'call_id': 'c1',
+        }),
+      ],
+    });
+    expect(
+      find.text('clear_detection_history'),
+      findsOneWidget,
+      reason: 'an event is told once',
+    );
+    final AgentStepList steps = tester.widget(find.byType(AgentStepList));
+    steps.onApprove!('c1');
+    steps.onDeny!('c1');
+    expect(backend.events, contains(('approve', 'c1')));
+    expect(backend.events, contains(('deny', 'c1')));
+
+    await _change(tester, backend, 11, <String, Object?>{
+      'run': 2,
+      'question': 'What now?',
+      'events': const <String>[],
+    });
+    expect(find.text('What now?'), findsOneWidget);
+    expect(find.text('clear_detection_history'), findsNothing);
+  });
+
+  for (final (double width, bool beside) in const <(double, bool)>[
+    (1440, true),
+    (500, false),
+  ]) {
+    testWidgets(
+      'the owner stands ${beside ? 'beside' : 'above'} the skills at $width px',
+      (WidgetTester tester) async {
+        await _pump(
+          tester,
+          _page(<String, Object?>{
+            '_c': 'AnthologyAboutMe',
+            'photo': _onePixel,
+            'profile': jsonEncode(<String, Object?>{
+              'firstName': 'Ada',
+              'lastName': 'Lovelace',
+              'businessEmail': 'ada@example.org',
+              'quotation': 'That brain of mine',
+              'photo': 'profile/photo.jpg',
+              'skills': <String, String>{
+                'de': 'profile/skills/de.json',
+                'en': 'profile/skills/en.json',
+              },
+              'links': <String, String>{'GitHub': 'https://example.org/ada'},
+            }),
+            'skills': jsonEncode(<String, Object?>{
+              'Sprachen': <String>['Python', 'Whitespace'],
+            }),
+            'links': <Object>[
+              <String, Object?>{'_c': 'Text', '_i': 12, 'value': 'My blog'},
+            ],
+            'controls': <Object>[
+              <String, Object?>{'_c': 'Text', '_i': 13, 'value': 'Version 1'},
+            ],
+          }),
+          width: width,
+        );
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+        expect(find.text('Ada Lovelace'), findsOneWidget);
+        expect(find.text('ada@example.org'), findsOneWidget);
+        expect(find.text('My blog'), findsOneWidget);
+        expect(find.text('Sprachen'), findsOneWidget);
+        final Map<String, List<SkillProject>> chips =
+            <String, List<SkillProject>>{
+              for (final SkillChip chip in tester.widgetList<SkillChip>(
+                find.byType(SkillChip),
+              ))
+                chip.skill: chip.projects,
+            };
+        expect(chips['Python'], isNotEmpty);
+        expect(chips['Whitespace'], isEmpty);
+        final double person = tester.getTopLeft(find.text('Ada Lovelace')).dx;
+        final double version = tester.getTopLeft(find.text('Version 1')).dx;
+        expect(version > person + 100, beside);
+      },
+    );
+  }
 
   testWidgets('a stage holds the picture and its line inside the window', (
     WidgetTester tester,

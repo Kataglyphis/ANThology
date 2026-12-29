@@ -46,3 +46,10 @@ as denied. `step.index` counts from zero; the heading shows it from one.
 
 `test/agent_widgets_test.dart` covers the JSON shape, approve, deny, stop, a failed tool, a failed
 run and the German strings. `anthology_test_support`'s `FakeAgentSession` drives it.
+
+## In a Flet app
+
+`packages/anthology_flet` draws both for a Python program. `AnthologyChatPanel` takes `messages`, each with its `role`
+and `text`, and says `send` and `stop`. `AnthologyAgentPanel` takes `events`, each one event's JSON form as text. It
+hands the view only the new ones, so Python appends to the list and never changes an event it told. A higher `run`
+starts another run. It says `send`, `stop`, `approve` and `deny`, the last two with the call's id.

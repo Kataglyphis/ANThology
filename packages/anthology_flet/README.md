@@ -23,6 +23,9 @@ final List<FletExtension> extensions = <FletExtension>[
 | `AnthologyDetailsTile`, `AnthologyTitledCard` | A tile that opens, and a card with a heading |
 | `AnthologyFigureTiles`, `AnthologyLineChart` | Figures as tiles, and lines over time |
 | `AnthologyStatusLine`, `AnthologyStatusNotice` | What just happened, as a line or as a notice |
+| `AnthologyChatPanel` | A conversation with a language model and the field for the next message |
+| `AnthologyAgentPanel` | An agent's run: its steps, its tool calls with Approve and Deny, and how it ended |
+| `AnthologyAboutMe` | The owner's portrait, contact and skills, from the files of the profile repository |
 | `AnthologyLegalText` | The shared legal texts and the open source licences, by route |
 
 Only what stands inside `AnthologyShell` takes the theme, so another Flet app on the same client keeps its own look.
