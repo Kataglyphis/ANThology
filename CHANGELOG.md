@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### 2026-12-29 — The bars' full value has a name of its own
+
+- `AnthologyValueBars` takes the value of a full bar as `full_at`. It was `scale`, which Flet also reads to magnify the
+  whole control. No app had set it yet.
+
 ### 2026-12-29 — One set of texts and four more widgets for both apps
 
 - The texts OmniAccelerANT and OrchestrANT both show live in `lib/l10n/`, now in French too. OrchestrANT's Python reads

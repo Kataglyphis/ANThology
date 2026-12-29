@@ -67,7 +67,7 @@ class ValueBarsControl extends StatelessWidget {
       color: figureColors(context).first,
       format: _format(context, control),
       sequence: control.getBool('sequence', false)!,
-      scale: control.getDouble('scale', 0)!,
+      scale: control.getDouble('full_at', 0)!,
       bars: <ValueBar>[
         for (final dynamic bar
             in control.get<List<dynamic>>('bars') ?? const <dynamic>[])

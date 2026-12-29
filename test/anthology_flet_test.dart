@@ -124,6 +124,27 @@ final Uint8List _onePixel = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
 );
 
+/// What Flet's LayoutControl reads of each control to place, turn or enlarge it.
+const Set<String> _fletsOwn = <String>{
+  'align',
+  'aspect_ratio',
+  'badge',
+  'bottom',
+  'expand',
+  'flip',
+  'height',
+  'left',
+  'margin',
+  'offset',
+  'opacity',
+  'right',
+  'rotate',
+  'scale',
+  'tooltip',
+  'top',
+  'width',
+};
+
 void main() {
   testWidgets('the frame marks the first page and shows its content', (
     WidgetTester tester,
@@ -343,6 +364,42 @@ void main() {
     expect(find.text('2,5 ms'), findsOneWidget);
     expect(find.text('20 %'), findsOneWidget);
   });
+
+  testWidgets('the value of a full bar does not magnify the bars', (
+    WidgetTester tester,
+  ) async {
+    Future<Size> drawn(Map<String, Object?> more) async {
+      await _pump(
+        tester,
+        _page(<String, Object?>{
+          '_c': 'AnthologyValueBars',
+          'bars': <Object>[
+            <Object?>['CPU', 50, null, 'half'],
+          ],
+          ...more,
+        }),
+      );
+      return tester.getRect(find.byType(ValueBars)).size;
+    }
+
+    final Size plain = await drawn(const <String, Object?>{});
+    expect(await drawn(const <String, Object?>{'full_at': 100}), plain);
+    expect(tester.widget<ValueBars>(find.byType(ValueBars)).scale, 100);
+  });
+
+  test('no control reads a property that Flet itself applies to every one', () {
+    final Set<String> read = <String>{
+      for (final FileSystemEntity file in Directory(
+        'packages/anthology_flet/lib/src',
+      ).listSync())
+        for (final RegExpMatch match in RegExp(
+          r"control\.get\w*(?:<[^(]*>)?\(\s*'(\w+)'",
+        ).allMatches(File(file.path).readAsStringSync()))
+          match[1]!,
+    };
+    expect(read, contains('full_at'));
+    expect(read.intersection(_fletsOwn), isEmpty);
+  }, testOn: 'vm');
 
   testWidgets('a live picture carries the boxes Python tells', (
     WidgetTester tester,
