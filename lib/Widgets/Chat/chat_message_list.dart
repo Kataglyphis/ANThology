@@ -76,7 +76,7 @@ class ChatBubble extends StatelessWidget {
         : MarkdownBlock(
             data: entry.text,
             config: markdown,
-            generator: anthologyMarkdownGenerator,
+            generator: modelMarkdownGenerator,
           );
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,

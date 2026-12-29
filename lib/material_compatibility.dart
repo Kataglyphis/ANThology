@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:anthology/Media/Film/film_player.dart';
+import 'package:anthology/Url/browser_helper.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+import 'package:flutter/gestures.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,6 +36,18 @@ MarkdownConfig anthologyMarkdownConfig({
 /// Builds the Markdown that [anthologyMarkdownConfig] styles, with its text enlarged once.
 final MarkdownGenerator anthologyMarkdownGenerator = MarkdownGenerator(
   richTextBuilder: _scaledOnce,
+);
+
+/// [anthologyMarkdownGenerator] for a language model's text: a picture is only its address, since fetching it could carry the conversation to its server.
+final MarkdownGenerator modelMarkdownGenerator = MarkdownGenerator(
+  richTextBuilder: _scaledOnce,
+  generators: [
+    SpanNodeGeneratorWithTag(
+      tag: MarkdownTag.img.name,
+      generator: (element, config, _) =>
+          _PictureAddress(element.attributes, config.a.style),
+    ),
+  ],
 );
 
 /// The text scale of the page around the Markdown that holds [context], for what is drawn outside it, such as a tooltip.
@@ -116,4 +130,28 @@ Widget _markdownImage(String url, Map<String, String> attributes) {
       child: Hero(tag: image.hashCode, child: image),
     ),
   );
+}
+
+/// A picture as its name and address: a web address opens on a tap, anything else is only words.
+class _PictureAddress extends SpanNode {
+  _PictureAddress(this.attributes, this.link);
+
+  final Map<String, String> attributes;
+  final TextStyle link;
+
+  @override
+  InlineSpan build() {
+    final url = attributes['src'] ?? '';
+    final alt = attributes['alt'] ?? '';
+    final words = alt.isEmpty ? url : '$alt ($url)';
+    final uri = Uri.tryParse(url);
+    return uri != null && (uri.isScheme('http') || uri.isScheme('https'))
+        ? TextSpan(
+            text: words,
+            style: parentStyle?.merge(link) ?? link,
+            recognizer: TapGestureRecognizer()
+              ..onTap = () => BrowserHelper.open(uri),
+          )
+        : TextSpan(text: words, style: parentStyle);
+  }
 }

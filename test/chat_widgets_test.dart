@@ -2,9 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:anthology/Media/Film/film_player.dart';
 import 'package:anthology/material_compatibility.dart';
+import 'package:anthology/Widgets/Chat/agent_run_view.dart';
 import 'package:anthology/Widgets/Chat/chat_panel.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
+
+import 'support/url_launches.dart';
 
 Widget _app(Widget child, {Locale locale = const Locale('en')}) => MaterialApp(
   locale: locale,
@@ -55,6 +59,73 @@ void main() {
       find.text('8 tokens · 42 ms to the first · 197.2 tokens/s'),
       findsOneWidget,
     );
+  });
+
+  // Capitals too: Image.asset fetches an address with a scheme on the web.
+  const pictures =
+      'A ![cat](https://example.invalid/cat.png?q=secret) '
+      'B ![](HTTPS://example.invalid/dog.png) '
+      'C ![logo](assets/images/logo.png) '
+      'D ![film](https://example.invalid/s.png "film:https://example.invalid/f.mp4") '
+      'E <img src="https://example.invalid/tag.png">';
+  final written = <String, Widget>{
+    'an answer': const ChatBubble(
+      entry: ChatEntry(role: ChatRole.assistant, text: pictures),
+    ),
+    "an agent's step": AgentStepTile(
+      step: AgentStepView(index: 0)..text.write(pictures),
+    ),
+  };
+  for (final MapEntry(key: name, value: shown) in written.entries) {
+    testWidgets(
+      '$name shows the address of a picture and opens it only on a tap',
+      (tester) async {
+        final opened = recordUrlLaunches(tester);
+        await tester.pumpWidget(_app(SingleChildScrollView(child: shown)));
+        await tester.pumpAndSettle();
+        expect(find.byType(Image), findsNothing);
+        expect(find.byType(FilmPlayer), findsNothing);
+        expect(opened, isEmpty);
+        await tester.tapOnText(
+          find.textRange.ofSubstring(
+            'cat (https://example.invalid/cat.png?q=secret)',
+          ),
+        );
+        await tester.tapOnText(
+          find.textRange.ofSubstring('logo (assets/images/logo.png)'),
+        );
+        await tester.pump();
+        expect(opened, ['https://example.invalid/cat.png?q=secret']);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('a picture inside a link opens on a tap, and nothing before', (
+    tester,
+  ) async {
+    final opened = recordUrlLaunches(tester);
+    await tester.pumpWidget(
+      _app(
+        const ChatBubble(
+          entry: ChatEntry(
+            role: ChatRole.assistant,
+            text:
+                'x [![cat](https://example.invalid/c.png)](https://example.invalid/page) y',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(Image), findsNothing);
+    expect(opened, isEmpty);
+    await tester.tapOnText(
+      find.textRange.ofSubstring('cat (https://example.invalid/c.png)'),
+    );
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(opened, ['https://example.invalid/page']);
   });
 
   testWidgets('a streaming answer shows progress and no figures yet', (

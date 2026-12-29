@@ -124,7 +124,7 @@ class AgentStepTile extends StatelessWidget {
                 dark: theme.brightness == Brightness.dark,
                 textScaler: MediaQuery.textScalerOf(context),
               ),
-              generator: anthologyMarkdownGenerator,
+              generator: modelMarkdownGenerator,
             ),
           for (final call in step.calls)
             AgentToolCallCard(
