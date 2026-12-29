@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### 2026-12-29 — A model's text fetches nothing, and an agent's run outlives its view
+
+- `ChatBubble` and the agent's steps show a picture in a model's Markdown as its name and address, and a web address opens
+  on a tap (`modelMarkdownGenerator`). Fetching it could carry the conversation to its server. `MarkdownPage` shows its
+  pictures as before.
+- Breaking: `AgentSession` has a `transcript` instead of the `events` stream, and `AgentTranscript` is a `ChangeNotifier`.
+  `AgentRunView` can now close and open again: it used to fail on the stream, and lost the run. `FakeAgentSession` has no
+  `events` and no `close()` any more.
+
 ### 2026-12-29 — A release is checked once
 
 - `release.yml` with `candidate=true` runs every check on `develop` and publishes the docs site. `main` then only tags
