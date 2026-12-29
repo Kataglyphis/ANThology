@@ -22,6 +22,10 @@ final List<FletExtension> extensions = <FletExtension>[
 | `AnthologyStageCard` | The card of a picture, with a status line below it |
 | `AnthologyDetailsTile`, `AnthologyTitledCard` | A tile that opens, and a card with a heading |
 | `AnthologyFigureTiles`, `AnthologyLineChart` | Figures as tiles, and lines over time |
+| `AnthologyValueBars` | Named values as bars, or steps that follow each other in time |
+| `AnthologyDetectionFrame` | A live picture with the detector's boxes over it |
+| `AnthologyDetectionStage` | The photo page: hand a picture over, then see its boxes and what was found |
+| `AnthologyBoardPanel` | The ESP32-S3 board: its port, what it reports, its LED and a ping |
 | `AnthologyStatusLine`, `AnthologyStatusNotice` | What just happened, as a line or as a notice |
 | `AnthologyChatPanel` | A conversation with a language model and the field for the next message |
 | `AnthologyAgentPanel` | An agent's run: its steps, its tool calls with Approve and Deny, and how it ended |

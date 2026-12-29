@@ -736,6 +736,594 @@ abstract class AnthologyLocalizations {
   /// In en, this message translates to:
   /// **'Play film: {title}'**
   String playFilm(String title);
+
+  /// No description provided for @aboutme.
+  ///
+  /// In en, this message translates to:
+  /// **'About me'**
+  String get aboutme;
+
+  /// No description provided for @aboutMeBlog.
+  ///
+  /// In en, this message translates to:
+  /// **'Read my blog'**
+  String get aboutMeBlog;
+
+  /// No description provided for @imageDetectionFileType.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get imageDetectionFileType;
+
+  /// No description provided for @imageDetectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detection failed: {message}'**
+  String imageDetectionFailed(String message);
+
+  /// No description provided for @imageDetectionPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an image'**
+  String get imageDetectionPick;
+
+  /// No description provided for @imageDetectionExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Try an example'**
+  String get imageDetectionExample;
+
+  /// No description provided for @imageDetectionDetecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Detecting…'**
+  String get imageDetectionDetecting;
+
+  /// No description provided for @imageDetectionNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found at {threshold} or more.'**
+  String imageDetectionNothing(double threshold);
+
+  /// No description provided for @inferenceDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical details'**
+  String get inferenceDetails;
+
+  /// Rail entry and heading of the camera pages.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get cameraNav;
+
+  /// No description provided for @cameraModePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get cameraModePhoto;
+
+  /// No description provided for @devicesNav.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get devicesNav;
+
+  /// No description provided for @deviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ESP32-S3 board'**
+  String get deviceTitle;
+
+  /// No description provided for @deviceIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A small board on a USB port. It reports its state here, and you can switch its LED.'**
+  String get deviceIntro;
+
+  /// Added to deviceIntro where the app's own camera reports to the board
+  ///
+  /// In en, this message translates to:
+  /// **'Whenever the camera detects something, the LED flashes.'**
+  String get deviceIntroCamera;
+
+  /// Over the technical message of a failed scan, connection or command
+  ///
+  /// In en, this message translates to:
+  /// **'There is a problem with the board.'**
+  String get deviceFailed;
+
+  /// No description provided for @devicePort.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial port'**
+  String get devicePort;
+
+  /// No description provided for @devicePortNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No serial port found'**
+  String get devicePortNone;
+
+  /// No description provided for @devicePortSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a port'**
+  String get devicePortSelect;
+
+  /// No description provided for @devicePortRescan.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan serial ports'**
+  String get devicePortRescan;
+
+  /// No description provided for @devicePortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach the board with its USB port and rescan. It appears as a serial device from Espressif.'**
+  String get devicePortHint;
+
+  /// No description provided for @devicePortCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{boards, plural, =0{No Espressif board} =1{1 Espressif board} other{{boards} Espressif boards}} on {ports, plural, =1{1 serial port} other{{ports} serial ports}}'**
+  String devicePortCount(int boards, int ports);
+
+  /// No description provided for @deviceConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get deviceConnect;
+
+  /// No description provided for @deviceDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get deviceDisconnect;
+
+  /// No description provided for @deviceConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get deviceConnected;
+
+  /// No description provided for @deviceConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get deviceConnecting;
+
+  /// No description provided for @deviceDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected'**
+  String get deviceDisconnected;
+
+  /// No description provided for @deviceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get deviceError;
+
+  /// No description provided for @deviceUptime.
+  ///
+  /// In en, this message translates to:
+  /// **'Uptime'**
+  String get deviceUptime;
+
+  /// No description provided for @deviceFreeHeap.
+  ///
+  /// In en, this message translates to:
+  /// **'Free heap'**
+  String get deviceFreeHeap;
+
+  /// No description provided for @deviceTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Chip temperature'**
+  String get deviceTemperature;
+
+  /// No description provided for @deviceBootButton.
+  ///
+  /// In en, this message translates to:
+  /// **'BOOT button'**
+  String get deviceBootButton;
+
+  /// No description provided for @deviceButtonDown.
+  ///
+  /// In en, this message translates to:
+  /// **'held down'**
+  String get deviceButtonDown;
+
+  /// No description provided for @deviceButtonUp.
+  ///
+  /// In en, this message translates to:
+  /// **'released'**
+  String get deviceButtonUp;
+
+  /// No description provided for @deviceDetections.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest detections'**
+  String get deviceDetections;
+
+  /// No description provided for @deviceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device camera'**
+  String get deviceCamera;
+
+  /// No description provided for @deviceCameraNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'no hits yet'**
+  String get deviceCameraNothing;
+
+  /// No description provided for @deviceCameraHits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hit} other{{count} hits}}, {percent} %'**
+  String deviceCameraHits(int count, int percent);
+
+  /// No description provided for @devicePing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ping (last id {id})'**
+  String devicePing(String id);
+
+  /// No description provided for @deviceLedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The board shows any colour as on and black as off. A detection flashes the LED for 120 to 300 ms.'**
+  String get deviceLedNote;
+
+  /// No description provided for @deviceWebSerialAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a board'**
+  String get deviceWebSerialAdd;
+
+  /// No description provided for @deviceWebSerialHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the board: the browser asks which serial port this page may open.'**
+  String get deviceWebSerialHint;
+
+  /// No description provided for @cameraResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution'**
+  String get cameraResolution;
+
+  /// No description provided for @cameraFrameRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame rate'**
+  String get cameraFrameRate;
+
+  /// No description provided for @cameraDetection.
+  ///
+  /// In en, this message translates to:
+  /// **'Detection'**
+  String get cameraDetection;
+
+  /// Rail entry and heading of the assistant's pages.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get assistantNav;
+
+  /// No description provided for @aiSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Model and settings'**
+  String get aiSettings;
+
+  /// No description provided for @aiSourceEndpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Endpoint'**
+  String get aiSourceEndpoint;
+
+  /// No description provided for @aiSourceLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local model'**
+  String get aiSourceLocal;
+
+  /// No description provided for @aiProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Execution provider'**
+  String get aiProvider;
+
+  /// No description provided for @aiBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Base URL (without /v1)'**
+  String get aiBaseUrl;
+
+  /// No description provided for @aiModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get aiModel;
+
+  /// No description provided for @aiApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get aiApiKey;
+
+  /// No description provided for @aiSystemPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'System prompt'**
+  String get aiSystemPrompt;
+
+  /// No description provided for @aiMaxTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum new tokens'**
+  String get aiMaxTokens;
+
+  /// No description provided for @aiTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get aiTemperature;
+
+  /// No description provided for @aiSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed (empty: a fresh answer each time)'**
+  String get aiSeed;
+
+  /// No description provided for @aiJsonSchema.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON schema for the answer (empty: free text)'**
+  String get aiJsonSchema;
+
+  /// No description provided for @aiStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop strings, one per line'**
+  String get aiStop;
+
+  /// No description provided for @aiClear.
+  ///
+  /// In en, this message translates to:
+  /// **'New conversation'**
+  String get aiClear;
+
+  /// Shown when the language model directory does not load (kind model_load_failed).
+  ///
+  /// In en, this message translates to:
+  /// **'The model could not be loaded; check the model folder.'**
+  String get aiErrorModelLoad;
+
+  /// Shown when the execution provider is missing (kind provider_unavailable).
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen device is not available here; pick CPU.'**
+  String get aiErrorProvider;
+
+  /// Shown when the endpoint is unreachable or answers an error status.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer properly; check its address and that it runs.'**
+  String get aiErrorEndpoint;
+
+  /// Shown when the endpoint does not connect or answer in time (kind endpoint_timed_out).
+  ///
+  /// In en, this message translates to:
+  /// **'The server took too long to answer; try again, or a shorter question.'**
+  String get aiErrorTimedOut;
+
+  /// Shown when generation fails (kind generation_failed).
+  ///
+  /// In en, this message translates to:
+  /// **'The model stopped with an error while answering.'**
+  String get aiErrorGeneration;
+
+  /// Shown when the messages or options are invalid (kind invalid_options).
+  ///
+  /// In en, this message translates to:
+  /// **'The request was refused; check the settings.'**
+  String get aiErrorInvalid;
+
+  /// Shown when the prompt and the token budget pass the model's context (kind context_length_exceeded).
+  ///
+  /// In en, this message translates to:
+  /// **'The conversation is too long for the model; clear it or allow fewer new tokens.'**
+  String get aiErrorContextLength;
+
+  /// Shown when the model ran and said nothing (kind no_answer); the detail names the way out.
+  ///
+  /// In en, this message translates to:
+  /// **'The model gave no answer; ask again or put the question differently.'**
+  String get aiErrorNoAnswer;
+
+  /// No description provided for @cameraDetectionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect on my camera'**
+  String get cameraDetectionStart;
+
+  /// No description provided for @aiAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get aiAdvanced;
+
+  /// No description provided for @aiTopK.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-k (0 keeps every token)'**
+  String get aiTopK;
+
+  /// No description provided for @aiBrowserExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Try one:'**
+  String get aiBrowserExamples;
+
+  /// No description provided for @aiModelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language models on this device'**
+  String get aiModelsTitle;
+
+  /// No description provided for @aiModelsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded from the release OxidANT\'s model lock names and checked by SHA-256 before it is unpacked.'**
+  String get aiModelsNote;
+
+  /// No description provided for @aiModelSizeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: size not known yet'**
+  String aiModelSizeUnknown(String name);
+
+  /// No description provided for @aiModelDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get aiModelDownload;
+
+  /// No description provided for @aiModelUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get aiModelUse;
+
+  /// No description provided for @aiModelInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get aiModelInUse;
+
+  /// No description provided for @aiModelCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get aiModelCancel;
+
+  /// No description provided for @aiModelDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading and checking: {done} of {total} MB'**
+  String aiModelDownloading(int done, String total);
+
+  /// No description provided for @aiModelNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a model first'**
+  String get aiModelNone;
+
+  /// No description provided for @aiModelFailedCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The download was cancelled; nothing was kept.'**
+  String get aiModelFailedCancelled;
+
+  /// No description provided for @aiAgentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The agent reads the status of the camera, the detection and the board. It asks before every change.'**
+  String get aiAgentNote;
+
+  /// No description provided for @aiAgentPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the agent'**
+  String get aiAgentPrompt;
+
+  /// No description provided for @aiAgentEndpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'the endpoint {url} ({model})'**
+  String aiAgentEndpoint(String url, String model);
+
+  /// No description provided for @aiAgentAnsweredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered by {source}'**
+  String aiAgentAnsweredBy(String source);
+
+  /// No description provided for @aiAnswersFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers come from {source}.'**
+  String aiAnswersFrom(String source);
+
+  /// No description provided for @boardHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get boardHeading;
+
+  /// No description provided for @statusLedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status LED'**
+  String get statusLedLabel;
+
+  /// No description provided for @applyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get applyButton;
+
+  /// No description provided for @pulseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse 0.5 s'**
+  String get pulseButton;
+
+  /// No description provided for @offButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get offButton;
+
+  /// Screen-reader label of the detection overlay
+  ///
+  /// In en, this message translates to:
+  /// **'{count} found: {objects}'**
+  String detectionSummary(int count, String objects);
+
+  /// No description provided for @detectionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get detectionNone;
+
+  /// No description provided for @profilingPartPreprocess.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the input'**
+  String get profilingPartPreprocess;
+
+  /// No description provided for @profilingPartModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the model'**
+  String get profilingPartModel;
+
+  /// No description provided for @profilingPartPostprocess.
+  ///
+  /// In en, this message translates to:
+  /// **'Decode the output'**
+  String get profilingPartPostprocess;
+
+  /// No description provided for @profilingMedian.
+  ///
+  /// In en, this message translates to:
+  /// **'Median'**
+  String get profilingMedian;
 }
 
 class _AnthologyLocalizationsDelegate
