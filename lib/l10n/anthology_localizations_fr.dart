@@ -377,4 +377,343 @@ class AnthologyLocalizationsFr extends AnthologyLocalizations {
   String playFilm(String title) {
     return 'Lire le film : $title';
   }
+
+  @override
+  String get aboutme => 'À propos de moi';
+
+  @override
+  String get aboutMeBlog => 'Lire mon blog';
+
+  @override
+  String get imageDetectionFileType => 'Images';
+
+  @override
+  String imageDetectionFailed(String message) {
+    return 'Échec de la détection : $message';
+  }
+
+  @override
+  String get imageDetectionPick => 'Choisir une image';
+
+  @override
+  String get imageDetectionExample => 'Essayer un exemple';
+
+  @override
+  String get imageDetectionDetecting => 'Détection en cours…';
+
+  @override
+  String imageDetectionNothing(double threshold) {
+    return 'Rien trouvé à partir de $threshold.';
+  }
+
+  @override
+  String get inferenceDetails => 'Détails techniques';
+
+  @override
+  String get cameraNav => 'Caméra';
+
+  @override
+  String get cameraModePhoto => 'Photo';
+
+  @override
+  String get devicesNav => 'Appareils';
+
+  @override
+  String get deviceTitle => 'Carte ESP32-S3';
+
+  @override
+  String get deviceIntro =>
+      'Une petite carte sur un port USB. Elle indique ici son état, et sa LED se commande d\'ici.';
+
+  @override
+  String get deviceIntroCamera =>
+      'Dès que la caméra détecte quelque chose, la LED clignote.';
+
+  @override
+  String get deviceFailed => 'Il y a un problème avec la carte.';
+
+  @override
+  String get devicePort => 'Port série';
+
+  @override
+  String get devicePortNone => 'Aucun port série trouvé';
+
+  @override
+  String get devicePortSelect => 'Choisir un port';
+
+  @override
+  String get devicePortRescan => 'Rechercher à nouveau les ports série';
+
+  @override
+  String get devicePortHint =>
+      'Brancher la carte par son port USB et relancer la recherche. Elle apparaît comme un appareil série d\'Espressif.';
+
+  @override
+  String devicePortCount(int boards, int ports) {
+    String _temp0 = intl.Intl.pluralLogic(
+      boards,
+      locale: localeName,
+      other: '$boards cartes Espressif',
+      one: '1 carte Espressif',
+      zero: 'Aucune carte Espressif',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      ports,
+      locale: localeName,
+      other: '$ports ports série',
+      one: '1 port série',
+    );
+    return '$_temp0 sur $_temp1';
+  }
+
+  @override
+  String get deviceConnect => 'Connecter';
+
+  @override
+  String get deviceDisconnect => 'Déconnecter';
+
+  @override
+  String get deviceConnected => 'Connectée';
+
+  @override
+  String get deviceConnecting => 'Connexion…';
+
+  @override
+  String get deviceDisconnected => 'Non connectée';
+
+  @override
+  String get deviceError => 'Erreur';
+
+  @override
+  String get deviceUptime => 'Durée de marche';
+
+  @override
+  String get deviceFreeHeap => 'Mémoire libre';
+
+  @override
+  String get deviceTemperature => 'Température de la puce';
+
+  @override
+  String get deviceBootButton => 'Bouton BOOT';
+
+  @override
+  String get deviceButtonDown => 'enfoncé';
+
+  @override
+  String get deviceButtonUp => 'relâché';
+
+  @override
+  String get deviceDetections => 'Dernières détections';
+
+  @override
+  String get deviceCamera => 'Caméra de la carte';
+
+  @override
+  String get deviceCameraNothing => 'encore rien détecté';
+
+  @override
+  String deviceCameraHits(int count, int percent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count détections',
+      one: '1 détection',
+    );
+    return '$_temp0, $percent %';
+  }
+
+  @override
+  String devicePing(String id) {
+    return 'Ping (dernier id $id)';
+  }
+
+  @override
+  String get deviceLedNote =>
+      'La carte montre toute couleur comme allumée et le noir comme éteint. Une détection fait clignoter la LED pendant 120 à 300 ms.';
+
+  @override
+  String get deviceWebSerialAdd => 'Ajouter une carte';
+
+  @override
+  String get deviceWebSerialHint =>
+      'Ajouter la carte : le navigateur demande quel port série cette page peut ouvrir.';
+
+  @override
+  String get cameraResolution => 'Résolution';
+
+  @override
+  String get cameraFrameRate => 'Images par seconde';
+
+  @override
+  String get cameraDetection => 'Détection';
+
+  @override
+  String get assistantNav => 'Assistant';
+
+  @override
+  String get aiSettings => 'Modèle et réglages';
+
+  @override
+  String get aiSourceEndpoint => 'Serveur';
+
+  @override
+  String get aiSourceLocal => 'Modèle local';
+
+  @override
+  String get aiProvider => 'Moteur d\'exécution';
+
+  @override
+  String get aiBaseUrl => 'URL de base (sans /v1)';
+
+  @override
+  String get aiModel => 'Modèle';
+
+  @override
+  String get aiApiKey => 'Clé d\'API';
+
+  @override
+  String get aiSystemPrompt => 'Consigne système';
+
+  @override
+  String get aiMaxTokens => 'Nouveaux tokens au maximum';
+
+  @override
+  String get aiTemperature => 'Température';
+
+  @override
+  String get aiSeed => 'Graine (vide : une nouvelle réponse à chaque fois)';
+
+  @override
+  String get aiJsonSchema => 'Schéma JSON de la réponse (vide : texte libre)';
+
+  @override
+  String get aiStop => 'Chaînes d\'arrêt, une par ligne';
+
+  @override
+  String get aiClear => 'Nouvelle conversation';
+
+  @override
+  String get aiErrorModelLoad =>
+      'Le modèle n\'a pas pu être chargé ; vérifiez son dossier.';
+
+  @override
+  String get aiErrorProvider =>
+      'L\'appareil choisi n\'existe pas ici ; choisissez CPU.';
+
+  @override
+  String get aiErrorEndpoint =>
+      'Le serveur n\'a pas répondu correctement ; vérifiez son adresse et qu\'il fonctionne.';
+
+  @override
+  String get aiErrorTimedOut =>
+      'Le serveur a mis trop de temps à répondre ; réessayez, ou posez une question plus courte.';
+
+  @override
+  String get aiErrorGeneration =>
+      'Le modèle s\'est arrêté sur une erreur pendant sa réponse.';
+
+  @override
+  String get aiErrorInvalid =>
+      'La demande a été refusée ; vérifiez les réglages.';
+
+  @override
+  String get aiErrorContextLength =>
+      'La conversation est trop longue pour le modèle ; videz-la ou autorisez moins de nouveaux tokens.';
+
+  @override
+  String get aiErrorNoAnswer =>
+      'Le modèle n\'a pas donné de réponse ; redemandez ou formulez la question autrement.';
+
+  @override
+  String get cameraDetectionStart => 'Détecter avec ma caméra';
+
+  @override
+  String get aiAdvanced => 'Avancé';
+
+  @override
+  String get aiTopK => 'Top-k (0 garde chaque token)';
+
+  @override
+  String get aiBrowserExamples => 'À essayer :';
+
+  @override
+  String get aiModelsTitle => 'Modèles de langage sur cet appareil';
+
+  @override
+  String get aiModelsNote =>
+      'Téléchargés depuis la version que nomme le verrou de modèles d\'OxidANT et vérifiés par SHA-256 avant d\'être décompressés.';
+
+  @override
+  String aiModelSizeUnknown(String name) {
+    return '$name : taille encore inconnue';
+  }
+
+  @override
+  String get aiModelDownload => 'Télécharger';
+
+  @override
+  String get aiModelUse => 'Utiliser';
+
+  @override
+  String get aiModelInUse => 'Utilisé';
+
+  @override
+  String get aiModelCancel => 'Annuler le téléchargement';
+
+  @override
+  String aiModelDownloading(int done, String total) {
+    return 'Téléchargement et vérification : $done sur $total Mo';
+  }
+
+  @override
+  String get aiModelNone => 'Téléchargez d\'abord un modèle';
+
+  @override
+  String get aiModelFailedCancelled =>
+      'Le téléchargement a été annulé ; rien n\'a été gardé.';
+
+  @override
+  String get aiAgentNote =>
+      'L\'agent lit l\'état de la caméra, de la détection et de la carte. Il demande avant chaque changement.';
+
+  @override
+  String get aiAgentPrompt => 'Demander à l\'agent';
+
+  @override
+  String aiAgentEndpoint(String url, String model) {
+    return 'le serveur $url ($model)';
+  }
+
+  @override
+  String aiAgentAnsweredBy(String source) {
+    return 'Réponse de $source';
+  }
+
+  @override
+  String aiAnswersFrom(String source) {
+    return 'Les réponses viennent de $source.';
+  }
+
+  @override
+  String get boardHeading => 'Carte';
+
+  @override
+  String get statusLedLabel => 'LED d\'état';
+
+  @override
+  String get applyButton => 'Appliquer';
+
+  @override
+  String get pulseButton => 'Impulsion 0,5 s';
+
+  @override
+  String get offButton => 'Éteindre';
+
+  @override
+  String detectionSummary(int count, String objects) {
+    return '$count trouvés : $objects';
+  }
+
+  @override
+  String get detectionNone => 'Rien trouvé';
 }
