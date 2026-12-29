@@ -19,24 +19,23 @@ family's text contract), its text, `streaming` while it still grows, and its `Ch
 is done. `copyWith` appends a piece or finishes it. The strings come from the `chat*` entries of the
 `lib/l10n` catalogues, in English, German and French.
 
-A picture in a model's text is never fetched, in the chat or in an agent's step: its name and address stand there, and
-a web address opens on a tap (`modelMarkdownGenerator`).
+A picture in a model's text is never fetched (`modelMarkdownGenerator`). Its name and address stand there. A web
+address opens on a tap.
 
-`test/chat_widgets_test.dart` covers the Markdown rendering, the pictures, the streaming state, the figures in
-two locales, sending by button and by Enter, the busy state and following the end. It also covers
-the start and the closed field.
+`test/chat_widgets_test.dart` covers the Markdown, the pictures, the streaming state and the figures in two locales.
+It sends by button and by Enter. It also covers the busy state, following the end, the start and the closed field.
 
 ## Agent runs
 
 `agent_run_view.dart` shows one run of an agent loop. `AgentRunView(session)` shows an
 `AgentSession`: its `transcript`, and `approve`, `deny` and `stop` back to the loop. The session keeps the
-transcript, so a view can close and open again without losing the run. The app maps its bridge onto that
-interface; ANThology does not depend on the bridge. In a `ChatFrame` the field has the Stop button already,
+transcript, so a view can close and open again. The app maps its bridge onto that
+interface. ANThology does not depend on the bridge. In a `ChatFrame` the field has the Stop button already,
 so set `stopInList: false`.
 
 `AgentEvent` is a sealed class over the family's event shape: `AgentPiece`, `AgentToolCall`,
 `AgentApprovalNeeded`, `AgentToolResult`, `AgentStep`, `AgentDone` and `AgentFailed`.
-`AgentEvent.fromJson` reads its JSON form. `AgentTranscript` folds the events into steps and calls, and tells its listeners.
+`AgentEvent.fromJson` reads its JSON form. `AgentTranscript` folds the events into steps and calls.
 
 | Widget | What it does |
 | --- | --- |
@@ -48,8 +47,8 @@ so set `stopInList: false`.
 Read tools run freely; an act call waits for Approve. A call still waiting when the run ends counts
 as denied. `step.index` counts from zero; the heading shows it from one.
 
-`test/agent_widgets_test.dart` covers the JSON shape, a view that closes and opens again, approve, deny, stop, a failed tool, a failed
-run and the German strings. `anthology_test_support`'s `FakeAgentSession` drives it.
+`test/agent_widgets_test.dart` covers the JSON shape, approve, deny, stop, a failed tool, a failed run and the German
+strings. One case closes the view and opens it again. `anthology_test_support`'s `FakeAgentSession` drives it.
 
 ## In a Flet app
 
