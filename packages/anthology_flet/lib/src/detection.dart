@@ -78,8 +78,10 @@ class DetectionStageControl extends StatelessWidget {
         pickLabel: control.getString('pick_label', '')!,
         onPick: tell('pick'),
         onExample: tell('example'),
-        // The live page opens while a picture is being looked at too.
-        onCamera: () => control.triggerEvent('camera'),
+        // The live page opens while a picture is being looked at too; a program without one sets no `on_camera`.
+        onCamera: control.hasEventHandler('camera')
+            ? () => control.triggerEvent('camera')
+            : null,
         pending: control.get<Uint8List>('pending'),
         shown: image == null
             ? null
