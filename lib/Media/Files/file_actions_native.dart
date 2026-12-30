@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:file_saver/file_saver.dart';
 import 'package:file_selector/file_selector.dart'
-    show XFile, XTypeGroup, openFile;
+    show XFile, XTypeGroup, getDirectoryPath, openFile;
 import 'package:flutter/services.dart';
 import 'package:mime/mime.dart';
 import 'package:open_filex/open_filex.dart';
@@ -21,17 +21,23 @@ class NativeFileActions implements FileActions {
     Future<void> Function(File)? openFile,
     Future<void> Function(Uint8List, String, String)? saveFile,
     Future<XFile?> Function(List<XTypeGroup>)? chooseFile,
+    Future<String?> Function()? chooseFolder,
+    Future<bool> Function(Uri)? launch,
   }) : _bundle = bundle ?? rootBundle,
        _temporaryDirectory = temporaryDirectory ?? getTemporaryDirectory,
        _openFile = openFile ?? _openWithSystem,
        _saveFile = saveFile ?? _saveWithSystem,
-       _chooseFile = chooseFile ?? _chooseWithSystem;
+       _chooseFile = chooseFile ?? _chooseWithSystem,
+       _chooseFolder = chooseFolder ?? getDirectoryPath,
+       _launch = launch ?? _launchOutside;
 
   final AssetBundle _bundle;
   final Future<Directory> Function() _temporaryDirectory;
   final Future<void> Function(File) _openFile;
   final Future<void> Function(Uint8List, String, String) _saveFile;
   final Future<XFile?> Function(List<XTypeGroup>) _chooseFile;
+  final Future<String?> Function() _chooseFolder;
+  final Future<bool> Function(Uri) _launch;
 
   Future<Uint8List> _bytes(String asset) async {
     final data = await _bundle.load(asset);
@@ -59,10 +65,7 @@ class NativeFileActions implements FileActions {
         type: lookupMimeType(file.path),
       );
       if (result.type != ResultType.done) throw StateError(result.message);
-    } else if (!await launchUrl(
-      file.uri,
-      mode: LaunchMode.externalApplication,
-    )) {
+    } else if (!await _launchOutside(file.uri)) {
       throw StateError('No application opened ${file.path}');
     }
   }
@@ -114,4 +117,22 @@ class NativeFileActions implements FileActions {
 
   static Future<XFile?> _chooseWithSystem(List<XTypeGroup> groups) =>
       openFile(acceptedTypeGroups: groups);
+
+  static Future<bool> _launchOutside(Uri uri) =>
+      launchUrl(uri, mode: LaunchMode.externalApplication);
+
+  @override
+  Future<String?> pickFolder() => _chooseFolder();
+
+  @override
+  Future<void> openPath(String path) async {
+    bool opened;
+    try {
+      opened = await _launch(Uri.file(path));
+    } on Object {
+      // The plugin's own error quotes the path.
+      opened = false;
+    }
+    if (!opened) throw StateError('No application opened the path');
+  }
 }

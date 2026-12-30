@@ -75,4 +75,11 @@ class WebFileActions implements FileActions {
     input.click();
     return picked.future;
   }
+
+  @override
+  Future<String?> pickFolder() async => null;
+
+  @override
+  Future<void> openPath(String path) async =>
+      throw UnsupportedError('A browser opens no path of this computer');
 }

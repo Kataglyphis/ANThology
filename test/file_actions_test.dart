@@ -40,6 +40,12 @@ class _Actions implements FileActions {
     List<String> extensions = const <String>[],
     List<String> mimeTypes = const <String>[],
   }) async => null;
+
+  @override
+  Future<String?> pickFolder() async => null;
+
+  @override
+  Future<void> openPath(String path) async => opened.add(path);
 }
 
 Future<void> _mount(WidgetTester tester, FileActions actions) =>

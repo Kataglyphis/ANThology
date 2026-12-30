@@ -108,4 +108,49 @@ void main() {
       expect(groups.last.single.allowsAny, isTrue);
     },
   );
+
+  test("native pickFolder returns the dialog's folder, or null", () async {
+    String? chosen = '/papers';
+    final actions = NativeFileActions(chooseFolder: () async => chosen);
+    expect(await actions.pickFolder(), '/papers');
+    chosen = null;
+    expect(await actions.pickFolder(), isNull);
+  });
+
+  test('native openPath hands the path over as a file address', () async {
+    final launched = <Uri>[];
+    final actions = NativeFileActions(
+      launch: (uri) async {
+        launched.add(uri);
+        return true;
+      },
+    );
+    final path = File('A letter #2.pdf').absolute.path;
+    await actions.openPath(path);
+    expect(launched.single.scheme, 'file');
+    expect(launched.single.toFilePath(), path);
+  });
+
+  final refusals = <String, Future<bool> Function(Uri)>{
+    'nothing opens it': (uri) async => false,
+    'the plugin fails': (uri) => throw PlatformException(
+      code: 'open_error',
+      message: 'Failed to open $uri',
+    ),
+  };
+  for (final MapEntry(key: reason, value: launch) in refusals.entries) {
+    test('a failed openPath names no path when $reason', () async {
+      final actions = NativeFileActions(launch: launch);
+      await expectLater(
+        actions.openPath(File('secret.pdf').absolute.path),
+        throwsA(
+          isA<StateError>().having(
+            (error) => '$error',
+            'text',
+            isNot(contains('secret')),
+          ),
+        ),
+      );
+    });
+  }
 }

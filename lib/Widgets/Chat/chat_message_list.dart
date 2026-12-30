@@ -59,9 +59,15 @@ class _ChatMessageListState extends State<ChatMessageList> {
 
 /// One message: the user's on the right as plain text, every other on the left as Markdown.
 class ChatBubble extends StatelessWidget {
-  const ChatBubble({super.key, required this.entry});
+  const ChatBubble({super.key, required this.entry, this.footer, this.onLink});
 
   final ChatEntry entry;
+
+  /// What stands under the text, such as the sources of an answer.
+  final Widget? footer;
+
+  /// Takes the address of a tapped link; without it the link opens outside.
+  final ValueChanged<String>? onLink;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +77,16 @@ class ChatBubble extends StatelessWidget {
     final markdown = anthologyMarkdownConfig(
       dark: dark,
       textScaler: MediaQuery.textScalerOf(context),
+      configs: <WidgetConfig>[
+        if (onLink case final ValueChanged<String> onLink)
+          LinkConfig(
+            style: TextStyle(
+              color: scheme.primary,
+              decoration: TextDecoration.underline,
+            ),
+            onTap: onLink,
+          ),
+      ],
     );
     final body = mine
         ? SelectableText(entry.text)
@@ -104,6 +120,7 @@ class ChatBubble extends StatelessWidget {
                   ChatThinking(text: entry.thinking),
                 if (entry.figures != null)
                   ChatFiguresLine(figures: entry.figures!),
+                ?footer,
               ],
             ),
           ),

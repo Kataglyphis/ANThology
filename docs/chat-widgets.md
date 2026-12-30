@@ -11,6 +11,7 @@ from OxidANT's `text_generate` through OmniAccelerANT's AI Playground. Import
 | `ChatFrame(child, onSend, onStop, busy, closed)` | The input with any `child` above it, such as an agent's run |
 | `ChatStart(child)` | `child` in the middle of the frame. `ChatPanel` puts its `start` in one |
 | `ChatMessageList(messages)` | The user's messages on the right as plain text, every other role on the left as Markdown; `system` messages are not shown. It follows the end while an answer grows |
+| `ChatBubble(entry, footer, onLink)` | One message, for a list of your own. `footer` stands under its text, such as the sources of an answer. `onLink` takes the address of a tapped link |
 | `ChatInput(onSend, onStop, busy, closed)` | Enter sends the trimmed text, Shift+Enter breaks the line, an empty field sends nothing. While `busy` the button stops the answer and Enter sends nothing. With `closed` the field is shut and shows the reason |
 | `ChatFiguresLine(figures)` | The token count, the time to the first token and the decode rate under a finished answer, and whether it was stopped or cut off at its token limit |
 

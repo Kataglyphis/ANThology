@@ -142,6 +142,55 @@ void main() {
     expect(opened, ['https://example.invalid/page']);
   });
 
+  testWidgets('a link goes to the caller that wants it, not outside', (
+    tester,
+  ) async {
+    final opened = recordUrlLaunches(tester);
+    final taken = <String>[];
+    await tester.pumpWidget(
+      _app(
+        ChatBubble(
+          entry: const ChatEntry(
+            role: ChatRole.assistant,
+            text: r'It ends in May [\[1\]](#source-1).',
+          ),
+          onLink: taken.add,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tapOnText(find.textRange.ofSubstring('[1]'));
+    await tester.pump();
+    expect(taken, ['#source-1']);
+    expect(opened, isEmpty);
+  });
+
+  testWidgets('a footer stands under the text of its message', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        const ChatBubble(
+          entry: ChatEntry(
+            role: ChatRole.assistant,
+            text: 'The answer.',
+            figures: _figures,
+          ),
+          footer: Text('The sources'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.text('The sources')).dy,
+      greaterThan(
+        tester
+            .getBottomLeft(
+              find.textContaining('The answer.', findRichText: true),
+            )
+            .dy,
+      ),
+    );
+  });
+
   testWidgets('a streaming answer shows progress and no figures yet', (
     tester,
   ) async {
