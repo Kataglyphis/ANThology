@@ -45,7 +45,7 @@ void main() {
     });
   }
 
-  testWidgets('an error notice is announced, other tones are not', (
+  testWidgets('an error is announced, any other notice only when asked', (
     WidgetTester tester,
   ) async {
     final SemanticsHandle semantics = tester.ensureSemantics();
@@ -59,6 +59,12 @@ void main() {
               tone: StatusTone.success,
               lines: <String>['connected'],
             ),
+            const StatusNotice(
+              key: Key('live'),
+              tone: StatusTone.neutral,
+              lines: <String>['listening'],
+              live: true,
+            ),
           ],
         ),
       ),
@@ -70,6 +76,10 @@ void main() {
     expect(
       tester.getSemantics(find.byKey(const Key('done'))),
       matchesSemantics(label: 'connected'),
+    );
+    expect(
+      tester.getSemantics(find.byKey(const Key('live'))),
+      matchesSemantics(isLiveRegion: true, label: 'listening'),
     );
     semantics.dispose();
   });

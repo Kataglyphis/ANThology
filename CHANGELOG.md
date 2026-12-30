@@ -7,6 +7,7 @@
 - `ChatInput`, `ChatFrame` and `ChatPanel` take `extras`: a `ChatDraft` that the page keeps, a button beside Send and a line
   above the field. OmniAccelerANT puts its microphone there.
 - A closed field that holds words can be changed and copied. It still sends nothing.
+- `StatusNotice` takes `live`, for a notice that a screen reader says though it is no error.
 
 ### 2026-12-30 — A folder dialog, and sources under an answer
 

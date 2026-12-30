@@ -156,7 +156,7 @@ class StatusLine extends StatelessWidget {
 }
 
 /// A boxed status: [lines] on [tone]'s container with an optional [icon], and a small [detail] for whoever looks into
-/// it; an error is announced as it appears.
+/// it; an error is announced as it appears, any other with [live].
 class StatusNotice extends StatelessWidget {
   const StatusNotice({
     super.key,
@@ -164,6 +164,7 @@ class StatusNotice extends StatelessWidget {
     required this.lines,
     this.icon,
     this.detail,
+    this.live = false,
   });
 
   /// One line on the error container, the commonest notice.
@@ -182,6 +183,9 @@ class StatusNotice extends StatelessWidget {
 
   /// The technical side of it, such as an exception's own words.
   final String? detail;
+
+  /// For the answer to a tap, which somebody who does not see it has to hear.
+  final bool live;
 
   @override
   Widget build(BuildContext context) {
@@ -206,7 +210,7 @@ class StatusNotice extends StatelessWidget {
     final IconData? glyph = icon;
     return Semantics(
       container: true,
-      liveRegion: tone == StatusTone.error,
+      liveRegion: live || tone == StatusTone.error,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: colors.container,
