@@ -16,6 +16,11 @@
 - `ModeHeader` keeps the words of four modes whole on a phone.
 - `ChatBubble` takes a `footer` under its text, and `onLink` for a tapped link, such as a number that leads to its source.
 
+### 2026-12-30 — The Flet photo stage hides the camera where there is none
+
+- `AnthologyDetectionStage` has its camera button only when the program sets `on_camera`. OrchestrANT's phone app showed one
+  that did nothing.
+
 ### 2026-12-29 — The French texts say "vous", and the chat's figures have a decimal comma
 
 - The sentence about a list that could not be loaded said "tu". `anthology_test_support` has `registerFormalFrenchTest`,

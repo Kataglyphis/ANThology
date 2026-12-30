@@ -437,6 +437,7 @@ void main() {
         '_c': 'AnthologyDetectionStage',
         'hint': 'It stays here.',
         'pick_label': 'Bild wählen',
+        'on_camera': true,
       }),
     );
     await tester.tap(find.text('Bild wählen'));
@@ -467,6 +468,9 @@ void main() {
     expect(find.byType(DetectionView), findsOneWidget);
     expect(find.text('Katze 87 %'), findsOneWidget);
     expect(find.text('1 gefunden in 25 ms'), findsOneWidget);
+    await _change(tester, backend, 11, <String, Object?>{'on_camera': false});
+    expect(find.text('Auf meiner Kamera erkennen'), findsNothing);
+    expect(find.text('Bild wählen'), findsOneWidget);
   });
 
   testWidgets('the board panel shows the state and tells every wish', (
