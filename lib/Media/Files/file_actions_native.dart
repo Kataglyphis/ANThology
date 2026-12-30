@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:file_saver/file_saver.dart';
 import 'package:file_selector/file_selector.dart'
     show XFile, XTypeGroup, getDirectoryPath, openFile;
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:mime/mime.dart';
 import 'package:open_filex/open_filex.dart';
@@ -12,6 +13,12 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:anthology/Media/Files/file_actions_contract.dart';
 
 FileActions createFileActions() => NativeFileActions();
+
+/// The address of the file at [path] for url_launcher. On Windows the plugin and then the shell decode it, so a percent
+/// sign of the name is escaped once more, or `May%20bill.pdf` opens nothing or another file.
+@visibleForTesting
+Uri pathAddress(String path, {required bool windows}) =>
+    Uri.file(windows ? path.replaceAll('%', '%25') : path, windows: windows);
 
 /// Extracts bundled bytes before handing the file to the operating system.
 class NativeFileActions implements FileActions {
@@ -128,7 +135,7 @@ class NativeFileActions implements FileActions {
   Future<void> openPath(String path) async {
     bool opened;
     try {
-      opened = await _launch(Uri.file(path));
+      opened = await _launch(pathAddress(path, windows: Platform.isWindows));
     } on Object {
       // The plugin's own error quotes the path.
       opened = false;

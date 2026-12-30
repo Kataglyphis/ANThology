@@ -131,6 +131,17 @@ void main() {
     expect(launched.single.toFilePath(), path);
   });
 
+  test('a name with a percent sign keeps it in either system', () {
+    // Windows decodes an address twice: once in the plugin, once in the shell.
+    final windows = pathAddress(r'C:\bills\May%20bill 5%.pdf', windows: true);
+    expect(
+      Uri.decodeFull(Uri.decodeFull('$windows')),
+      'file:///C:/bills/May%20bill 5%.pdf',
+    );
+    final linux = pathAddress('/bills/May%20bill 5%.pdf', windows: false);
+    expect(linux.toFilePath(windows: false), '/bills/May%20bill 5%.pdf');
+  });
+
   final refusals = <String, Future<bool> Function(Uri)>{
     'nothing opens it': (uri) async => false,
     'the plugin fails': (uri) => throw PlatformException(
