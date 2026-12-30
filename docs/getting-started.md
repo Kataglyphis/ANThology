@@ -49,8 +49,8 @@ and bytes, or `null` when the dialog is cancelled; Windows filters by extensions
 `FileActionsScope` puts one `FileActions` under a whole app, so an integration test can answer the
 dialog with `FakeFileActions` from `anthology_test_support`.
 
-`FileActions.pickFolder` returns the path of a folder, and `FileActions.openPath` shows a file or folder in the program the
-computer has for it; its failure names no path. A browser has no paths: it picks none and opens none.
+`FileActions.pickFolder` returns the path of a folder. `FileActions.openPath` opens a file or folder in the computer's
+program for it. Its failure names no path. A browser can do neither.
 
 The dev-only package under `packages/anthology_test_support` registers layout checks and taps the
 real bottom navigation, brightness and language buttons. It measures contrast and frame times. It also

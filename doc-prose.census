@@ -35,7 +35,7 @@ docs/chat-widgets.md | avg-sentence | 12.5
 docs/chat-widgets.md | long-share | 3.0
 docs/chat-widgets.md | ids-per-k | 0.0
 docs/chat-widgets.md | bold-per-k | 0.0
-docs/getting-started.md | avg-sentence | 11.4
+docs/getting-started.md | avg-sentence | 11.2
 docs/getting-started.md | long-share | 0.0
 docs/getting-started.md | ids-per-k | 0.0
 docs/getting-started.md | bold-per-k | 0.0

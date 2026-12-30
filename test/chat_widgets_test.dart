@@ -396,4 +396,111 @@ void main() {
     await tester.pump();
     expect(sent, isEmpty);
   });
+
+  group('a draft the page keeps', () {
+    late ChatDraft draft;
+    setUp(() => draft = ChatDraft());
+    tearDown(() => draft.dispose());
+
+    Future<void> show(
+      WidgetTester tester, {
+      ValueChanged<String>? onSend,
+      String? closed,
+      Widget? tool,
+      Widget? note,
+      Key? key,
+    }) async {
+      await tester.pumpWidget(
+        _app(
+          ChatPanel(
+            key: key,
+            messages: const [],
+            onSend: onSend ?? (_) {},
+            closed: closed,
+            extras: ChatInputExtras(draft: draft, tool: tool, note: note),
+          ),
+        ),
+      );
+    }
+
+    for (final (String text, TextSelection at, String expected, int cursor)
+        in const <(String, TextSelection, String, int)>[
+          ('', TextSelection.collapsed(offset: -1), 'new words', 9),
+          ('One', TextSelection.collapsed(offset: -1), 'One new words', 13),
+          ('One ', TextSelection.collapsed(offset: 4), 'One new words', 13),
+          ('two', TextSelection.collapsed(offset: 0), 'new words two', 9),
+          ('a b', TextSelection.collapsed(offset: 1), 'a new words b', 11),
+          ('Hi.', TextSelection.collapsed(offset: 2), 'Hi new words.', 12),
+          (
+            'a bad b',
+            TextSelection(baseOffset: 2, extentOffset: 5),
+            'a new words b',
+            11,
+          ),
+        ]) {
+      testWidgets('words go into "$text" at ${at.start}', (tester) async {
+        await show(tester);
+        draft.text.value = TextEditingValue(text: text, selection: at);
+        draft.insert('new words');
+        expect(draft.text.text, expected);
+        expect(draft.text.selection, TextSelection.collapsed(offset: cursor));
+        await tester.pumpAndSettle();
+        expect(draft.focus.hasFocus, isTrue, reason: 'to change them at once');
+      });
+    }
+
+    testWidgets('outlives the field, and only a send clears it', (
+      tester,
+    ) async {
+      final List<String> sent = [];
+      await show(tester, key: const ValueKey(1), onSend: sent.add);
+      await tester.enterText(find.byType(TextField), 'kept');
+      await show(tester, key: const ValueKey(2), onSend: sent.add);
+      expect(find.text('kept'), findsOneWidget);
+      expect(sent, isEmpty);
+      await tester.tap(find.byType(TextField));
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(sent, ['kept']);
+      expect(draft.text.text, isEmpty);
+    });
+
+    testWidgets('a closed field opens for its words, but sends nothing', (
+      tester,
+    ) async {
+      final List<String> sent = [];
+      await show(tester, onSend: sent.add, closed: 'Load a model first.');
+      draft.insert('spoken');
+      await tester.pumpAndSettle();
+      final TextField field = tester.widget(find.byType(TextField));
+      expect(field.enabled, isTrue);
+      expect(field.decoration!.helperText, 'Load a model first.');
+      expect(draft.focus.hasFocus, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.tap(find.byTooltip('Send'));
+      expect(sent, isEmpty);
+      expect(draft.text.text, 'spoken');
+    });
+
+    testWidgets('the tool works in a closed field, under its note', (
+      tester,
+    ) async {
+      int taps = 0;
+      await show(
+        tester,
+        closed: 'Load a model first.',
+        tool: IconButton(
+          onPressed: () => taps++,
+          icon: const Icon(Icons.mic_none),
+        ),
+        note: const Text('Listening'),
+      );
+      await tester.tap(find.byIcon(Icons.mic_none));
+      expect(taps, 1);
+      expect(
+        tester.getBottomLeft(find.text('Listening')).dy,
+        lessThan(tester.getTopLeft(find.byType(TextField)).dy),
+      );
+    });
+  });
 }

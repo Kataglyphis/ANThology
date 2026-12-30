@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### 2026-12-30 — A message field that a page can write into
+
+- `ChatInput`, `ChatFrame` and `ChatPanel` take `extras`: a `ChatDraft` that the page keeps, a button beside Send and a line
+  above the field. OmniAccelerANT puts its microphone there.
+- A closed field that holds words can be changed and copied. It still sends nothing.
+
 ### 2026-12-30 — A folder dialog, and sources under an answer
 
 - `FileActions` has `pickFolder` for a folder's path and `openPath` for a file or folder of this computer. An app with its

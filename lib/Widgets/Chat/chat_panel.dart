@@ -18,6 +18,7 @@ class ChatPanel extends StatelessWidget {
     this.busy = false,
     this.start,
     this.closed,
+    this.extras,
   });
 
   final List<ChatEntry> messages;
@@ -31,6 +32,8 @@ class ChatPanel extends StatelessWidget {
   /// Why nobody can answer yet; the field is then closed and shows it.
   final String? closed;
 
+  final ChatInputExtras? extras;
+
   @override
   Widget build(BuildContext context) {
     final Widget? first =
@@ -42,6 +45,7 @@ class ChatPanel extends StatelessWidget {
       onStop: onStop,
       busy: busy,
       closed: closed,
+      extras: extras,
       child: first == null
           ? ChatMessageList(messages: messages)
           : ChatStart(child: first),
@@ -58,6 +62,7 @@ class ChatFrame extends StatelessWidget {
     this.onStop,
     this.busy = false,
     this.closed,
+    this.extras,
   });
 
   final Widget child;
@@ -68,12 +73,20 @@ class ChatFrame extends StatelessWidget {
   /// Why nobody can answer yet; the field is then closed and shows it.
   final String? closed;
 
+  final ChatInputExtras? extras;
+
   @override
   Widget build(BuildContext context) => Column(
     children: [
       Expanded(child: child),
       const Divider(height: 1),
-      ChatInput(onSend: onSend, onStop: onStop, busy: busy, closed: closed),
+      ChatInput(
+        onSend: onSend,
+        onStop: onStop,
+        busy: busy,
+        closed: closed,
+        extras: extras,
+      ),
     ],
   );
 }
