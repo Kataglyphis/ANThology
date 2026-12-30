@@ -6,6 +6,7 @@
 
 - `FileActions` has `pickFolder` for a folder's path and `openPath` for a file or folder of this computer. An app with its
   own `FileActions` needs both.
+- `ModeHeader` keeps the words of four modes whole on a phone.
 - `ChatBubble` takes a `footer` under its text, and `onLink` for a tapped link, such as a number that leads to its source.
 
 ### 2026-12-29 — The French texts say "vous", and the chat's figures have a decimal comma

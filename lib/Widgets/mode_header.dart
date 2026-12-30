@@ -35,8 +35,10 @@ class ModeHeader<T extends Object> extends StatelessWidget {
   /// From this window width on the switch has room for icons.
   static const double _iconsFrom = 480;
 
-  /// Below this window width the switch gives up most of its padding, so that no word breaks at 320 px.
+  /// Below this window width, or with more modes than [_roomy], the switch of a phone gives up most of its padding, so
+  /// that no word breaks.
   static const double _smallPhone = 350;
+  static const int _roomy = 3;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +63,9 @@ class ModeHeader<T extends Object> extends StatelessWidget {
                 ? null
                 : SegmentedButton.styleFrom(
                     padding: EdgeInsets.symmetric(
-                      horizontal: width < _smallPhone ? 3 : 8,
+                      horizontal: width < _smallPhone || modes.length > _roomy
+                          ? 3
+                          : 8,
                     ),
                   ),
             segments: <ButtonSegment<T>>[
