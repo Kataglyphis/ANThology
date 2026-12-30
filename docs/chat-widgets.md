@@ -29,7 +29,7 @@ A picture in a model's text is never fetched (`modelMarkdownGenerator`). Its nam
 address opens on a tap.
 
 `test/chat_widgets_test.dart` covers the Markdown, the pictures, the streaming state and the figures in two locales.
-It sends by button and by Enter. It also covers the busy state, following the end, the start and the closed field. A long message stays in a low card.
+It sends by button and by Enter. It also covers the busy state, following the end, the start and the closed field. A long message or note stays in a low card.
 
 ## Agent runs
 

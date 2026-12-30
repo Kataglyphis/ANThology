@@ -6,7 +6,7 @@ class PageStage extends SingleChildRenderObjectWidget {
   const PageStage({super.key, required Widget super.child});
 
   /// Where less than this is left, the page scrolls: a message field with some lines of the conversation above it.
-  static const double least = 240;
+  static const double least = 200;
 
   /// On a tall screen what stands below the card stays in view.
   static const double most = 760;

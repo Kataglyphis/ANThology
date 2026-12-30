@@ -5,8 +5,8 @@
 ### 2026-12-30 — A page's main card takes the height that is left
 
 - `PageStage` is a page's main card in a `StageRoom`. The layout measures what the view has left below the heading and the
-  notices, and the card takes it, from 240 to 760 pixels. In OmniAccelerANT a footer of two lines covered the text field.
-- A long message in a low `ChatFrame` scrolls inside its field.
+  notices, and the card takes it, from 200 to 760 pixels. In OmniAccelerANT a footer of two lines covered the text field.
+- A long message in a low `ChatFrame` scrolls inside its field, and a long note above the field scrolls too.
 
 ### 2026-12-30 — A message field that a page can write into
 

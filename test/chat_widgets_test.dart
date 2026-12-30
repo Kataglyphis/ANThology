@@ -6,6 +6,7 @@ import 'package:anthology/Media/Film/film_player.dart';
 import 'package:anthology/material_compatibility.dart';
 import 'package:anthology/Widgets/Chat/agent_run_view.dart';
 import 'package:anthology/Widgets/Chat/chat_panel.dart';
+import 'package:anthology/Widgets/page_stage.dart';
 import 'package:anthology/l10n/anthology_localizations.dart';
 
 import 'support/url_launches.dart';
@@ -413,6 +414,94 @@ void main() {
         lessThanOrEqualTo(edge - 8),
       );
     }
+  });
+
+  testWidgets('a long note in a low card scrolls and leaves the field a line', (
+    tester,
+  ) async {
+    final ChatDraft draft = ChatDraft();
+    addTearDown(draft.dispose);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    for (final double scale in const <double>[1, 1.3, 2]) {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      final List<String> pressed = <String>[];
+      await tester.pumpWidget(
+        _app(
+          Center(
+            child: SizedBox(
+              height: PageStage.least,
+              child: ChatFrame(
+                onSend: (_) {},
+                extras: ChatInputExtras(
+                  draft: draft,
+                  note: Column(
+                    children: <Widget>[
+                      Text('It takes one download first. ' * 20),
+                      TextButton(
+                        onPressed: () => pressed.add('download'),
+                        child: const Text('Download'),
+                      ),
+                    ],
+                  ),
+                ),
+                child: const SizedBox(),
+              ),
+            ),
+          ),
+        ),
+      );
+      final Rect card = tester.getRect(find.byType(ChatFrame));
+      for (final int lines in const <int>[0, 9]) {
+        await tester.enterText(find.byType(TextField), 'line\n' * lines);
+        await tester.pump();
+        final String here = '$lines lines, text x$scale';
+        expect(tester.takeException(), isNull, reason: here);
+        final Rect field = tester.getRect(find.byType(TextField));
+        expect(field.bottom, card.bottom - 8, reason: here);
+        expect(field.height, greaterThanOrEqualTo(48), reason: here);
+      }
+      await tester.ensureVisible(find.text('Download'));
+      await tester.pump();
+      await tester.tap(find.text('Download'));
+      expect(pressed, <String>['download'], reason: 'text x$scale');
+    }
+  });
+
+  testWidgets('a note that comes leaves the field to who types', (
+    tester,
+  ) async {
+    final ChatDraft draft = ChatDraft();
+    addTearDown(draft.dispose);
+    Widget frame({Widget? note}) => _app(
+      ChatFrame(
+        onSend: (_) {},
+        extras: ChatInputExtras(draft: draft, note: note),
+        child: const SizedBox(),
+      ),
+    );
+    await tester.pumpWidget(frame());
+    await tester.enterText(find.byType(TextField), 'half a que');
+    final State<StatefulWidget> field = tester.state(find.byType(EditableText));
+    for (final Widget? note in const <Widget?>[Text('listening'), null]) {
+      await tester.pumpWidget(frame(note: note));
+      expect(tester.state(find.byType(EditableText)), same(field));
+      expect(draft.focus.hasPrimaryFocus, isTrue);
+      expect(draft.text.text, 'half a que');
+    }
+  });
+
+  testWidgets('a frame without any height is no error', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        Center(
+          child: SizedBox(
+            height: 0,
+            child: ChatFrame(onSend: (_) {}, child: const SizedBox()),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a closed field says why and takes no text', (tester) async {

@@ -44,7 +44,7 @@ class ChatInputExtras {
   /// A button beside Send, such as a microphone; it works in a closed field, too.
   final Widget? tool;
 
-  /// Stands above the field, such as what [tool] is doing.
+  /// Stands above the field, such as what [tool] is doing. A long one scrolls in a low card.
   final Widget? note;
 }
 
@@ -128,27 +128,36 @@ class _ChatInputState extends State<ChatInput> {
     final Widget? note = widget.extras?.note;
     return Padding(
       padding: const EdgeInsets.all(8),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 8,
-        children: [
-          ?note,
-          Flexible(
-            child: ValueListenableBuilder<TextEditingValue>(
-              valueListenable: _draft.text,
-              builder: (context, value, _) => Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                spacing: 8,
-                children: [
-                  Expanded(child: _field(context, value.text.isEmpty)),
-                  ?widget.extras?.tool,
-                  _button(context, value.text.trim().isEmpty),
-                ],
+      child: LayoutBuilder(
+        builder: (context, room) => Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 8,
+          children: [
+            // In a low card a long note scrolls above the field instead of pushing it out.
+            if (note != null)
+              Flexible(
+                child: SingleChildScrollView(primary: false, child: note),
+              ),
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: note == null ? room.maxHeight : room.maxHeight / 2,
+              ),
+              child: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _draft.text,
+                builder: (context, value, _) => Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  spacing: 8,
+                  children: [
+                    Expanded(child: _field(context, value.text.isEmpty)),
+                    ?widget.extras?.tool,
+                    _button(context, value.text.trim().isEmpty),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

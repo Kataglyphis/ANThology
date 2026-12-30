@@ -1,3 +1,5 @@
+import 'dart:math' show max;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:anthology/Widgets/Chat/chat_entry.dart';
@@ -83,7 +85,7 @@ class ChatFrame extends StatelessWidget {
         const Divider(height: 1),
         // A long message in a low card scrolls inside its field.
         ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: card.maxHeight - 1),
+          constraints: BoxConstraints(maxHeight: max(0, card.maxHeight - 1)),
           child: ChatInput(
             onSend: onSend,
             onStop: onStop,
