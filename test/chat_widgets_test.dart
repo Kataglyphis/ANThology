@@ -378,6 +378,43 @@ void main() {
     expect(find.text('Hello'), findsOneWidget);
   });
 
+  testWidgets('a long message in a low card stays above its lower edge', (
+    tester,
+  ) async {
+    final ChatDraft draft = ChatDraft();
+    addTearDown(draft.dispose);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    for (final double scale in const <double>[1, 1.3, 2]) {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      await tester.pumpWidget(
+        _app(
+          Center(
+            child: SizedBox(
+              height: 240,
+              child: ChatFrame(
+                onSend: (_) {},
+                extras: ChatInputExtras(
+                  draft: draft,
+                  note: const SizedBox(height: 60),
+                ),
+                child: const SizedBox(),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.enterText(find.byType(TextField), 'line\n' * 9);
+      await tester.pump();
+      expect(tester.takeException(), isNull, reason: 'text x$scale');
+      final double edge = tester.getRect(find.byType(ChatFrame)).bottom;
+      expect(tester.getRect(find.byType(TextField)).bottom, edge - 8);
+      expect(
+        tester.getRect(find.byTooltip('Send')).bottom,
+        lessThanOrEqualTo(edge - 8),
+      );
+    }
+  });
+
   testWidgets('a closed field says why and takes no text', (tester) async {
     final List<String> sent = [];
     await tester.pumpWidget(

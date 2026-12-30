@@ -134,16 +134,18 @@ class _ChatInputState extends State<ChatInput> {
         spacing: 8,
         children: [
           ?note,
-          ValueListenableBuilder<TextEditingValue>(
-            valueListenable: _draft.text,
-            builder: (context, value, _) => Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              spacing: 8,
-              children: [
-                Expanded(child: _field(context, value.text.isEmpty)),
-                ?widget.extras?.tool,
-                _button(context, value.text.trim().isEmpty),
-              ],
+          Flexible(
+            child: ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _draft.text,
+              builder: (context, value, _) => Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                spacing: 8,
+                children: [
+                  Expanded(child: _field(context, value.text.isEmpty)),
+                  ?widget.extras?.tool,
+                  _button(context, value.text.trim().isEmpty),
+                ],
+              ),
             ),
           ),
         ],

@@ -76,18 +76,24 @@ class ChatFrame extends StatelessWidget {
   final ChatInputExtras? extras;
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Expanded(child: child),
-      const Divider(height: 1),
-      ChatInput(
-        onSend: onSend,
-        onStop: onStop,
-        busy: busy,
-        closed: closed,
-        extras: extras,
-      ),
-    ],
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, card) => Column(
+      children: [
+        Expanded(child: child),
+        const Divider(height: 1),
+        // A long message in a low card scrolls inside its field.
+        ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: card.maxHeight - 1),
+          child: ChatInput(
+            onSend: onSend,
+            onStop: onStop,
+            busy: busy,
+            closed: closed,
+            extras: extras,
+          ),
+        ),
+      ],
+    ),
   );
 }
 
