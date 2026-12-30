@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 /// The widest column of a page's heading and of what stands below it.
 const double pageColumnWidth = 900;
 
-/// How tall a page's main card is: the window without the bars and the heading, within what stays usable.
+/// About how tall a page's main card can be: the window without the bars and the heading. A `PageStage` measures it.
 double pageStageHeight(BuildContext context) =>
     (MediaQuery.sizeOf(context).height - 300).clamp(420, 760);
 

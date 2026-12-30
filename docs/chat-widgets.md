@@ -17,6 +17,9 @@ from OxidANT's `text_generate` through OmniAccelerANT's AI Playground. Import
 | `ChatDraft` | The words of the field, kept by the page, so they outlive the field. `insert` puts words at the cursor |
 | `ChatFiguresLine(figures)` | The token count, the time to the first token and the decode rate under a finished answer, and whether it was stopped or cut off at its token limit |
 
+A page that scrolls puts the conversation into a `PageStage`, and all it scrolls into a `StageRoom(end)`
+(`lib/Widgets/page_stage.dart`). The card then ends at `end`, whatever stands above it.
+
 `ChatEntry` is one message: its `ChatRole` (`system`, `user`, `assistant`, `tool`, the roles of the
 family's text contract), its text, `streaming` while it still grows, and its `ChatFigures` once it
 is done. `copyWith` appends a piece or finishes it. The strings come from the `chat*` entries of the
@@ -26,7 +29,7 @@ A picture in a model's text is never fetched (`modelMarkdownGenerator`). Its nam
 address opens on a tap.
 
 `test/chat_widgets_test.dart` covers the Markdown, the pictures, the streaming state and the figures in two locales.
-It sends by button and by Enter. It also covers the busy state, following the end, the start and the closed field.
+It sends by button and by Enter. It also covers the busy state, following the end, the start, the closed field and a long message in a low card.
 
 ## Agent runs
 
