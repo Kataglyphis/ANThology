@@ -127,8 +127,7 @@ void main() {
     );
     final path = File('A letter #2.pdf').absolute.path;
     await actions.openPath(path);
-    expect(launched.single.scheme, 'file');
-    expect(launched.single.toFilePath(), path);
+    expect(launched.single, pathAddress(path, windows: Platform.isWindows));
   });
 
   test('a name with a percent sign keeps it in either system', () {
@@ -140,6 +139,38 @@ void main() {
     );
     final linux = pathAddress('/bills/May%20bill 5%.pdf', windows: false);
     expect(linux.toFilePath(windows: false), '/bills/May%20bill 5%.pdf');
+  });
+
+  test('a hash sign in a folder or a name is none of the address', () {
+    const path = r'C:\C# 5%\Eins #2.docx';
+    // What the plugin hands to the shell: a hash sign there ends the path.
+    final once = Uri.decodeComponent('${pathAddress(path, windows: true)}');
+    expect(once, isNot(contains('#')));
+    expect(Uri.decodeComponent(once), 'file:///C:/C# 5%/Eins #2.docx');
+    final linux = pathAddress('/C# 5%/Eins #2.docx', windows: false);
+    expect(linux.toFilePath(windows: false), '/C# 5%/Eins #2.docx');
+  });
+
+  test('a bundled file opens from a folder with a hash sign, too', () async {
+    final directory = await Directory.systemTemp.createTemp('anthology C# ');
+    addTearDown(() => directory.delete(recursive: true));
+    final launched = <Uri>[];
+    final actions = NativeFileActions(
+      bundle: _Bundle(),
+      temporaryDirectory: () async => directory,
+      launch: (uri) async {
+        launched.add(uri);
+        return true;
+      },
+    );
+    await actions.open('assets/example.pdf');
+    expect(
+      launched.single,
+      pathAddress(
+        '${directory.path}/anthology/assets/example.pdf',
+        windows: Platform.isWindows,
+      ),
+    );
   });
 
   final refusals = <String, Future<bool> Function(Uri)>{

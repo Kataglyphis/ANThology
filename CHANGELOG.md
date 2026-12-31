@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### 2026-12-31 — On Windows a file opens from a folder with a # in its name
+
+- `FileActions.openPath` opened nothing below a folder such as `C#`, and neither did `open` where the temporary folder has
+  such a name.
+
 ### 2026-12-30 — A page's main card takes the height that is left
 
 - `PageStage` is a page's main card in a `StageRoom`. The layout measures what the view has left below the heading and the

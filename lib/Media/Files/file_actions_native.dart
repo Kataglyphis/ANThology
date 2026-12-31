@@ -14,11 +14,14 @@ import 'package:anthology/Media/Files/file_actions_contract.dart';
 
 FileActions createFileActions() => NativeFileActions();
 
-/// The address of the file at [path] for url_launcher. On Windows the plugin and then the shell decode it, so a percent
-/// sign of the name is escaped once more, or `May%20bill.pdf` opens nothing or another file.
+/// The address of the file at [path] for url_launcher. On Windows the plugin and then the shell decode it, so the signs
+/// that mean something in an address are escaped once more: `May%20bill.pdf` opened another file, and nothing opened in
+/// a folder `C#`.
 @visibleForTesting
-Uri pathAddress(String path, {required bool windows}) =>
-    Uri.file(windows ? path.replaceAll('%', '%25') : path, windows: windows);
+Uri pathAddress(String path, {required bool windows}) => Uri.file(
+  windows ? path.replaceAll('%', '%25').replaceAll('#', '%23') : path,
+  windows: windows,
+);
 
 /// Extracts bundled bytes before handing the file to the operating system.
 class NativeFileActions implements FileActions {
@@ -32,7 +35,7 @@ class NativeFileActions implements FileActions {
     Future<bool> Function(Uri)? launch,
   }) : _bundle = bundle ?? rootBundle,
        _temporaryDirectory = temporaryDirectory ?? getTemporaryDirectory,
-       _openFile = openFile ?? _openWithSystem,
+       _openFile = openFile,
        _saveFile = saveFile ?? _saveWithSystem,
        _chooseFile = chooseFile ?? _chooseWithSystem,
        _chooseFolder = chooseFolder ?? getDirectoryPath,
@@ -40,7 +43,7 @@ class NativeFileActions implements FileActions {
 
   final AssetBundle _bundle;
   final Future<Directory> Function() _temporaryDirectory;
-  final Future<void> Function(File) _openFile;
+  final Future<void> Function(File)? _openFile;
   final Future<void> Function(Uint8List, String, String) _saveFile;
   final Future<XFile?> Function(List<XTypeGroup>) _chooseFile;
   final Future<String?> Function() _chooseFolder;
@@ -62,18 +65,18 @@ class NativeFileActions implements FileActions {
     final file = File('${directory.path}/anthology/$asset');
     await file.parent.create(recursive: true);
     await file.writeAsBytes(await _bytes(asset), flush: true);
-    await _openFile(file);
+    await (_openFile ?? _openWithSystem)(file);
   }
 
-  static Future<void> _openWithSystem(File file) async {
+  Future<void> _openWithSystem(File file) async {
     if (Platform.isAndroid || Platform.isIOS) {
       final result = await OpenFilex.open(
         file.path,
         type: lookupMimeType(file.path),
       );
       if (result.type != ResultType.done) throw StateError(result.message);
-    } else if (!await _launchOutside(file.uri)) {
-      throw StateError('No application opened ${file.path}');
+    } else {
+      await openPath(file.path);
     }
   }
 
