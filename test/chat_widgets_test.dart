@@ -62,6 +62,33 @@ void main() {
     );
   });
 
+  testWidgets('a link has no space after it, and ends where it ends', (
+    tester,
+  ) async {
+    final List<String> opened = <String>[];
+    await tester.pumpWidget(
+      _app(
+        ChatBubble(
+          entry: ChatEntry(
+            role: ChatRole.assistant,
+            text: 'By March [1](#one), or ${'much ' * 40}later [2](#two)',
+          ),
+          onLink: opened.add,
+        ),
+      ),
+    );
+    final Finder words = find.textContaining('later', findRichText: true);
+    expect(
+      tester.widget<RichText>(words).text.toPlainText(),
+      allOf(startsWith('By March 1, or'), endsWith('later 2')),
+    );
+    await tester.tapOnText(find.textRange.ofSubstring('2'));
+    expect(opened, <String>['#two']);
+    // The last line is short: beside its end there is no link.
+    await tester.tapAt(tester.getBottomRight(words) - const Offset(8, 8));
+    expect(opened, <String>['#two']);
+  });
+
   testWidgets('a German and a French page write the rate with a comma', (
     tester,
   ) async {

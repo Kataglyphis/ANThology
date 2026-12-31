@@ -36,12 +36,14 @@ MarkdownConfig anthologyMarkdownConfig({
 /// Builds the Markdown that [anthologyMarkdownConfig] styles, with its text enlarged once.
 final MarkdownGenerator anthologyMarkdownGenerator = MarkdownGenerator(
   richTextBuilder: _scaledOnce,
+  generators: [_link],
 );
 
 /// [anthologyMarkdownGenerator] for a language model's text: a picture is only its address, since fetching it could carry the conversation to its server.
 final MarkdownGenerator modelMarkdownGenerator = MarkdownGenerator(
   richTextBuilder: _scaledOnce,
   generators: [
+    _link,
     SpanNodeGeneratorWithTag(
       tag: MarkdownTag.img.name,
       generator: (element, config, _) =>
@@ -130,6 +132,24 @@ Widget _markdownImage(String url, Map<String, String> attributes) {
       child: Hero(tag: image.hashCode, child: image),
     ),
   );
+}
+
+final SpanNodeGeneratorWithTag _link = SpanNodeGeneratorWithTag(
+  tag: MarkdownTag.a.name,
+  generator: (element, config, _) => _Link(element.attributes, config.a),
+);
+
+/// Without markdown_widget's space after each link, which stood before a comma. It kept a tap beside the end of a line off
+/// the link; Flutter does that itself now.
+class _Link extends LinkNode {
+  _Link(super.attributes, super.linkConfig);
+
+  @override
+  InlineSpan build() {
+    final InlineSpan link = super.build();
+    if (link is TextSpan && children.isNotEmpty) link.children?.removeLast();
+    return link;
+  }
 }
 
 /// A picture as its name and address: a web address opens on a tap, anything else is only words.
