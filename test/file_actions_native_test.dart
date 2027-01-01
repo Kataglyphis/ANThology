@@ -81,8 +81,9 @@ void main() {
         'anthology-pick-test',
       );
       addTearDown(() => directory.delete(recursive: true));
-      final file = File('${directory.path}/two_cats.jpg')
-        ..writeAsBytesSync([7, 8, 9]);
+      final file = File(
+        '${directory.path}${Platform.pathSeparator}two_cats.jpg',
+      )..writeAsBytesSync([7, 8, 9]);
       final groups = <List<XTypeGroup>>[];
       XFile? chosen = XFile(file.path);
       final actions = NativeFileActions(
