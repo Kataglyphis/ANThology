@@ -51,7 +51,8 @@ runs it, so fix behaviour in the hub, never in the wrapper.
 ## 3. Critical invariant: submodule pins
 
 - `third_party/ANTfrastructure` is a recorded gitlink from hub `develop`; `git submodule update --init`
-  restores it. `submodule-pins.yml` checks it.
+  restores it. `lint-gates.yml` checks it.
+- A change adds a file to `changelog.d/` and leaves `CHANGELOG.md` alone ([how](third_party/ANTfrastructure/docs/changelog-entries.md)).
 - The workflows call the hub's reusable workflows and actions at `@develop`: push a hub change a job
   depends on first, then move the gitlink.
 - OmniAccelerANT and jotrockenmitlocken pin this repository and run `anthology_test_support`'s contracts;
@@ -107,8 +108,8 @@ The wrappers find the hub at `third_party/ANTfrastructure` after `git submodule 
 
 - Turn on the hooks once per clone, by absolute path:
   `git config core.hooksPath "$(git rev-parse --show-toplevel)/third_party/ANTfrastructure/shared/linux/templates/git-hooks"`.
-- [docs/ci.md](docs/ci.md) describes the workflows. On a push or pull request: `docs.yml`, `lint-gates.yml`, `submodule-pins.yml`,
-  `code-quality-report.yml`, `renovate-entrypoint.yml`. Nightly: `nightly.yml`. Weekly and on `main`: `codeql.yml`.
+- [docs/ci.md](docs/ci.md) describes the workflows. On a push or pull request: `docs.yml`, `lint-gates.yml`,
+  `code-quality-report.yml`. Nightly: `nightly.yml`. Weekly and on `main`: `codeql.yml`.
   On `main`: `release.yml`.
 
 ## 6. Docs owned by this repo
