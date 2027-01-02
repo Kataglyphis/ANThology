@@ -1,21 +1,10 @@
 # Impressum
 
-> **_NOTE:_** Das Impressum befindet sich in einer experimentellen Phase und beinhaltet derzeit unvollständige/dummy Daten.
-
 ## Anbieter
+
 Jonas Heinle
-Elchwinkel 42  
-12345 Bärstadt
-<!-- Telefon: 030 18 305-0   -->
+<!-- postal-address -->
 
-## Links
+E-Mail: [contact@jonasheinle.de](mailto:contact@jonasheinle.de)
 
-### E-Mail
-- für allgemeine Anfragen: [contact@jonasheinle.de](mailto:contact@jonasheinle.de)
-
-## Externe Links
-- [philoclopedia.de](#)
-- [johannes-heinle.de](#)
-
-
-Stand: 13.02.2024
+Stand: 2. Januar 2027
