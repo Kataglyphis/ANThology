@@ -15,9 +15,9 @@ Your browser asks my web host for the page. The host writes down:
 - the page or file, the date and the time
 - how much data was sent, and whether it worked
 - the page you came from and the name of your browser, if your browser sends them
-- your IP address, shortened
+- your IP address
 
-Without your full IP address the host could not send you the page. The log helps to find faults and to stop attacks. That is my legitimate interest (Article 6(1)(f) GDPR). I do not use the log to recognise you or to count visitors.
+Without your IP address the host could not send you the page. The log helps to find faults and to stop attacks. That is my legitimate interest (Article 6(1)(f) GDPR). I do not use the log to recognise you or to count visitors. The host sets how long it keeps the log; I make no copy of it. Ask me if you want to know the current time.
 
 The host is ALL-INKL.COM – Neue Medien Münnich in Germany. It works for me. [Its own policy](https://all-inkl.com/datenschutzinformationen/) says more.
 
