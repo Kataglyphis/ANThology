@@ -57,6 +57,7 @@ gate and upgrades: [docs/getting-started.md](https://github.com/Kataglyphis/ANTh
 | Quality reports, submodule pin checks | [quality tooling](https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/code-quality-tooling.md) |
 | Rules and commands for agents and contributors | [AGENTS.md](https://github.com/Kataglyphis/ANThology/blob/develop/AGENTS.md) |
 | Known work | [BACKLOG.md](https://github.com/Kataglyphis/ANThology/blob/develop/BACKLOG.md) |
+| What it does with your data | [PRIVACY.md](https://github.com/Kataglyphis/ANThology/blob/develop/PRIVACY.md) |
 | Changes | [CHANGELOG.md](https://github.com/Kataglyphis/ANThology/blob/develop/CHANGELOG.md) |
 
 ## Contributing and contact
