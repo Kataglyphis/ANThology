@@ -5,53 +5,46 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+const List<String> _pages = <String>[
+  'imprint',
+  'privacyPolicy',
+  'cookieDeclaration',
+];
+
+final RegExp _invented = RegExp(
+  r'Elchwinkel|Bärstadt|18 305|dummy|ministry|Ministerium|\]\(#\)',
+);
+
+final RegExp _addressLine = RegExp(
+  r'^<!-- postal-address -->\r?$',
+  multiLine: true,
+);
+
 String _text(String name) =>
     File('assets/documents/footer/$name.md').readAsStringSync();
 
-int _headings(String text) =>
-    RegExp('^## ', multiLine: true).allMatches(text).length;
+int _headings(String name) =>
+    RegExp('^## ', multiLine: true).allMatches(_text(name)).length;
 
 void main() {
-  test('the legal texts hold no invented address and no text of a ministry', () {
-    for (final String page in <String>[
-      'imprint',
-      'privacyPolicy',
-      'cookieDeclaration',
-    ]) {
-      for (final String language in <String>['De', 'En']) {
-        expect(
-          _text('$page$language'),
-          isNot(
-            matches(
-              RegExp(
-                r'Elchwinkel|Bärstadt|18 305|dummy|ministry|Ministerium|\]\(#\)',
-              ),
-            ),
-          ),
-          reason: '$page$language',
-        );
+  test('no legal text holds an invented address or a dead link', () {
+    for (final String page in _pages) {
+      for (final String name in <String>['${page}De', '${page}En']) {
+        expect(_text(name), isNot(matches(_invented)), reason: name);
       }
     }
   });
 
-  test('the imprint has one place for the address that a site\'s build fills in', () {
-    for (final String language in <String>['De', 'En']) {
-      expect(
-        RegExp(
-          r'^<!-- postal-address -->\r?$',
-          multiLine: true,
-        ).allMatches(_text('imprint$language')),
-        hasLength(1),
-        reason: language,
-      );
+  test("a site's build finds one place for the address", () {
+    for (final String name in <String>['imprintDe', 'imprintEn']) {
+      final Iterable<Match> places = _addressLine.allMatches(_text(name));
+      expect(places, hasLength(1), reason: name);
     }
   });
 
-  test('both languages of the privacy policy have the same sections', () {
-    expect(
-      _headings(_text('privacyPolicyDe')),
-      _headings(_text('privacyPolicyEn')),
-    );
-    expect(_headings(_text('privacyPolicyEn')), greaterThan(5));
+  test('both languages of the policy have the same sections', () {
+    final int english = _headings('privacyPolicyEn');
+    expect(_headings('privacyPolicyDe'), english);
+    expect(english, greaterThan(5));
   });
 }
