@@ -1,0 +1,22 @@
+# The facts behind PRIVACY.md and PRIVACY.de.md: https://github.com/Kataglyphis/ANTfrastructure/blob/develop/docs/privacy-facts.md
+name = "ANThology"
+url = "https://github.com/Kataglyphis/ANThology"
+changed = 2027-01-02
+scope = { en = "For the Flutter package with the shared pages and widgets.", de = "Für das Flutter-Paket mit den gemeinsamen Seiten und Bausteinen." }
+summary = { en = "The package sends nothing by itself. An app that uses it says in its own policy what it does.", de = "Das Paket sendet von sich aus nichts. Eine App, die es nutzt, sagt in ihrer eigenen Erklärung, was sie tut." }
+deleting = { en = "Delete the app's data.", de = "Lösche die Daten der App." }
+
+[[section]]
+title = { en = "What it works with", de = "Womit es arbeitet" }
+
+[[section.row]]
+data = { en = "The question for a new version", de = "Die Frage nach einer neuen Version" }
+what = { en = "Only if the app uses it. Then the page of the latest release is asked for its number, and a person can switch that off.", de = "Nur, wenn die App sie nutzt. Dann wird die Seite der neuesten Version nach ihrer Nummer gefragt, und man kann das abschalten." }
+
+[[section.row]]
+data = { en = "The database of the SQLite self test", de = "Die Datenbank des SQLite-Selbsttests" }
+what = { en = "A few numbers in your browser. Nothing about you.", de = "Ein paar Zahlen in deinem Browser. Nichts über dich." }
+
+[[quiet]]
+hosts = ["developer.mozilla.org", "jonasheinle.de", "learnopengl.com", "pyimagesearch.com", "tenor.com"]
+why = "links in posts, and sources in the code; nothing opens them on its own"
