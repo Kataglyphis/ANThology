@@ -17,7 +17,7 @@ Dein Browser fragt meinen Webhoster nach der Seite. Der Webhoster schreibt auf:
 - die Seite, von der du kommst, und den Namen deines Browsers, falls dein Browser beides sendet
 - deine IP-Adresse
 
-Ohne deine IP-Adresse könnte der Webhoster dir die Seite nicht senden. Das Protokoll hilft, Fehler zu finden und Angriffe zu stoppen. Das ist mein berechtigtes Interesse (Artikel 6 Absatz 1 Buchstabe f DSGVO). Ich nutze das Protokoll nicht, um dich wiederzuerkennen oder Besucher zu zählen. Wie lange es bleibt, legt der Webhoster fest; ich mache keine Kopie davon. Frag mich, wenn du die aktuelle Dauer wissen willst.
+Ohne deine IP-Adresse könnte der Webhoster dir die Seite nicht senden. Das Protokoll hilft, Fehler zu finden und Angriffe zu stoppen. Das ist mein berechtigtes Interesse (Artikel 6 Absatz 1 Buchstabe f DSGVO). Ich nutze das Protokoll nicht, um dich wiederzuerkennen oder Besucher zu zählen. Wie lange es bleibt, legt der Webhoster fest. Ich mache keine Kopie. Frag mich nach der aktuellen Dauer.
 
 Der Webhoster ist ALL-INKL.COM – Neue Medien Münnich in Deutschland. Er arbeitet in meinem Auftrag. Mehr steht in [seiner eigenen Erklärung](https://all-inkl.com/datenschutzinformationen/).
 
