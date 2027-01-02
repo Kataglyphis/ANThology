@@ -1,9 +1,13 @@
 # Cookie statement
 
-Cookie files are small text files. They are used to store information associated with a website locally on your computer for a certain period of time and to transmit it back to the server on request.
+A cookie is a small text that a website keeps in your browser.
 
-Most Internet browsers are set to accept cookies automatically. However, you can deactivate this function in your browser or set it so that cookies are deleted when you close the browser. Cookie information is not merged with personal data.
+My websites use one cookie, and only on jonasheinle.de:
 
-When you visit my website, only technically necessary cookies are set. The session cookies used on this site do not contain any personal data and are deleted after the forms are sent or the browser is closed.
+| Name | What it is for | What it holds | How long it stays |
+| --- | --- | --- | --- |
+| `cookie-consent` | The cookie notice stays closed | The word `true` | 400 days |
 
-This information is not merged with personal data.
+It is set when you press the button on the notice, not before. It holds nothing about you. You can delete it in your browser's settings. Then the notice comes back.
+
+Date: 2 January 2027

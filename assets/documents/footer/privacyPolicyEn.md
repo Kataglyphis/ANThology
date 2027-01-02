@@ -1,104 +1,51 @@
 # Privacy Policy
 
-I, Jonas Heinle, take the protection of your personal data very seriously. In order for you to fully utilize my internet offering, it is necessary to collect certain information when visiting my website. In this privacy policy, I inform you about when I collect data about you, how I use this data, and what rights you have as users of the internet offering.
+In short: My websites have no accounts, no advertising and no visitor statistics, and they load nothing from other companies. My web host logs each visit.
 
-## I. Who is the responsible party according to the General Data Protection Regulation (GDPR)?
-Jonas Heinle  
-Elchwinkel 13 
-10117 Bärstadt  
-Phone: 030 18 305-0 
-[Link](#) 
-Email Address: [contact@jonasheinle.de](mailto:contact@jonasheinle.de) 
+This policy is for jonasheinle.de and all sites below it. My programs have policies of their own: [OmniAccelerANT and ObservANT](https://github.com/Kataglyphis/OmniAccelerANT/blob/develop/PRIVACY.md), [OrchestrANT](https://github.com/Kataglyphis/OrchestrANT/blob/develop/PRIVACY.md), [OxidANT](https://github.com/Kataglyphis/OxidANT/blob/develop/PRIVACY.md), [AccelerANTgine](https://github.com/Kataglyphis/AccelerANTgine/blob/develop/PRIVACY.md), [BeschleunigerBallett](https://github.com/Kataglyphis/BeschleunigerBallett/blob/develop/PRIVACY.md) and [WebDavClient](https://github.com/Kataglyphis/WebDavClient/blob/develop/PRIVACY.md).
 
-## II. What information do I collect and for what purpose is it used?
-### 1. Visit to the website (server logs)
+## Who is responsible
 
-Every visit to our website is logged in a log file to ensure data security. The following data is stored for a maximum of 24 hours:
+Jonas Heinle, [contact@jonasheinle.de](mailto:contact@jonasheinle.de). The postal address is in the imprint.
 
-- Name of the accessed file
-- Date and time of access
-- Transferred data volume
-- Message whether the access was successful
-- IP address of the user or provider
-- Internet address of the previous page (referrer)
-- Information about the program that retrieves the data (User-Agent)
+## When you visit a page
 
-Direct identification of you based on the IP address is not possible and is excluded.
+Your browser asks my web host for the page. The host writes down:
 
-The IP address is only evaluated in the event of attacks on my website, violations of good manners, or if the internet offering is used for other illegal activities. In this case, identification of you based on the IP address is only possible through your internet provider as part of a police or prosecutorial investigation.
+- the page or file, the date and the time
+- how much data was sent, and whether it worked
+- the page you came from and the name of your browser, if your browser sends them
+- your IP address, shortened
 
-This data is not used for statistical purposes. It is not shared with third parties for commercial or non-commercial purposes.
+Without your full IP address the host could not send you the page. The log helps to find faults and to stop attacks. That is my legitimate interest (Article 6(1)(f) GDPR). I do not use the log to recognise you or to count visitors.
 
-Further information about the use of cookies on this website can be found in our cookie policy.
+The host is ALL-INKL.COM – Neue Medien Münnich in Germany. It works for me. [Its own policy](https://all-inkl.com/datenschutzinformationen/) says more.
 
-### 2. Entry of personal data in forms
+## What stays in your browser
 
-Within the website, there is the possibility to enter personal data for some (possibly upcoming) information offers.
+- A cookie: the cookie page describes the only one.
+- Light or dark: the documentation sites remember which one you chose. This is not sent to the host.
+- The SQLite self test: if you open it, it keeps a small test database in your browser. It holds nothing about you.
+- Digits you draw: your browser recognises them itself. They are neither sent nor saved.
 
-It is your free decision whether you enter this data. Only data necessary for the desired information service is requested. I treat the data confidentially and only use it for the purposes for which it was collected.
+You can delete all of this in your browser's settings.
 
-If storage of your personal data is necessary for the information service used, your data will only be stored for as long as necessary to fulfill the offer or the tasks of the ministry for which the data was collected.
+## When you write to me
 
-If such an information offer is completed, terminated by me, or canceled by you, the personal data will be irrevocably deleted after a maximum of six weeks.
+I use your message and your address only to answer you (Article 6(1)(f) GDPR). I delete them when they are no longer needed.
 
-### 3. Communication via contact form or email
+## Links to other sites
 
-If you send us a message by email, the data you provide will be used to correspond with you.
+My pages link to sites such as GitHub. Nothing is sent there until you click. After that, their policies apply.
 
-Communication via email may have security vulnerabilities. Emails can be intercepted and viewed by skilled internet users on their way to me. If I receive an email from you, I assume that I am entitled to reply by email. Otherwise, another form of communication should be considered, for example, by post.
+## Your rights
 
-### 4. Links to websites of other providers and social media
+You can ask me which data I have about you and get a copy of it. You can have it corrected, deleted or restricted, and you can have it handed over in a common format (Articles 15 to 20 GDPR). This is free. Write to the address above.
 
-My website contains links to websites of other providers and social media. I expressly point out that these process the data of their users in accordance with their own privacy policies. I have no influence on whether these providers comply with data protection regulations.
+You can also complain to a data protection authority, for example the one where you live. [The list for Germany](https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html).
 
-## III. How do I protect children and adolescents (minor protection)?
-Persons under 18 years of age should not transmit personal data to us without the consent of their parents or legal guardians. I do not request personal data from children and adolescents without the consent of their parents or legal guardians. I do not knowingly collect such data and do not disclose it to third parties.
+## Your right to object
 
-## IV. On what basis do I collect personal data?
-The use of our internet offering is generally possible without providing personal information. If I collect personal data from you on this page, it is only done with your revocable consent (for example, when sending newsletters according to Article 6(1)(a) of the GDPR) or to carry out an order process (for example, for publications according to Article 6(1)(b) of the GDPR).
+You can object at any time to the use of your data that rests on my legitimate interest (Article 21 GDPR).
 
-Otherwise, I only process personal data if I am obligated to do so by law (according to Article 6(1)(c) of the GDPR).
-
-## V. To which recipients do I pass on data?
-To provide the internet offering, I work with external service providers. If personal data needs to be processed (for example, for sending newsletters or if you order publications), I have taken technical and organizational measures to ensure that the data protection regulations are also observed by external service providers.
-
-## VI. What rights do you have as the data subject?
-As a user of my website, you have the following rights in accordance with Articles 12 to 22 of the GDPR rights:
-
-### 1. Right to information in accordance with Article 15 GDPR
-
-With the right of access, you receive a comprehensive insight into the data concerning you data concerning you and some other important criteria such as the processing purposes or the duration of storage. The exceptions to this right set out in Section 34 BDSG exceptions to this right apply.
-
-### 2. Right to rectification in accordance with Article 16 GDPR
-
-The right to rectification includes the possibility for you to have incorrect personal data concerning you amended.
-
-### 3. Right to erasure in accordance with Article 17 GDPR
-
-The right to erasure includes the possibility for you to have data erased. However, this is only possible if the personal data concerning you is no longer necessary, is being processed unlawfully or consent has been withdrawn. The exceptions to this right set out in Section 35 BDSG apply.
-
-### 4. Right to restriction of processing in accordance with Article 18 GDPR
-
-The right to restriction of processing includes the possibility for you to prevent further processing of your personal data for the time being. A restriction occurs above all in the examination phase of other rights exercised by you.
-
-### 5. Right to data portability in accordance with Article 20 GDPR
-
-The right to data portability includes the possibility for you to receive the personal data concerning you in a common, machine-readable format, for example as a PDF document, from the controller in order to have it forwarded to another controller if necessary.
-
-### 6. Right to object in accordance with Article 21 GDPR
-
-The right to object includes the possibility for you to object to the further processing of your personal data in a particular situation, insofar as this is justified by the performance of public tasks or public and private interests. According to Section 36 BDSG, the right does not apply if a public body is obliged to process the data by law.
-
-### 7. Right to withdraw consent pursuant to Article 7(3)
-
-You have the right to withdraw your consent at any time with effect for the future. You will find a corresponding revocation option on the respective website for which your consent was obtained.
-
-The exercise of these rights is free of charge for you and is granted upon request within the scope of your interest in information.
-
-## VII. right to lodge a complaint with me
-
-If personal data is processed by me, you have the right to lodge a complaint with me. The competent supervisory authority is:
-
-The Federal Commissioner for Data Protection and Freedom of Information Husarenstraße 30 53117 Bonn Telephone: 0228 99 7799-0 E-mail: poststelle(at)bfdi.bund.de
-
-
+Date: 2 January 2027

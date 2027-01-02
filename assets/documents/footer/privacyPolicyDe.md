@@ -1,102 +1,51 @@
 # Datenschutzerklärung
 
-Ich, Jonas Heinle, nehme den Schutz deiner personenbezogenen Daten sehr ernst. Um mein Internetangebot vollständig nutzen zu können, ist es erforderlich, bestimmte Informationen zu erfassen, wenn du meine Website besuchst. In dieser Datenschutzerklärung informiere ich dich darüber, wann ich Daten über dich sammle, wie ich diese Daten verwende und welche Rechte du als Nutzer des Internetangebots hast.
+Kurz gesagt: Auf meinen Webseiten gibt es keine Konten, keine Werbung und keine Besucherstatistik, und sie laden nichts von anderen Firmen. Mein Webhoster protokolliert jeden Besuch.
 
-## I. Wer ist die verantwortliche Stelle gemäß der Datenschutz-Grundverordnung (DSGVO)?
-Jonas Heinle  
-Elchwinkel 1  
-10117 Bärstadt  
-Telefon: 030 18 305-0 
-[Link](#) 
-E-Mail-Adresse: [contact@jonasheinle.de](mailto:contact@jonasheinle.de)  
+Diese Erklärung gilt für jonasheinle.de und alle Seiten darunter. Meine Programme haben eigene Erklärungen: [OmniAccelerANT und ObservANT](https://github.com/Kataglyphis/OmniAccelerANT/blob/develop/PRIVACY.de.md), [OrchestrANT](https://github.com/Kataglyphis/OrchestrANT/blob/develop/PRIVACY.de.md), [OxidANT](https://github.com/Kataglyphis/OxidANT/blob/develop/PRIVACY.de.md), [AccelerANTgine](https://github.com/Kataglyphis/AccelerANTgine/blob/develop/PRIVACY.de.md), [BeschleunigerBallett](https://github.com/Kataglyphis/BeschleunigerBallett/blob/develop/PRIVACY.de.md) und [WebDavClient](https://github.com/Kataglyphis/WebDavClient/blob/develop/PRIVACY.de.md).
 
-## II. Welche Informationen erhebe ich und zu welchem Zweck werden diese genutzt?
-### 1. Besuch der Website (Serverprotokolle)
+## Wer verantwortlich ist
 
-Jeder Besuch auf meiner Website wird in einer Protokolldatei erfasst, um die Datensicherheit zu gewährleisten. Folgende Daten werden maximal 24 Stunden lang gespeichert:
+Jonas Heinle, [contact@jonasheinle.de](mailto:contact@jonasheinle.de). Die Postanschrift steht im Impressum.
 
-- Name der abgerufenen Datei
-- Datum und Uhrzeit des Zugriffs
-- Übertragene Datenmenge
-- Meldung, ob der Zugriff erfolgreich war
-- IP-Adresse des Benutzers oder Anbieters
-- Internetadresse der vorherigen Seite (Referrer)
-- Informationen zum Programm, das die Daten abruft (User-Agent)
+## Wenn du eine Seite besuchst
 
-Eine direkte Identifizierung deiner Person anhand der IP-Adresse ist nicht möglich und ausgeschlossen.
+Dein Browser fragt meinen Webhoster nach der Seite. Der Webhoster schreibt auf:
 
-Die IP-Adresse wird nur im Falle von Angriffen auf meine Website, Verstößen gegen die guten Sitten oder bei anderweitiger illegaler Nutzung des Internetangebots ausgewertet. In diesem Fall ist eine Identifizierung deiner Person anhand der IP-Adresse nur über deinen Internetanbieter im Rahmen eines polizeilichen oder strafrechtlichen Ermittlungsverfahrens möglich.
+- die Seite oder Datei, das Datum und die Uhrzeit
+- wie viele Daten gesendet wurden und ob es geklappt hat
+- die Seite, von der du kommst, und den Namen deines Browsers, falls dein Browser beides sendet
+- deine IP-Adresse, gekürzt
 
-Diese Daten werden nicht für statistische Zwecke verwendet. Sie werden nicht zu kommerziellen oder nichtkommerziellen Zwecken an Dritte weitergegeben.
+Ohne deine vollständige IP-Adresse könnte der Webhoster dir die Seite nicht senden. Das Protokoll hilft, Fehler zu finden und Angriffe zu stoppen. Das ist mein berechtigtes Interesse (Artikel 6 Absatz 1 Buchstabe f DSGVO). Ich nutze das Protokoll nicht, um dich wiederzuerkennen oder Besucher zu zählen.
 
-Weitere Informationen zur Verwendung von Cookies auf dieser Website findest du in unserer Cookie-Richtlinie.
+Der Webhoster ist ALL-INKL.COM – Neue Medien Münnich in Deutschland. Er arbeitet in meinem Auftrag. Mehr steht in [seiner eigenen Erklärung](https://all-inkl.com/datenschutzinformationen/).
 
-### 2. Eingabe personenbezogener Daten in Formulare
+## Was in deinem Browser bleibt
 
-Auf der Website besteht die Möglichkeit, personenbezogene Daten für einige (möglicherweise bevorstehende) Informationsangebote einzugeben.
+- Ein Cookie: Die Cookie-Seite beschreibt das einzige.
+- Hell oder dunkel: Die Dokumentationsseiten merken sich, was du gewählt hast. Das wird nicht an den Webhoster gesendet.
+- Der SQLite-Selbsttest: Wenn du ihn öffnest, legt er eine kleine Testdatenbank in deinem Browser ab. Darin steht nichts über dich.
+- Ziffern, die du malst: Dein Browser erkennt die Ziffern selbst. Nichts davon wird gesendet oder gespeichert.
 
-Es liegt in deiner freien Entscheidung, ob du diese Daten eingibst. Es werden nur Daten abgefragt, die für den gewünschten Informationsdienst erforderlich sind. Ich behandele die Daten vertraulich und verwenden sie nur für die Zwecke, zu denen sie erhoben wurden.
+Du kannst alles davon in den Einstellungen deines Browsers löschen.
 
-Wenn die Speicherung deiner personenbezogenen Daten für den genutzten Informationsdienst erforderlich ist, werden deine Daten nur so lange gespeichert, wie es zur Erfüllung des Angebots oder der Aufgaben des Ministeriums, für die die Daten erhoben wurden, erforderlich ist.
+## Wenn du mir schreibst
 
-Wenn ein solches Informationsangebot abgeschlossen, von uns beendet oder von dir storniert wird, werden die personenbezogenen Daten nach maximal sechs Wochen unwiderruflich gelöscht.
+Ich nutze deine Nachricht und deine Adresse nur, um dir zu antworten (Artikel 6 Absatz 1 Buchstabe f DSGVO). Ich lösche beides, wenn ich es nicht mehr brauche.
 
-### 3. Kommunikation per E-Mail
+## Links zu anderen Seiten
 
-Wenn du uns eine Nachricht per E-Mail sendest, werden die von dir angegebenen Daten zur Korrespondenz mit dir verwendet.
+Meine Seiten verlinken zum Beispiel auf GitHub. Dorthin wird nichts gesendet, bis du klickst. Danach gelten deren Erklärungen.
 
-Die Kommunikation per E-Mail kann Sicherheitslücken aufweisen. E-Mails können von versierten Internetnutzern auf ihrem Weg zu mir abgefangen und eingesehen werden. Wenn ich eine E-Mail von dir erhalte, gehe ich davon aus, dass ich berechtigt, per E-Mail zu antworten. Andernfalls sollte eine andere Form der Kommunikation in Betracht gezogen werden, beispielsweise per Post.
+## Deine Rechte
 
-### 4. Links zu Websites anderer Anbieter und sozialer Medien
+Du kannst mich fragen, welche Daten ich über dich habe, und eine Kopie bekommen. Du kannst sie berichtigen, löschen oder einschränken lassen, und du kannst sie in einem üblichen Format erhalten (Artikel 15 bis 20 DSGVO). Das kostet nichts. Schreib an die Adresse oben.
 
-Meine Website enthält Links zu Websites anderer Anbieter und sozialer Medien. Ich weise ausdrücklich darauf hin, dass diese die Daten ihrer Benutzer gemäß ihren eigenen Datenschutzrichtlinien verarbeiten. Ich habe keinen Einfluss darauf, ob diese Anbieter Datenschutzbestimmungen einhalten.
+Du kannst dich auch bei einer Datenschutzbehörde beschweren, zum Beispiel bei der an deinem Wohnort. [Die Liste für Deutschland](https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html).
 
-## III. Wie schütze ich Kinder und Jugendliche (Minderjährigenschutz)?
-Personen unter 18 Jahren sollten ohne Zustimmung ihrer Eltern oder Erziehungsberechtigten keine personenbezogenen Daten an mich übermitteln. Ich fordere keine personenbezogenen Daten von Kindern und Jugendlichen ohne Zustimmung ihrer Eltern oder Erziehungsberechtigten an. Ich sammle solche Daten nicht wissentlich und gebe sie auch nicht an Dritte weiter.
+## Dein Recht auf Widerspruch
 
-## IV. Auf welcher Grundlage erhebe ich personenbezogene Daten?
-Die Nutzung unseres Internetangebots ist grundsätzlich ohne Angabe personenbezogener Informationen möglich. Sofern ich auf dieser Seite personenbezogene Daten von dir erhebe, geschieht dies nur mit deiner widerruflichen Einwilligung (zum Beispiel beim Versand von Newslettern gemäß Artikel 6 Absatz 1 Buchstabe a) der DSGVO) oder zur Durchführung eines Bestellvorgangs (zum Beispiel bei Publikationen gemäß Artikel 6 Absatz 1 Buchstabe b) der DSGVO).
+Du kannst der Nutzung deiner Daten, die auf meinem berechtigten Interesse beruht, jederzeit widersprechen (Artikel 21 DSGVO).
 
-Ansonsten verarbeite ich personenbezogene Daten nur, wenn ich gesetzlich dazu verpflichtet bin (gemäß Artikel 6 Absatz 1 Buchstabe c) der DSGVO).
-
-## V. An welche Empfänger gebe ich Daten weiter?
-Um das Internetangebot bereitzustellen, arbeite ich mit externen Dienstleistern zusammen. Sofern dabei personenbezogene Daten verarbeitet werden müssen (zum Beispiel für den Versand von Newslettern oder wenn du Publikationen bestellst), habe ich technische und organisatorische Maßnahmen getroffen, um sicherzustellen, dass die Datenschutzbestimmungen auch von externen Dienstleistern beachtet werden.
-
-## VI. Welche Rechte hast du als betroffene Person?
-Als Nutzer des Internetangebots von mir hast du gemäß den Artikeln 12 bis 22 der DSG genannten Rechte:
-
-### 1. Recht auf Auskunft nach Artikel 15 DSGVO
-
-Mit dem Recht auf Auskunft erhältst du eine umfassende Einsicht in die dich betreffenden Daten und einige andere wichtige Kriterien wie beispielsweise die Verarbeitungszwecke oder die Dauer der Speicherung. Es gelten die in Paragraf 34 BDSG geregelten Ausnahmen von diesem Recht.
-
-### 2. Recht auf Berichtigung nach Artikel 16 DSGVO
-
-Das Recht auf Berichtigung beinhaltet die Möglichkeit für dich, unrichtige dich betreffende personenbezogene Daten ändern zu lassen.
-
-### 3. Recht auf Löschung nach Artikel 17 DSGVO
-
-Das Recht auf Löschung beinhaltet die Möglichkeit für dich, Daten löschen zu lassen. Dies ist allerdings nur dann möglich, wenn die dich betreffenden personenbezogenen Daten nicht mehr notwendig sind, rechtswidrig verarbeitet werden oder eine diesbezügliche Einwilligung widerrufen wurde. Es gelten die in Paragraf 35 BDSG geregelten Ausnahmen von diesem Recht.
-
-### 4. Recht auf Einschränkung der Verarbeitung nach Artikel 18 DSGVO
-
-Das Recht auf Einschränkung der Verarbeitung beinhaltet die Möglichkeit für dich, eine weitere Verarbeitung der dich betreffenden personenbezogenen Daten vorerst zu verhindern. Eine Einschränkung tritt vor allem in der Prüfungsphase anderer Rechtewahrnehmungen durch dich ein.
-
-### 5. Recht auf Datenübertragbarkeit nach Artikel 20 DSGVO
-
-Das Recht auf Datenübertragbarkeit beinhaltet die Möglichkeit für dich, die dich betreffenden personenbezogenen Daten in einem gängigen, maschinenlesbaren Format, beispielsweise als PDF-Dokument, vom Verantwortlichen zu erhalten, um diese wenn nötig an einen anderen Verantwortlichen weiterleiten zu lassen.
-
-### 6. Recht auf Widerspruch nach Artikel 21 DSGVO
-
-Das Recht auf Widerspruch beinhaltet die Möglichkeit für dich, in einer besonderen Situation der weiteren Verarbeitung deiner personenbezogenen Daten zu widersprechen, soweit diese durch die Wahrnehmung öffentlicher Aufgaben oder öffentlicher sowie privater Interessen gerechtfertigt ist. Das Recht gilt gemäß Paragraf 36 BDSG nicht, wenn eine öffentliche Stelle durch Rechtsvorschrift zur Verarbeitung verpflichtet ist.
-
-### 7. Recht auf Widerruf der Einwilligung nach Artikel 7 Absatz 3
-
-Du hast jederzeit das Recht, eine erteilte Einwilligung mit Wirkung für die Zukunft zu widerrufen. Eine entsprechende Widerrufsmöglichkeit findest du jeweils bei dem entsprechenden Internetangebot für den deine Einwilligung eingeholt wurde.
-
-Die Wahrnehmung dieser Rechte ist für dich unentgeltlich und wird auf Antrag im Rahmen deines Informationsinteresses gewährt.
-
-## VII. Beschwerderecht bei mir
-
-Sofern personenbezogene Daten durch mich verarbeitet werden, steht dir ein Beschwerderecht bei mir zu. Zuständige Aufsichtsbehörde ist:
-
-Der Bundesbeauftragte für den Datenschutz und die Informationsfreiheit Husarenstraße 30 53117 Bonn Telefon: 0228 99 7799-0 E-Mail: poststelle(at)bfdi.bund.de
+Stand: 2. Januar 2027
